@@ -1,0 +1,1006 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 497,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 496,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "MergeStatement",
+          "StartOffset": 0,
+          "FragmentLength": 228,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "MergeSpecification": {
+            "$type": "MergeSpecification",
+            "StartOffset": 0,
+            "FragmentLength": 227,
+            "StartLine": 1,
+            "StartColumn": 1,
+            "TableAlias": {
+              "$type": "Identifier",
+              "StartOffset": 22,
+              "FragmentLength": 6,
+              "StartLine": 1,
+              "StartColumn": 23,
+              "Value": "target",
+              "QuoteType": "NotQuoted"
+            },
+            "TableReference": {
+              "$type": "InlineDerivedTable",
+              "StartOffset": 35,
+              "FragmentLength": 43,
+              "StartLine": 2,
+              "StartColumn": 7,
+              "RowValues": [
+                {
+                  "$type": "RowValue",
+                  "StartOffset": 43,
+                  "FragmentLength": 12,
+                  "StartLine": 2,
+                  "StartColumn": 15,
+                  "ColumnValues": [
+                    {
+                      "$type": "StringLiteral",
+                      "StartOffset": 44,
+                      "FragmentLength": 4,
+                      "StartLine": 2,
+                      "StartColumn": 16,
+                      "LiteralType": "String",
+                      "IsNational": true,
+                      "IsLargeObject": false,
+                      "Value": "a"
+                    },
+                    {
+                      "$type": "StringLiteral",
+                      "StartOffset": 50,
+                      "FragmentLength": 4,
+                      "StartLine": 2,
+                      "StartColumn": 22,
+                      "LiteralType": "String",
+                      "IsNational": true,
+                      "IsLargeObject": false,
+                      "Value": "b"
+                    }
+                  ]
+                }
+              ],
+              "Columns": [
+                {
+                  "$type": "Identifier",
+                  "StartOffset": 68,
+                  "FragmentLength": 4,
+                  "StartLine": 2,
+                  "StartColumn": 40,
+                  "Value": "name",
+                  "QuoteType": "NotQuoted"
+                },
+                {
+                  "$type": "Identifier",
+                  "StartOffset": 74,
+                  "FragmentLength": 3,
+                  "StartLine": 2,
+                  "StartColumn": 46,
+                  "Value": "bio",
+                  "QuoteType": "NotQuoted"
+                }
+              ],
+              "Alias": {
+                "$type": "Identifier",
+                "StartOffset": 60,
+                "FragmentLength": 6,
+                "StartLine": 2,
+                "StartColumn": 32,
+                "Value": "source",
+                "QuoteType": "NotQuoted"
+              },
+              "ForPath": false
+            },
+            "SearchCondition": {
+              "$type": "BooleanComparisonExpression",
+              "StartOffset": 82,
+              "FragmentLength": 25,
+              "StartLine": 3,
+              "StartColumn": 4,
+              "ComparisonType": "Equals",
+              "FirstExpression": {
+                "$type": "ColumnReferenceExpression",
+                "StartOffset": 82,
+                "FragmentLength": 11,
+                "StartLine": 3,
+                "StartColumn": 4,
+                "ColumnType": "Regular",
+                "MultiPartIdentifier": {
+                  "$type": "MultiPartIdentifier",
+                  "StartOffset": 82,
+                  "FragmentLength": 11,
+                  "StartLine": 3,
+                  "StartColumn": 4,
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 82,
+                      "FragmentLength": 6,
+                      "StartLine": 3,
+                      "StartColumn": 4,
+                      "Value": "target",
+                      "QuoteType": "NotQuoted"
+                    },
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 89,
+                      "FragmentLength": 4,
+                      "StartLine": 3,
+                      "StartColumn": 11,
+                      "Value": "name",
+                      "QuoteType": "NotQuoted"
+                    }
+                  ]
+                }
+              },
+              "SecondExpression": {
+                "$type": "ColumnReferenceExpression",
+                "StartOffset": 96,
+                "FragmentLength": 11,
+                "StartLine": 3,
+                "StartColumn": 18,
+                "ColumnType": "Regular",
+                "MultiPartIdentifier": {
+                  "$type": "MultiPartIdentifier",
+                  "StartOffset": 96,
+                  "FragmentLength": 11,
+                  "StartLine": 3,
+                  "StartColumn": 18,
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 96,
+                      "FragmentLength": 6,
+                      "StartLine": 3,
+                      "StartColumn": 18,
+                      "Value": "source",
+                      "QuoteType": "NotQuoted"
+                    },
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 103,
+                      "FragmentLength": 4,
+                      "StartLine": 3,
+                      "StartColumn": 25,
+                      "Value": "name",
+                      "QuoteType": "NotQuoted"
+                    }
+                  ]
+                }
+              }
+            },
+            "ActionClauses": [
+              {
+                "$type": "MergeActionClause",
+                "StartOffset": 126,
+                "FragmentLength": 27,
+                "StartLine": 4,
+                "StartColumn": 19,
+                "Condition": "Matched",
+                "Action": {
+                  "$type": "UpdateMergeAction",
+                  "StartOffset": 126,
+                  "FragmentLength": 27,
+                  "StartLine": 4,
+                  "StartColumn": 19,
+                  "SetClauses": [
+                    {
+                      "$type": "AssignmentSetClause",
+                      "StartOffset": 137,
+                      "FragmentLength": 16,
+                      "StartLine": 4,
+                      "StartColumn": 30,
+                      "Column": {
+                        "$type": "ColumnReferenceExpression",
+                        "StartOffset": 137,
+                        "FragmentLength": 3,
+                        "StartLine": 4,
+                        "StartColumn": 30,
+                        "ColumnType": "Regular",
+                        "MultiPartIdentifier": {
+                          "$type": "MultiPartIdentifier",
+                          "StartOffset": 137,
+                          "FragmentLength": 3,
+                          "StartLine": 4,
+                          "StartColumn": 30,
+                          "Count": 1,
+                          "Identifiers": [
+                            {
+                              "$type": "Identifier",
+                              "StartOffset": 137,
+                              "FragmentLength": 3,
+                              "StartLine": 4,
+                              "StartColumn": 30,
+                              "Value": "bio",
+                              "QuoteType": "NotQuoted"
+                            }
+                          ]
+                        }
+                      },
+                      "NewValue": {
+                        "$type": "ColumnReferenceExpression",
+                        "StartOffset": 143,
+                        "FragmentLength": 10,
+                        "StartLine": 4,
+                        "StartColumn": 36,
+                        "ColumnType": "Regular",
+                        "MultiPartIdentifier": {
+                          "$type": "MultiPartIdentifier",
+                          "StartOffset": 143,
+                          "FragmentLength": 10,
+                          "StartLine": 4,
+                          "StartColumn": 36,
+                          "Count": 2,
+                          "Identifiers": [
+                            {
+                              "$type": "Identifier",
+                              "StartOffset": 143,
+                              "FragmentLength": 6,
+                              "StartLine": 4,
+                              "StartColumn": 36,
+                              "Value": "source",
+                              "QuoteType": "NotQuoted"
+                            },
+                            {
+                              "$type": "Identifier",
+                              "StartOffset": 150,
+                              "FragmentLength": 3,
+                              "StartLine": 4,
+                              "StartColumn": 43,
+                              "Value": "bio",
+                              "QuoteType": "NotQuoted"
+                            }
+                          ]
+                        }
+                      },
+                      "AssignmentKind": "Equals"
+                    }
+                  ]
+                }
+              },
+              {
+                "$type": "MergeActionClause",
+                "StartOffset": 176,
+                "FragmentLength": 51,
+                "StartLine": 5,
+                "StartColumn": 23,
+                "Condition": "NotMatched",
+                "Action": {
+                  "$type": "InsertMergeAction",
+                  "StartOffset": 176,
+                  "FragmentLength": 51,
+                  "StartLine": 5,
+                  "StartColumn": 23,
+                  "Columns": [
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 184,
+                      "FragmentLength": 4,
+                      "StartLine": 5,
+                      "StartColumn": 31,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 184,
+                        "FragmentLength": 4,
+                        "StartLine": 5,
+                        "StartColumn": 31,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 184,
+                            "FragmentLength": 4,
+                            "StartLine": 5,
+                            "StartColumn": 31,
+                            "Value": "name",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 190,
+                      "FragmentLength": 3,
+                      "StartLine": 5,
+                      "StartColumn": 37,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 190,
+                        "FragmentLength": 3,
+                        "StartLine": 5,
+                        "StartColumn": 37,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 190,
+                            "FragmentLength": 3,
+                            "StartLine": 5,
+                            "StartColumn": 37,
+                            "Value": "bio",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "Source": {
+                    "$type": "ValuesInsertSource",
+                    "StartOffset": 195,
+                    "FragmentLength": 32,
+                    "StartLine": 5,
+                    "StartColumn": 42,
+                    "IsDefaultValues": false,
+                    "RowValues": [
+                      {
+                        "$type": "RowValue",
+                        "StartOffset": 202,
+                        "FragmentLength": 25,
+                        "StartLine": 5,
+                        "StartColumn": 49,
+                        "ColumnValues": [
+                          {
+                            "$type": "ColumnReferenceExpression",
+                            "StartOffset": 203,
+                            "FragmentLength": 11,
+                            "StartLine": 5,
+                            "StartColumn": 50,
+                            "ColumnType": "Regular",
+                            "MultiPartIdentifier": {
+                              "$type": "MultiPartIdentifier",
+                              "StartOffset": 203,
+                              "FragmentLength": 11,
+                              "StartLine": 5,
+                              "StartColumn": 50,
+                              "Count": 2,
+                              "Identifiers": [
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 203,
+                                  "FragmentLength": 6,
+                                  "StartLine": 5,
+                                  "StartColumn": 50,
+                                  "Value": "source",
+                                  "QuoteType": "NotQuoted"
+                                },
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 210,
+                                  "FragmentLength": 4,
+                                  "StartLine": 5,
+                                  "StartColumn": 57,
+                                  "Value": "name",
+                                  "QuoteType": "NotQuoted"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "$type": "ColumnReferenceExpression",
+                            "StartOffset": 216,
+                            "FragmentLength": 10,
+                            "StartLine": 5,
+                            "StartColumn": 63,
+                            "ColumnType": "Regular",
+                            "MultiPartIdentifier": {
+                              "$type": "MultiPartIdentifier",
+                              "StartOffset": 216,
+                              "FragmentLength": 10,
+                              "StartLine": 5,
+                              "StartColumn": 63,
+                              "Count": 2,
+                              "Identifiers": [
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 216,
+                                  "FragmentLength": 6,
+                                  "StartLine": 5,
+                                  "StartColumn": 63,
+                                  "Value": "source",
+                                  "QuoteType": "NotQuoted"
+                                },
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 223,
+                                  "FragmentLength": 3,
+                                  "StartLine": 5,
+                                  "StartColumn": 70,
+                                  "Value": "bio",
+                                  "QuoteType": "NotQuoted"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "Target": {
+              "$type": "NamedTableReference",
+              "StartOffset": 11,
+              "FragmentLength": 7,
+              "StartLine": 1,
+              "StartColumn": 12,
+              "SchemaObject": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 11,
+                "FragmentLength": 7,
+                "StartLine": 1,
+                "StartColumn": 12,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 11,
+                  "FragmentLength": 7,
+                  "StartLine": 1,
+                  "StartColumn": 12,
+                  "Value": "authors",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              },
+              "ForPath": false
+            }
+          }
+        },
+        {
+          "$type": "MergeStatement",
+          "StartOffset": 229,
+          "FragmentLength": 267,
+          "StartLine": 6,
+          "StartColumn": 1,
+          "MergeSpecification": {
+            "$type": "MergeSpecification",
+            "StartOffset": 229,
+            "FragmentLength": 266,
+            "StartLine": 6,
+            "StartColumn": 1,
+            "TableAlias": {
+              "$type": "Identifier",
+              "StartOffset": 251,
+              "FragmentLength": 6,
+              "StartLine": 6,
+              "StartColumn": 23,
+              "Value": "target",
+              "QuoteType": "NotQuoted"
+            },
+            "TableReference": {
+              "$type": "InlineDerivedTable",
+              "StartOffset": 264,
+              "FragmentLength": 44,
+              "StartLine": 7,
+              "StartColumn": 7,
+              "RowValues": [
+                {
+                  "$type": "RowValue",
+                  "StartOffset": 272,
+                  "FragmentLength": 13,
+                  "StartLine": 7,
+                  "StartColumn": 15,
+                  "ColumnValues": [
+                    {
+                      "$type": "VariableReference",
+                      "StartOffset": 273,
+                      "FragmentLength": 5,
+                      "StartLine": 7,
+                      "StartColumn": 16,
+                      "Name": "@name"
+                    },
+                    {
+                      "$type": "VariableReference",
+                      "StartOffset": 280,
+                      "FragmentLength": 4,
+                      "StartLine": 7,
+                      "StartColumn": 23,
+                      "Name": "@bio"
+                    }
+                  ]
+                }
+              ],
+              "Columns": [
+                {
+                  "$type": "Identifier",
+                  "StartOffset": 298,
+                  "FragmentLength": 4,
+                  "StartLine": 7,
+                  "StartColumn": 41,
+                  "Value": "name",
+                  "QuoteType": "NotQuoted"
+                },
+                {
+                  "$type": "Identifier",
+                  "StartOffset": 304,
+                  "FragmentLength": 3,
+                  "StartLine": 7,
+                  "StartColumn": 47,
+                  "Value": "bio",
+                  "QuoteType": "NotQuoted"
+                }
+              ],
+              "Alias": {
+                "$type": "Identifier",
+                "StartOffset": 290,
+                "FragmentLength": 6,
+                "StartLine": 7,
+                "StartColumn": 33,
+                "Value": "source",
+                "QuoteType": "NotQuoted"
+              },
+              "ForPath": false
+            },
+            "SearchCondition": {
+              "$type": "BooleanComparisonExpression",
+              "StartOffset": 312,
+              "FragmentLength": 25,
+              "StartLine": 8,
+              "StartColumn": 4,
+              "ComparisonType": "Equals",
+              "FirstExpression": {
+                "$type": "ColumnReferenceExpression",
+                "StartOffset": 312,
+                "FragmentLength": 11,
+                "StartLine": 8,
+                "StartColumn": 4,
+                "ColumnType": "Regular",
+                "MultiPartIdentifier": {
+                  "$type": "MultiPartIdentifier",
+                  "StartOffset": 312,
+                  "FragmentLength": 11,
+                  "StartLine": 8,
+                  "StartColumn": 4,
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 312,
+                      "FragmentLength": 6,
+                      "StartLine": 8,
+                      "StartColumn": 4,
+                      "Value": "target",
+                      "QuoteType": "NotQuoted"
+                    },
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 319,
+                      "FragmentLength": 4,
+                      "StartLine": 8,
+                      "StartColumn": 11,
+                      "Value": "name",
+                      "QuoteType": "NotQuoted"
+                    }
+                  ]
+                }
+              },
+              "SecondExpression": {
+                "$type": "ColumnReferenceExpression",
+                "StartOffset": 326,
+                "FragmentLength": 11,
+                "StartLine": 8,
+                "StartColumn": 18,
+                "ColumnType": "Regular",
+                "MultiPartIdentifier": {
+                  "$type": "MultiPartIdentifier",
+                  "StartOffset": 326,
+                  "FragmentLength": 11,
+                  "StartLine": 8,
+                  "StartColumn": 18,
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 326,
+                      "FragmentLength": 6,
+                      "StartLine": 8,
+                      "StartColumn": 18,
+                      "Value": "source",
+                      "QuoteType": "NotQuoted"
+                    },
+                    {
+                      "$type": "Identifier",
+                      "StartOffset": 333,
+                      "FragmentLength": 4,
+                      "StartLine": 8,
+                      "StartColumn": 25,
+                      "Value": "name",
+                      "QuoteType": "NotQuoted"
+                    }
+                  ]
+                }
+              }
+            },
+            "ActionClauses": [
+              {
+                "$type": "MergeActionClause",
+                "StartOffset": 356,
+                "FragmentLength": 27,
+                "StartLine": 9,
+                "StartColumn": 19,
+                "Condition": "Matched",
+                "Action": {
+                  "$type": "UpdateMergeAction",
+                  "StartOffset": 356,
+                  "FragmentLength": 27,
+                  "StartLine": 9,
+                  "StartColumn": 19,
+                  "SetClauses": [
+                    {
+                      "$type": "AssignmentSetClause",
+                      "StartOffset": 367,
+                      "FragmentLength": 16,
+                      "StartLine": 9,
+                      "StartColumn": 30,
+                      "Column": {
+                        "$type": "ColumnReferenceExpression",
+                        "StartOffset": 367,
+                        "FragmentLength": 3,
+                        "StartLine": 9,
+                        "StartColumn": 30,
+                        "ColumnType": "Regular",
+                        "MultiPartIdentifier": {
+                          "$type": "MultiPartIdentifier",
+                          "StartOffset": 367,
+                          "FragmentLength": 3,
+                          "StartLine": 9,
+                          "StartColumn": 30,
+                          "Count": 1,
+                          "Identifiers": [
+                            {
+                              "$type": "Identifier",
+                              "StartOffset": 367,
+                              "FragmentLength": 3,
+                              "StartLine": 9,
+                              "StartColumn": 30,
+                              "Value": "bio",
+                              "QuoteType": "NotQuoted"
+                            }
+                          ]
+                        }
+                      },
+                      "NewValue": {
+                        "$type": "ColumnReferenceExpression",
+                        "StartOffset": 373,
+                        "FragmentLength": 10,
+                        "StartLine": 9,
+                        "StartColumn": 36,
+                        "ColumnType": "Regular",
+                        "MultiPartIdentifier": {
+                          "$type": "MultiPartIdentifier",
+                          "StartOffset": 373,
+                          "FragmentLength": 10,
+                          "StartLine": 9,
+                          "StartColumn": 36,
+                          "Count": 2,
+                          "Identifiers": [
+                            {
+                              "$type": "Identifier",
+                              "StartOffset": 373,
+                              "FragmentLength": 6,
+                              "StartLine": 9,
+                              "StartColumn": 36,
+                              "Value": "source",
+                              "QuoteType": "NotQuoted"
+                            },
+                            {
+                              "$type": "Identifier",
+                              "StartOffset": 380,
+                              "FragmentLength": 3,
+                              "StartLine": 9,
+                              "StartColumn": 43,
+                              "Value": "bio",
+                              "QuoteType": "NotQuoted"
+                            }
+                          ]
+                        }
+                      },
+                      "AssignmentKind": "Equals"
+                    }
+                  ]
+                }
+              },
+              {
+                "$type": "MergeActionClause",
+                "StartOffset": 406,
+                "FragmentLength": 51,
+                "StartLine": 10,
+                "StartColumn": 23,
+                "Condition": "NotMatched",
+                "Action": {
+                  "$type": "InsertMergeAction",
+                  "StartOffset": 406,
+                  "FragmentLength": 51,
+                  "StartLine": 10,
+                  "StartColumn": 23,
+                  "Columns": [
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 414,
+                      "FragmentLength": 4,
+                      "StartLine": 10,
+                      "StartColumn": 31,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 414,
+                        "FragmentLength": 4,
+                        "StartLine": 10,
+                        "StartColumn": 31,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 414,
+                            "FragmentLength": 4,
+                            "StartLine": 10,
+                            "StartColumn": 31,
+                            "Value": "name",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 420,
+                      "FragmentLength": 3,
+                      "StartLine": 10,
+                      "StartColumn": 37,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 420,
+                        "FragmentLength": 3,
+                        "StartLine": 10,
+                        "StartColumn": 37,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 420,
+                            "FragmentLength": 3,
+                            "StartLine": 10,
+                            "StartColumn": 37,
+                            "Value": "bio",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "Source": {
+                    "$type": "ValuesInsertSource",
+                    "StartOffset": 425,
+                    "FragmentLength": 32,
+                    "StartLine": 10,
+                    "StartColumn": 42,
+                    "IsDefaultValues": false,
+                    "RowValues": [
+                      {
+                        "$type": "RowValue",
+                        "StartOffset": 432,
+                        "FragmentLength": 25,
+                        "StartLine": 10,
+                        "StartColumn": 49,
+                        "ColumnValues": [
+                          {
+                            "$type": "ColumnReferenceExpression",
+                            "StartOffset": 433,
+                            "FragmentLength": 11,
+                            "StartLine": 10,
+                            "StartColumn": 50,
+                            "ColumnType": "Regular",
+                            "MultiPartIdentifier": {
+                              "$type": "MultiPartIdentifier",
+                              "StartOffset": 433,
+                              "FragmentLength": 11,
+                              "StartLine": 10,
+                              "StartColumn": 50,
+                              "Count": 2,
+                              "Identifiers": [
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 433,
+                                  "FragmentLength": 6,
+                                  "StartLine": 10,
+                                  "StartColumn": 50,
+                                  "Value": "source",
+                                  "QuoteType": "NotQuoted"
+                                },
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 440,
+                                  "FragmentLength": 4,
+                                  "StartLine": 10,
+                                  "StartColumn": 57,
+                                  "Value": "name",
+                                  "QuoteType": "NotQuoted"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "$type": "ColumnReferenceExpression",
+                            "StartOffset": 446,
+                            "FragmentLength": 10,
+                            "StartLine": 10,
+                            "StartColumn": 63,
+                            "ColumnType": "Regular",
+                            "MultiPartIdentifier": {
+                              "$type": "MultiPartIdentifier",
+                              "StartOffset": 446,
+                              "FragmentLength": 10,
+                              "StartLine": 10,
+                              "StartColumn": 63,
+                              "Count": 2,
+                              "Identifiers": [
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 446,
+                                  "FragmentLength": 6,
+                                  "StartLine": 10,
+                                  "StartColumn": 63,
+                                  "Value": "source",
+                                  "QuoteType": "NotQuoted"
+                                },
+                                {
+                                  "$type": "Identifier",
+                                  "StartOffset": 453,
+                                  "FragmentLength": 3,
+                                  "StartLine": 10,
+                                  "StartColumn": 70,
+                                  "Value": "bio",
+                                  "QuoteType": "NotQuoted"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "Target": {
+              "$type": "NamedTableReference",
+              "StartOffset": 240,
+              "FragmentLength": 7,
+              "StartLine": 6,
+              "StartColumn": 12,
+              "SchemaObject": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 240,
+                "FragmentLength": 7,
+                "StartLine": 6,
+                "StartColumn": 12,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 240,
+                  "FragmentLength": 7,
+                  "StartLine": 6,
+                  "StartColumn": 12,
+                  "Value": "authors",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              },
+              "ForPath": false
+            },
+            "OutputClause": {
+              "$type": "OutputClause",
+              "StartOffset": 458,
+              "FragmentLength": 37,
+              "StartLine": 11,
+              "StartColumn": 1,
+              "SelectColumns": [
+                {
+                  "$type": "SelectScalarExpression",
+                  "StartOffset": 465,
+                  "FragmentLength": 17,
+                  "StartLine": 11,
+                  "StartColumn": 8,
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 465,
+                    "FragmentLength": 7,
+                    "StartLine": 11,
+                    "StartColumn": 8,
+                    "ColumnType": "PseudoColumnAction"
+                  },
+                  "ColumnName": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 476,
+                    "FragmentLength": 6,
+                    "StartLine": 11,
+                    "StartColumn": 19,
+                    "Value": "action",
+                    "Identifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 476,
+                      "FragmentLength": 6,
+                      "StartLine": 11,
+                      "StartColumn": 19,
+                      "Value": "action",
+                      "QuoteType": "NotQuoted"
+                    }
+                  }
+                },
+                {
+                  "$type": "SelectScalarExpression",
+                  "StartOffset": 484,
+                  "FragmentLength": 11,
+                  "StartLine": 11,
+                  "StartColumn": 27,
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 484,
+                    "FragmentLength": 11,
+                    "StartLine": 11,
+                    "StartColumn": 27,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 484,
+                      "FragmentLength": 11,
+                      "StartLine": 11,
+                      "StartColumn": 27,
+                      "Count": 2,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 484,
+                          "FragmentLength": 8,
+                          "StartLine": 11,
+                          "StartColumn": 27,
+                          "Value": "INSERTED",
+                          "QuoteType": "NotQuoted"
+                        },
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 493,
+                          "FragmentLength": 2,
+                          "StartLine": 11,
+                          "StartColumn": 36,
+                          "Value": "id",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

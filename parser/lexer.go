@@ -607,11 +607,24 @@ func (l *Lexer) skipWhitespaceAndComments() {
 		if l.ch == '/' && l.peekChar() == '*' {
 			l.readChar() // skip /
 			l.readChar() // skip *
+			// T-SQL block comments nest: track depth so an inner /* ... */
+			// does not terminate the outer comment.
+			depth := 1
 			for l.ch != 0 {
+				if l.ch == '/' && l.peekChar() == '*' {
+					l.readChar()
+					l.readChar()
+					depth++
+					continue
+				}
 				if l.ch == '*' && l.peekChar() == '/' {
 					l.readChar() // skip *
 					l.readChar() // skip /
-					break
+					depth--
+					if depth == 0 {
+						break
+					}
+					continue
 				}
 				l.readChar()
 			}
@@ -1076,4 +1089,25 @@ func lookupKeyword(ident string) TokenType {
 		return tok
 	}
 	return TokenIdent
+}
+
+// isNonReservedKeyword reports whether t is a keyword token for a word that is
+// not a reserved keyword in T-SQL. The lexer gives these words their own token
+// types because some statements use them as contextual keywords (for example
+// MESSAGE in Service Broker statements), but SQL Server accepts them unquoted
+// as column, table and method names.
+func isNonReservedKeyword(t TokenType) bool {
+	switch t {
+	case TokenCookie, TokenScoped, TokenCredential, TokenTies, TokenRollup,
+		TokenCube, TokenTry, TokenCatch, TokenNowait, TokenFast, TokenMaxdop,
+		TokenWork, TokenDelay, TokenTime, TokenMaster, TokenEncryption,
+		TokenPassword, TokenMove, TokenConversation, TokenDialog, TokenGet,
+		TokenOverride, TokenStatusonly, TokenNoreset, TokenSend, TokenMessage,
+		TokenTyp, TokenReceive, TokenLogin, TokenCaller, TokenNoRevert,
+		TokenLanguage, TokenFilestream, TokenReturns, TokenSymmetric,
+		TokenAsymmetric, TokenStats, TokenJob, TokenQuery, TokenNotification,
+		TokenSubscription, TokenDecryption, TokenCertificate:
+		return true
+	}
+	return false
 }
