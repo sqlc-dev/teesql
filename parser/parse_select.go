@@ -6520,6 +6520,10 @@ func (p *Parser) parseBooleanPrimaryExpression() (ast.BooleanExpression, error) 
 		if upper == "MATCH" {
 			return p.parseGraphMatchPredicate()
 		}
+		if upper == "REGEXP_LIKE" && p.peekTok.Type == TokenLParen {
+			pred, err := p.parseRegexpLikePredicate()
+			return spanned(p, pred, astStart), err
+		}
 		if upper == "TSEQUAL" {
 			spanV70, spanErr70 := p.parseTSEqualPredicate()
 			return spanned(p, spanV70, astStart), spanErr70
@@ -9939,4 +9943,33 @@ func isTableReferenceFollowKeyword(lit string) bool {
 		return true
 	}
 	return false
+}
+
+// parseRegexpLikePredicate parses REGEXP_LIKE(text, pattern [, flags]).
+func (p *Parser) parseRegexpLikePredicate() (*ast.RegexpLikePredicate, error) {
+	p.nextToken() // REGEXP_LIKE
+	p.nextToken() // (
+	pred := &ast.RegexpLikePredicate{}
+	var err error
+	if pred.Text, err = p.parseScalarExpression(); err != nil {
+		return nil, err
+	}
+	if p.curTok.Type != TokenComma {
+		return nil, fmt.Errorf("expected , in REGEXP_LIKE, got %s", p.curTok.Literal)
+	}
+	p.nextToken()
+	if pred.Pattern, err = p.parseScalarExpression(); err != nil {
+		return nil, err
+	}
+	if p.curTok.Type == TokenComma {
+		p.nextToken()
+		if pred.Flags, err = p.parseScalarExpression(); err != nil {
+			return nil, err
+		}
+	}
+	if p.curTok.Type != TokenRParen {
+		return nil, fmt.Errorf("expected ) after REGEXP_LIKE, got %s", p.curTok.Literal)
+	}
+	p.nextToken()
+	return pred, nil
 }

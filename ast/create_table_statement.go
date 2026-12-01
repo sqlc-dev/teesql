@@ -13,8 +13,10 @@ type CreateTableStatement struct {
 	FileStreamOn                 *IdentifierOrValueExpression
 	Options                      []TableOption
 	FederationScheme             *FederationScheme
-	SelectStatement              *SelectStatement // For CTAS: CREATE TABLE ... AS SELECT
-	CtasColumns                  []*Identifier    // For CTAS with column names: CREATE TABLE (col1, col2) WITH ... AS SELECT
+	SelectStatement              *SelectStatement  // For CTAS: CREATE TABLE ... AS SELECT
+	CtasColumns                  []*Identifier     // For CTAS with column names: CREATE TABLE (col1, col2) WITH ... AS SELECT
+	CloneSource                  *SchemaObjectName // Fabric DW: AS CLONE OF source
+	ClonePointInTime             ScalarExpression  // Fabric DW: AS CLONE OF source AT 'time'
 }
 
 // FederationScheme represents a FEDERATED ON clause

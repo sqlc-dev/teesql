@@ -43,6 +43,7 @@ func (a *AcceleratedDatabaseRecoveryDatabaseOption) databaseOption() {}
 type OnOffDatabaseOption struct {
 	Fragment
 	OptionKind  string // "TemporalHistoryRetention", etc.
+	TypeName    string // ScriptDom type override (e.g. "OptimizedLockingDatabaseOption"); default OnOffDatabaseOption
 	OptionState string // "On" or "Off"
 }
 
@@ -669,3 +670,13 @@ type IdentifierOrScalarExpression struct {
 }
 
 func (i *IdentifierOrScalarExpression) node() {}
+
+// AlterDatabasePerformCutoverStatement represents ALTER DATABASE db PERFORM_CUTOVER.
+type AlterDatabasePerformCutoverStatement struct {
+	Fragment
+	DatabaseName *Identifier
+	UseCurrent   bool
+}
+
+func (*AlterDatabasePerformCutoverStatement) node()      {}
+func (*AlterDatabasePerformCutoverStatement) statement() {}

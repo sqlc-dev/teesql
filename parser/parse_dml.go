@@ -2863,6 +2863,25 @@ func (p *Parser) parseUpdateStatisticsStatementContinued() (*ast.UpdateStatistic
 					}
 				}
 				stmt.StatisticsOptions = append(stmt.StatisticsOptions, resampleOpt)
+			case "PERSIST_SAMPLE_PERCENT":
+				if p.curTok.Type == TokenEquals {
+					p.nextToken()
+					state := strings.ToUpper(p.curTok.Literal)
+					optionState := "On"
+					if state == "OFF" {
+						optionState = "Off"
+					}
+					p.nextToken()
+					stmt.StatisticsOptions = append(stmt.StatisticsOptions, &ast.OnOffStatisticsOption{
+						OptionKind:  "PersistSamplePercent",
+						OptionState: optionState,
+					})
+				} else {
+					stmt.StatisticsOptions = append(stmt.StatisticsOptions, &ast.OnOffStatisticsOption{
+						OptionKind:  "PersistSamplePercent",
+						OptionState: "On",
+					})
+				}
 			case "INCREMENTAL":
 				if p.curTok.Type == TokenEquals {
 					p.nextToken()
