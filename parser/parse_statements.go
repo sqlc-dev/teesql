@@ -328,32 +328,9 @@ func (p *Parser) parseTableConstraint() (ast.TableConstraint, error) {
 			}
 		}
 		// Parse WITH (index_options)
-		if p.curTok.Type == TokenWith {
+		if p.curTok.Type == TokenWith && p.peekTok.Type == TokenLParen {
 			p.nextToken() // consume WITH
-			if p.curTok.Type == TokenLParen {
-				p.nextToken() // consume (
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
-					optionName := strings.ToUpper(p.curTok.Literal)
-					p.nextToken()
-					if p.curTok.Type == TokenEquals {
-						p.nextToken() // consume =
-					}
-					expr, _ := p.parseScalarExpression()
-					option := &ast.IndexExpressionOption{
-						OptionKind: p.getIndexOptionKind(optionName),
-						Expression: expr,
-					}
-					constraint.IndexOptions = append(constraint.IndexOptions, option)
-					if p.curTok.Type == TokenComma {
-						p.nextToken()
-					} else {
-						break
-					}
-				}
-				if p.curTok.Type == TokenRParen {
-					p.nextToken()
-				}
-			}
+			constraint.IndexOptions = append(constraint.IndexOptions, p.parseConstraintIndexOptions()...)
 		}
 		return spanned(p, constraint, astStart), nil
 	} else if upperLit == "UNIQUE" {
@@ -420,32 +397,9 @@ func (p *Parser) parseTableConstraint() (ast.TableConstraint, error) {
 			}
 		}
 		// Parse WITH (index_options)
-		if p.curTok.Type == TokenWith {
+		if p.curTok.Type == TokenWith && p.peekTok.Type == TokenLParen {
 			p.nextToken() // consume WITH
-			if p.curTok.Type == TokenLParen {
-				p.nextToken() // consume (
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
-					optionName := strings.ToUpper(p.curTok.Literal)
-					p.nextToken()
-					if p.curTok.Type == TokenEquals {
-						p.nextToken() // consume =
-					}
-					expr, _ := p.parseScalarExpression()
-					option := &ast.IndexExpressionOption{
-						OptionKind: p.getIndexOptionKind(optionName),
-						Expression: expr,
-					}
-					constraint.IndexOptions = append(constraint.IndexOptions, option)
-					if p.curTok.Type == TokenComma {
-						p.nextToken()
-					} else {
-						break
-					}
-				}
-				if p.curTok.Type == TokenRParen {
-					p.nextToken()
-				}
-			}
+			constraint.IndexOptions = append(constraint.IndexOptions, p.parseConstraintIndexOptions()...)
 		}
 		return spanned(p, constraint, astStart), nil
 	} else if upperLit == "FOREIGN" {
@@ -2854,6 +2808,10 @@ func (p *Parser) parseCreateStatement() (ast.Statement, error) {
 		p.nextToken() // consume ALTER
 		switch p.curTok.Type {
 		case TokenFunction:
+			if p.isExternalFunction() {
+				stmt, err := p.parseExternalFunctionStatement("CreateOrAlter")
+				return spanned(p, stmt, astStart), err
+			}
 			return p.parseCreateOrAlterFunctionStatement()
 		case TokenProcedure:
 			return p.parseCreateOrAlterProcedureStatement()
@@ -2910,6 +2868,10 @@ func (p *Parser) parseCreateStatement() (ast.Statement, error) {
 	case TokenUser:
 		return p.parseCreateUserStatement()
 	case TokenFunction:
+		if p.isExternalFunction() {
+			stmt, err := p.parseExternalFunctionStatement("Create")
+			return spanned(p, stmt, astStart), err
+		}
 		return p.parseCreateFunctionStatement()
 	case TokenTrigger:
 		return p.parseCreateTriggerStatement()
@@ -3069,6 +3031,11 @@ func (p *Parser) parseCreateStatement() (ast.Statement, error) {
 		case "VECTOR":
 			if p.peekTok.Type == TokenIndex {
 				stmt, err := p.parseCreateVectorIndexStatement()
+				return spanned(p, stmt, astStart), err
+			}
+		case "SEMANTIC":
+			if p.peekTok.Type == TokenIndex {
+				stmt, err := p.parseCreateSemanticIndexStatement()
 				return spanned(p, stmt, astStart), err
 			}
 		case "JSON":
@@ -10816,6 +10783,18 @@ func (p *Parser) parseCreateDatabaseStatement() (ast.Statement, error) {
 	if strings.ToUpper(p.curTok.Literal) == "COLLATE" {
 		p.nextToken() // consume COLLATE
 		stmt.Collation = p.parseIdentifier()
+		// Azure-style options may also follow the collation.
+		if p.curTok.Type == TokenLParen && stmt.Options == nil {
+			p.nextToken() // consume (
+			opts, err := p.parseAzureDatabaseOptions()
+			if err != nil {
+				return nil, err
+			}
+			stmt.Options = opts
+			if p.curTok.Type == TokenRParen {
+				p.nextToken() // consume )
+			}
+		}
 	}
 
 	// Check for FOR ATTACH clause
@@ -15199,6 +15178,25 @@ func (p *Parser) parseCreateStatisticsStatement() (*ast.CreateStatisticsStatemen
 					OptionKind: "StatsStream",
 					Literal:    value,
 				})
+			case "PERSIST_SAMPLE_PERCENT":
+				if p.curTok.Type == TokenEquals {
+					p.nextToken()
+					state := strings.ToUpper(p.curTok.Literal)
+					optionState := "On"
+					if state == "OFF" {
+						optionState = "Off"
+					}
+					p.nextToken()
+					stmt.StatisticsOptions = append(stmt.StatisticsOptions, &ast.OnOffStatisticsOption{
+						OptionKind:  "PersistSamplePercent",
+						OptionState: optionState,
+					})
+				} else {
+					stmt.StatisticsOptions = append(stmt.StatisticsOptions, &ast.OnOffStatisticsOption{
+						OptionKind:  "PersistSamplePercent",
+						OptionState: "On",
+					})
+				}
 			case "INCREMENTAL":
 				if p.curTok.Type == TokenEquals {
 					p.nextToken()

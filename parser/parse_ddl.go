@@ -2803,6 +2803,10 @@ func (p *Parser) parseAlterStatement() (ast.Statement, error) {
 		spanV161, spanErr161 := p.parseAlterDatabaseStatement()
 		return spanned(p, spanV161, astStart), spanErr161
 	case TokenFunction:
+		if p.isExternalFunction() {
+			stmt, err := p.parseExternalFunctionStatement("Alter")
+			return spanned(p, stmt, astStart), err
+		}
 		return p.parseAlterFunctionStatement()
 	case TokenTrigger:
 		return p.parseAlterTriggerStatement()
@@ -3100,6 +3104,13 @@ func (p *Parser) parseAlterDatabaseStatement() (ast.Statement, error) {
 			if strings.ToUpper(p.curTok.Literal) == "REMOVE" {
 				spanV209, spanErr209 := p.parseAlterDatabaseRemoveStatement(dbName)
 				return spanned(p, spanV209, astStart), spanErr209
+			}
+			if strings.ToUpper(p.curTok.Literal) == "PERFORM_CUTOVER" {
+				p.nextToken()
+				if p.curTok.Type == TokenSemicolon {
+					p.nextToken()
+				}
+				return spanned(p, &ast.AlterDatabasePerformCutoverStatement{DatabaseName: dbName}, astStart), nil
 			}
 			if strings.ToUpper(p.curTok.Literal) == "REBUILD" {
 				spanV210, spanErr210 := p.parseAlterDatabaseRebuildLogStatement(dbName)
@@ -3702,6 +3713,9 @@ func (p *Parser) parseAlterDatabaseSetStatement(dbName *ast.Identifier) (*ast.Al
 					OptionKind:  convertOptionKind(optionName),
 					OptionState: capitalizeFirst(optionValue),
 				}
+				if optionName == "OPTIMIZED_LOCKING" {
+					opt.TypeName = "OptimizedLockingDatabaseOption"
+				}
 				stmt.Options = append(stmt.Options, opt)
 			} else if p.curTok.Type == TokenOn ||
 				strings.ToUpper(p.curTok.Literal) == "ON" || strings.ToUpper(p.curTok.Literal) == "OFF" {
@@ -3725,7 +3739,7 @@ func (p *Parser) parseAlterDatabaseSetStatement(dbName *ast.Identifier) (*ast.Al
 			if !ok {
 				continue
 			}
-			if oo, isOnOff := o.(*ast.OnOffDatabaseOption); isOnOff && !s.Frag().HasSpan() {
+			if oo, isOnOff := o.(*ast.OnOffDatabaseOption); isOnOff && oo.TypeName == "" && !s.Frag().HasSpan() {
 				// ScriptDom positions ALTER DATABASE SET on/off options on
 				// the ON/OFF state token alone.
 				start := p.prevEndByte - len(oo.OptionState)
@@ -4414,6 +4428,11 @@ func (p *Parser) parseAlterDatabaseModifyStatement(dbName *ast.Identifier) (ast.
 			DatabaseName: dbName,
 			Options:      opts,
 		}
+		if p.curTok.Type == TokenWith && strings.ToUpper(p.peekTok.Literal) == "MANUAL_CUTOVER" {
+			p.nextToken() // consume WITH
+			p.nextToken() // consume MANUAL_CUTOVER
+			stmt.WithManualCutover = true
+		}
 		p.skipToEndOfStatement()
 		return spanned(p, stmt, astStart), nil
 	}
@@ -4761,6 +4780,7 @@ func (p *Parser) parseAlterDatabaseScopedConfigurationSetStatement(secondary boo
 			}
 		} else {
 			// It's an identifier (like ON, OFF, PRIMARY, or a custom value)
+			isKeywordValue := p.curTok.Type == TokenRollback
 			state = &ast.IdentifierOrScalarExpression{
 				Identifier: p.parseIdentifier(),
 			}
@@ -4771,6 +4791,11 @@ func (p *Parser) parseAlterDatabaseScopedConfigurationSetStatement(secondary boo
 				p.tokSpan(state, optTok)
 				state.Pin()
 				unspan(state.Identifier)
+			} else if isKeywordValue {
+				// ScriptDom synthesizes a keyword value like ROLLBACK
+				// without positions.
+				unspan(state.Identifier)
+				state.Pin()
 			}
 		}
 
@@ -5619,6 +5644,23 @@ func (p *Parser) parseAlterTableStatement() (ast.Statement, error) {
 	}
 
 	// Check for WITH CHECK/NOCHECK ADD - this is an add with enforcement option
+	if p.curTok.Type == TokenWith && p.peekTok.Type == TokenLParen {
+		p.nextToken() // consume WITH
+		p.nextToken() // consume (
+		clusterTok := p.curTok
+		p.nextToken() // consume CLUSTER
+		opt, err := p.parseClusterByTableOption(clusterTok)
+		if err != nil {
+			return nil, err
+		}
+		if p.curTok.Type == TokenRParen {
+			p.nextToken()
+		}
+		if p.curTok.Type == TokenSemicolon {
+			p.nextToken()
+		}
+		return spanned(p, &ast.AlterTableAddClusterByStatement{SchemaObjectName: tableName, ClusterByOption: opt}, astStart), nil
+	}
 	if strings.ToUpper(p.curTok.Literal) == "WITH" {
 		p.nextToken() // consume WITH
 		if strings.ToUpper(p.curTok.Literal) == "CHECK" || strings.ToUpper(p.curTok.Literal) == "NOCHECK" {
@@ -6143,6 +6185,7 @@ func convertIndexOptionKind(name string) string {
 		"COMPRESS_ALL_ROW_GROUPS":     "CompressAllRowGroups",
 		"COMPRESSION_DELAY":           "CompressionDelay",
 		"OPTIMIZE_FOR_SEQUENTIAL_KEY": "OptimizeForSequentialKey",
+		"RESUMABLE":                   "Resumable",
 	}
 	if mapped, ok := optionMap[name]; ok {
 		return mapped
@@ -6687,18 +6730,39 @@ func (p *Parser) parseAlterTableAddStatement(tableName *ast.SchemaObjectName) (*
 						}
 						// Check for ON/OFF state options
 						valueUpper := strings.ToUpper(p.curTok.Literal)
-						if valueUpper == "ON" || valueUpper == "OFF" || p.curTok.Type == TokenOn {
+						if optionName == "MAX_DURATION" {
+							option := &ast.MaxDurationOption{
+								MaxDuration: p.intLitFromToken(p.curTok),
+								OptionKind:  "MaxDuration",
+							}
+							p.nextToken()
+							if strings.ToUpper(p.curTok.Literal) == "MINUTES" {
+								option.Unit = "Minutes"
+								p.nextToken()
+							}
+							p.spanFrom(optTok, option)
+							constraint.IndexOptions = append(constraint.IndexOptions, option)
+						} else if valueUpper == "ON" || valueUpper == "OFF" || p.curTok.Type == TokenOn {
 							state := "On"
 							if valueUpper == "OFF" {
 								state = "Off"
 							}
 							p.nextToken() // consume ON/OFF
-							option := &ast.IndexStateOption{
-								OptionKind:  convertIndexOptionKind(optionName),
-								OptionState: state,
+							if optionName == "ONLINE" {
+								option := &ast.OnlineIndexOption{
+									OptionKind:  "Online",
+									OptionState: state,
+								}
+								p.spanFrom(optTok, option)
+								constraint.IndexOptions = append(constraint.IndexOptions, option)
+							} else {
+								option := &ast.IndexStateOption{
+									OptionKind:  convertIndexOptionKind(optionName),
+									OptionState: state,
+								}
+								p.spanFrom(optTok, option)
+								constraint.IndexOptions = append(constraint.IndexOptions, option)
 							}
-							p.spanFrom(optTok, option)
-							constraint.IndexOptions = append(constraint.IndexOptions, option)
 						} else {
 							expr, _ := p.parseScalarExpression()
 							option := &ast.IndexExpressionOption{
@@ -6854,18 +6918,39 @@ func (p *Parser) parseAlterTableAddStatement(tableName *ast.SchemaObjectName) (*
 						}
 						// Check for ON/OFF state options
 						valueUpper := strings.ToUpper(p.curTok.Literal)
-						if valueUpper == "ON" || valueUpper == "OFF" || p.curTok.Type == TokenOn {
+						if optionName == "MAX_DURATION" {
+							option := &ast.MaxDurationOption{
+								MaxDuration: p.intLitFromToken(p.curTok),
+								OptionKind:  "MaxDuration",
+							}
+							p.nextToken()
+							if strings.ToUpper(p.curTok.Literal) == "MINUTES" {
+								option.Unit = "Minutes"
+								p.nextToken()
+							}
+							p.spanFrom(optTok, option)
+							constraint.IndexOptions = append(constraint.IndexOptions, option)
+						} else if valueUpper == "ON" || valueUpper == "OFF" || p.curTok.Type == TokenOn {
 							state := "On"
 							if valueUpper == "OFF" {
 								state = "Off"
 							}
 							p.nextToken() // consume ON/OFF
-							option := &ast.IndexStateOption{
-								OptionKind:  convertIndexOptionKind(optionName),
-								OptionState: state,
+							if optionName == "ONLINE" {
+								option := &ast.OnlineIndexOption{
+									OptionKind:  "Online",
+									OptionState: state,
+								}
+								p.spanFrom(optTok, option)
+								constraint.IndexOptions = append(constraint.IndexOptions, option)
+							} else {
+								option := &ast.IndexStateOption{
+									OptionKind:  convertIndexOptionKind(optionName),
+									OptionState: state,
+								}
+								p.spanFrom(optTok, option)
+								constraint.IndexOptions = append(constraint.IndexOptions, option)
 							}
-							p.spanFrom(optTok, option)
-							constraint.IndexOptions = append(constraint.IndexOptions, option)
 						} else {
 							expr, _ := p.parseScalarExpression()
 							option := &ast.IndexExpressionOption{
@@ -7248,7 +7333,19 @@ func (p *Parser) parseAlterTableAddStatement(tableName *ast.SchemaObjectName) (*
 
 						// Check for ON/OFF state options
 						valueUpper := strings.ToUpper(p.curTok.Literal)
-						if valueUpper == "ON" || valueUpper == "OFF" || p.curTok.Type == TokenOn {
+						if optionName == "MAX_DURATION" {
+							option := &ast.MaxDurationOption{
+								MaxDuration: p.intLitFromToken(p.curTok),
+								OptionKind:  "MaxDuration",
+							}
+							p.nextToken()
+							if strings.ToUpper(p.curTok.Literal) == "MINUTES" {
+								option.Unit = "Minutes"
+								p.nextToken()
+							}
+							p.spanFrom(optStart, option)
+							indexDef.IndexOptions = append(indexDef.IndexOptions, option)
+						} else if valueUpper == "ON" || valueUpper == "OFF" || p.curTok.Type == TokenOn {
 							state := "On"
 							if valueUpper == "OFF" {
 								state = "Off"

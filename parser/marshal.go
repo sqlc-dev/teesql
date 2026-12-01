@@ -604,6 +604,22 @@ func statementToJSON(stmt ast.Statement) jsonNode {
 		return addSpan(alterTableConstraintModificationStatementToJSON(s), frag(stmt))
 	case *ast.AlterTableSetStatement:
 		return addSpan(alterTableSetStatementToJSON(s), frag(stmt))
+	case *ast.CreateExternalFunctionStatement:
+		return addSpan(externalFunctionStatementToJSON("CreateExternalFunctionStatement", &s.ExternalFunctionStatement), frag(stmt))
+	case *ast.AlterExternalFunctionStatement:
+		return addSpan(externalFunctionStatementToJSON("AlterExternalFunctionStatement", &s.ExternalFunctionStatement), frag(stmt))
+	case *ast.CreateOrAlterExternalFunctionStatement:
+		return addSpan(externalFunctionStatementToJSON("CreateOrAlterExternalFunctionStatement", &s.ExternalFunctionStatement), frag(stmt))
+	case *ast.AlterDatabasePerformCutoverStatement:
+		node := jsonNode{"$type": "AlterDatabasePerformCutoverStatement", "UseCurrent": s.UseCurrent}
+		if s.DatabaseName != nil {
+			node["DatabaseName"] = identifierToJSON(s.DatabaseName)
+		}
+		return addSpan(node, frag(stmt))
+	case *ast.CreateSemanticIndexStatement:
+		return addSpan(createSemanticIndexStatementToJSON(s), frag(stmt))
+	case *ast.AlterTableAddClusterByStatement:
+		return addSpan(alterTableAddClusterByStatementToJSON(s), frag(stmt))
 	case *ast.AlterTableRebuildStatement:
 		return addSpan(alterTableRebuildStatementToJSON(s), frag(stmt))
 	case *ast.AlterTableAlterPartitionStatement:
@@ -1211,8 +1227,12 @@ func databaseOptionToJSON(opt ast.DatabaseOption) jsonNode {
 			"OptionState": o.OptionState,
 		}, frag(opt))
 	case *ast.OnOffDatabaseOption:
+		typeName := "OnOffDatabaseOption"
+		if o.TypeName != "" {
+			typeName = o.TypeName
+		}
 		return addSpan(jsonNode{
-			"$type":       "OnOffDatabaseOption",
+			"$type":       typeName,
 			"OptionKind":  o.OptionKind,
 			"OptionState": o.OptionState,
 		}, frag(opt))
@@ -3607,6 +3627,18 @@ func booleanExpressionToJSON(expr ast.BooleanExpression) jsonNode {
 			node["Identifier"] = identifierToJSON(e.Identifier)
 		}
 		return addSpan(node, frag(expr))
+	case *ast.RegexpLikePredicate:
+		node := jsonNode{"$type": "RegexpLikePredicate"}
+		if e.Text != nil {
+			node["Text"] = scalarExpressionToJSON(e.Text)
+		}
+		if e.Pattern != nil {
+			node["Pattern"] = scalarExpressionToJSON(e.Pattern)
+		}
+		if e.Flags != nil {
+			node["Flags"] = scalarExpressionToJSON(e.Flags)
+		}
+		return addSpan(node, frag(expr))
 	case *ast.TSEqualCall:
 		node := jsonNode{
 			"$type": "TSEqualCall",
@@ -5455,6 +5487,26 @@ func (p *Parser) parseCreateTableStatement() (*ast.CreateTableStatement, error) 
 		} else if strings.ToUpper(p.curTok.Literal) == "EDGE" {
 			stmt.AsEdge = true
 			p.nextToken()
+		} else if strings.ToUpper(p.curTok.Literal) == "CLONE" {
+			p.nextToken() // consume CLONE
+			p.nextToken() // consume OF
+			src, err := p.parseSchemaObjectName()
+			if err != nil {
+				return nil, err
+			}
+			stmt.CloneSource = src
+			if strings.ToUpper(p.curTok.Literal) == "AT" {
+				p.nextToken()
+				pit, err := p.parseScalarExpression()
+				if err != nil {
+					return nil, err
+				}
+				stmt.ClonePointInTime = pit
+			}
+			if p.curTok.Type == TokenSemicolon {
+				p.nextToken()
+			}
+			return spanned(p, stmt, astStart), nil
 		}
 	}
 
@@ -5779,6 +5831,12 @@ func (p *Parser) parseCreateTableStatement() (*ast.CreateTableStatement, error) 
 						stmt.Options = append(stmt.Options, opt)
 					} else if optionName == "LEDGER" {
 						opt, err := p.parseLedgerTableOption(optNameTok)
+						if err != nil {
+							return nil, err
+						}
+						stmt.Options = append(stmt.Options, opt)
+					} else if optionName == "CLUSTER" && p.curTok.Type == TokenBy {
+						opt, err := p.parseClusterByTableOption(optNameTok)
 						if err != nil {
 							return nil, err
 						}
@@ -6277,6 +6335,12 @@ func (p *Parser) parseCreateTableOptions(stmt *ast.CreateTableStatement) (*ast.C
 						})
 					} else if optionName == "REMOTE_DATA_ARCHIVE" {
 						opt, err := p.parseRemoteDataArchiveTableOption(false)
+						if err != nil {
+							return nil, err
+						}
+						stmt.Options = append(stmt.Options, opt)
+					} else if optionName == "CLUSTER" && p.curTok.Type == TokenBy {
+						opt, err := p.parseClusterByTableOption(optNameTok)
 						if err != nil {
 							return nil, err
 						}
@@ -8986,6 +9050,16 @@ func (p *Parser) parseConstraintIndexOptions() []ast.IndexOption {
 				OptionState: p.capitalizeFirst(strings.ToLower(valueStr)),
 			}
 			options = append(options, opt)
+		} else if optionName == "MAX_DURATION" {
+			opt := &ast.MaxDurationOption{
+				MaxDuration: p.intLitFromToken(valueToken),
+				OptionKind:  "MaxDuration",
+			}
+			if strings.ToUpper(p.curTok.Literal) == "MINUTES" {
+				opt.Unit = "Minutes"
+				p.nextToken()
+			}
+			options = append(options, opt)
 		} else {
 			// Expression option like FILLFACTOR = 34
 			opt := &ast.IndexExpressionOption{
@@ -10234,6 +10308,12 @@ func createTableStatementToJSON(s *ast.CreateTableStatement) jsonNode {
 	if s.FederationScheme != nil {
 		node["FederationScheme"] = federationSchemeToJSON(s.FederationScheme)
 	}
+	if s.CloneSource != nil {
+		node["CloneSource"] = schemaObjectNameToJSON(s.CloneSource)
+	}
+	if s.ClonePointInTime != nil {
+		node["ClonePointInTime"] = scalarExpressionToJSON(s.ClonePointInTime)
+	}
 	if s.SelectStatement != nil {
 		node["SelectStatement"] = selectStatementToJSON(s.SelectStatement)
 	}
@@ -10279,6 +10359,17 @@ func tableOptionToJSON(opt ast.TableOption) jsonNode {
 		if o.XmlCompressionOption != nil {
 			node["XmlCompressionOption"] = xmlCompressionOptionToJSON(o.XmlCompressionOption)
 		}
+		return addSpan(node, frag(opt))
+	case *ast.ClusterByTableOption:
+		node := jsonNode{
+			"$type":      "ClusterByTableOption",
+			"OptionKind": o.OptionKind,
+		}
+		cols := make([]jsonNode, len(o.Columns))
+		for i, c := range o.Columns {
+			cols[i] = scalarExpressionToJSON(c)
+		}
+		node["Columns"] = cols
 		return addSpan(node, frag(opt))
 	case *ast.TableIndexOption:
 		node := jsonNode{
