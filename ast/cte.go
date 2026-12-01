@@ -16,6 +16,8 @@ type CommonTableExpression struct {
 	ExpressionName  *Identifier     `json:"ExpressionName,omitempty"`
 	Columns         []*Identifier   `json:"Columns,omitempty"`
 	QueryExpression QueryExpression `json:"QueryExpression,omitempty"`
+	// WithCtesAndXmlNamespaces holds CTEs nested inside this CTE's body.
+	WithCtesAndXmlNamespaces *WithCtesAndXmlNamespaces `json:"WithCtesAndXmlNamespaces,omitempty"`
 }
 
 func (c *CommonTableExpression) node() {}
