@@ -240,6 +240,10 @@ func statementToJSON(stmt ast.Statement) jsonNode {
 		return addSpan(dropExternalResourcePoolStatementToJSON(s), frag(stmt))
 	case *ast.DropExternalModelStatement:
 		return addSpan(dropExternalModelStatementToJSON(s), frag(stmt))
+	case *ast.CreateExternalModelStatement:
+		return addSpan(externalModelStatementToJSON("CreateExternalModelStatement", s.Owner, &s.ExternalModelStatement), frag(stmt))
+	case *ast.AlterExternalModelStatement:
+		return addSpan(externalModelStatementToJSON("AlterExternalModelStatement", nil, &s.ExternalModelStatement), frag(stmt))
 	case *ast.DropWorkloadGroupStatement:
 		return addSpan(dropWorkloadGroupStatementToJSON(s), frag(stmt))
 	case *ast.DropWorkloadClassifierStatement:
@@ -2045,6 +2049,9 @@ func selectElementToJSON(elem ast.SelectElement) jsonNode {
 }
 
 func scalarExpressionToJSON(expr ast.ScalarExpression) jsonNode {
+	if node, ok := aiFunctionCallToJSON(expr); ok {
+		return node
+	}
 	switch e := expr.(type) {
 	case *ast.ColumnReferenceExpression:
 		node := jsonNode{
@@ -3263,6 +3270,30 @@ func tableReferenceToJSON(ref ast.TableReference) jsonNode {
 			node["Alias"] = identifierToJSON(r.Alias)
 		}
 		node["ForPath"] = r.ForPath
+		return addSpan(node, frag(ref))
+	case *ast.AIGenerateFixedChunksTableReference:
+		node := jsonNode{
+			"$type": "AIGenerateFixedChunksTableReference",
+		}
+		if r.ChunkSize != nil {
+			node["ChunkSize"] = scalarExpressionToJSON(r.ChunkSize)
+		}
+		if r.Overlap != nil {
+			node["Overlap"] = scalarExpressionToJSON(r.Overlap)
+		}
+		if r.EnableChunkSetId != nil {
+			node["EnableChunkSetId"] = scalarExpressionToJSON(r.EnableChunkSetId)
+		}
+		if r.Source != nil {
+			node["Source"] = scalarExpressionToJSON(r.Source)
+		}
+		if r.ChunkType != nil {
+			node["ChunkType"] = identifierToJSON(r.ChunkType)
+		}
+		if r.Alias != nil {
+			node["Alias"] = identifierToJSON(r.Alias)
+		}
+		node["ForPath"] = false
 		return addSpan(node, frag(ref))
 	case *ast.VectorSearchTableReference:
 		node := jsonNode{
@@ -9369,6 +9400,12 @@ func (p *Parser) parseGrantStatement() (*ast.GrantStatement, error) {
 				p.nextToken() // consume ROLE
 			}
 			stmt.SecurityTargetObject.ObjectKind = "ApplicationRole"
+		case "EXTERNAL":
+			p.nextToken() // consume EXTERNAL
+			if strings.ToUpper(p.curTok.Literal) == "MODEL" {
+				p.nextToken() // consume MODEL
+			}
+			stmt.SecurityTargetObject.ObjectKind = "ExternalModel"
 		case "ASYMMETRIC":
 			p.nextToken() // consume ASYMMETRIC
 			if strings.ToUpper(p.curTok.Literal) == "KEY" {
@@ -9669,6 +9706,12 @@ func (p *Parser) parseRevokeStatement() (*ast.RevokeStatement, error) {
 				p.nextToken()
 			}
 			stmt.SecurityTargetObject.ObjectKind = "ApplicationRole"
+		case "EXTERNAL":
+			p.nextToken() // consume EXTERNAL
+			if strings.ToUpper(p.curTok.Literal) == "MODEL" {
+				p.nextToken() // consume MODEL
+			}
+			stmt.SecurityTargetObject.ObjectKind = "ExternalModel"
 		case "ASYMMETRIC":
 			p.nextToken()
 			if strings.ToUpper(p.curTok.Literal) == "KEY" {
@@ -9951,6 +9994,12 @@ func (p *Parser) parseDenyStatement() (*ast.DenyStatement, error) {
 				p.nextToken()
 			}
 			stmt.SecurityTargetObject.ObjectKind = "ApplicationRole"
+		case "EXTERNAL":
+			p.nextToken() // consume EXTERNAL
+			if strings.ToUpper(p.curTok.Literal) == "MODEL" {
+				p.nextToken() // consume MODEL
+			}
+			stmt.SecurityTargetObject.ObjectKind = "ExternalModel"
 		case "ASYMMETRIC":
 			p.nextToken()
 			if strings.ToUpper(p.curTok.Literal) == "KEY" {
@@ -17968,7 +18017,7 @@ func dropExternalModelStatementToJSON(s *ast.DropExternalModelStatement) jsonNod
 		"IsIfExists": s.IsIfExists,
 	}
 	if s.Name != nil {
-		node["Name"] = schemaObjectNameToJSON(s.Name)
+		node["Name"] = identifierToJSON(s.Name)
 	}
 	return addSpan(node, frag(s))
 }

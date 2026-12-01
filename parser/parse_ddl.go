@@ -318,8 +318,15 @@ func (p *Parser) parseDropExternalModelStatement() (*ast.DropExternalModelStatem
 
 	stmt := &ast.DropExternalModelStatement{}
 
+	// Parse optional IF EXISTS
+	if p.curTok.Type == TokenIf && strings.ToUpper(p.peekTok.Literal) == "EXISTS" {
+		p.nextToken() // consume IF
+		p.nextToken() // consume EXISTS
+		stmt.IsIfExists = true
+	}
+
 	// Parse model name
-	stmt.Name, _ = p.parseSchemaObjectName()
+	stmt.Name = p.parseIdentifier()
 
 	// Skip optional semicolon
 	if p.curTok.Type == TokenSemicolon {
@@ -11362,6 +11369,9 @@ func (p *Parser) parseAlterExternalStatement() (ast.Statement, error) {
 	case "RESOURCE":
 		spanV243, spanErr243 := p.parseAlterExternalResourcePoolStatement()
 		return spanned(p, spanV243, astStart), spanErr243
+	case "MODEL":
+		stmt, err := p.parseExternalModelStatement(false)
+		return spanned(p, stmt, astStart), err
 	default:
 		// Skip to end of statement for unsupported external statements
 		p.skipToEndOfStatement()
@@ -13807,6 +13817,12 @@ func (p *Parser) parseAlterAuthorizationStatement() (*ast.AlterAuthorizationStat
 			p.nextToken()
 		}
 		stmt.SecurityTargetObject.ObjectKind = "ApplicationRole"
+	case "EXTERNAL":
+		p.nextToken() // consume EXTERNAL
+		if strings.ToUpper(p.curTok.Literal) == "MODEL" {
+			p.nextToken() // consume MODEL
+		}
+		stmt.SecurityTargetObject.ObjectKind = "ExternalModel"
 	case "ASYMMETRIC":
 		p.nextToken()
 		if strings.ToUpper(p.curTok.Literal) == "KEY" {

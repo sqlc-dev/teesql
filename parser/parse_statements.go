@@ -8867,6 +8867,9 @@ func (p *Parser) parseCreateExternalStatement() (ast.Statement, error) {
 	case "RESOURCE":
 		spanV342, spanErr342 := p.parseCreateExternalResourcePoolStatement()
 		return spanned(p, spanV342, astStart), spanErr342
+	case "MODEL":
+		stmt, err := p.parseExternalModelStatement(true)
+		return spanned(p, stmt, astStart), err
 	}
 	return nil, fmt.Errorf("unexpected token after CREATE EXTERNAL: %s", p.curTok.Literal)
 }

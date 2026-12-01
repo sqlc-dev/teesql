@@ -256,7 +256,7 @@ func (s *DropExternalResourcePoolStatement) node()      {}
 type DropExternalModelStatement struct {
 	Fragment
 	IsIfExists bool
-	Name       *SchemaObjectName
+	Name       *Identifier
 }
 
 func (s *DropExternalModelStatement) statement() {}
