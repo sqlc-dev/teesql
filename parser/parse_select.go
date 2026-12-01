@@ -2458,6 +2458,10 @@ func (p *Parser) parseFunctionCallFromIdentifiers(identifiers []*ast.Identifier)
 			spanV33, spanErr33 := p.parseParseCall(true)
 			copyNameSpan(spanV33)
 			return spanned(p, spanV33, astStart), spanErr33
+		case "AI_ANALYZE_SENTIMENT", "AI_FIX_GRAMMAR", "AI_SUMMARIZE", "AI_CLASSIFY", "AI_EXTRACT",
+			"AI_TRANSLATE", "AI_GENERATE_RESPONSE", "AI_GENERATE_EMBEDDINGS", "INVOKE_EXTERNAL_API":
+			v, err := p.parseAIFunctionCall(identifiers[0])
+			return spanned(p, v, astStart), err
 		case "JSON_OBJECT", "JSON_ARRAY", "JSON_OBJECTAGG", "JSON_ARRAYAGG":
 			fc, err := p.parseJsonConstructorCall(identifiers[0])
 			if err != nil {
@@ -3083,6 +3087,12 @@ func (p *Parser) parseSingleTableReference() (ast.TableReference, error) {
 	if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "OPENDATASOURCE" {
 		spanV41, spanErr41 := p.parseAdHocTableReference()
 		return spanned(p, spanV41, astStart), spanErr41
+	}
+
+	// Check for AI_GENERATE_CHUNKS(SOURCE = ..., ...)
+	if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "AI_GENERATE_CHUNKS" && p.peekTok.Type == TokenLParen {
+		ref, err := p.parseAIGenerateChunksTableReference()
+		return spanned(p, ref, astStart), err
 	}
 
 	// Check for VECTOR_SEARCH
