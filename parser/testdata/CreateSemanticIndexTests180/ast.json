@@ -1,0 +1,2005 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 3514,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 82,
+      "FragmentLength": 3431,
+      "StartLine": 2,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 82,
+          "FragmentLength": 90,
+          "StartLine": 2,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 131,
+              "FragmentLength": 7,
+              "StartLine": 2,
+              "StartColumn": 50,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 131,
+                "FragmentLength": 7,
+                "StartLine": 2,
+                "StartColumn": 50,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "NotSpecified"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 163,
+            "FragmentLength": 7,
+            "StartLine": 2,
+            "StartColumn": 82,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 104,
+            "FragmentLength": 8,
+            "StartLine": 2,
+            "StartColumn": 23,
+            "Value": "SI_Basic",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 116,
+            "FragmentLength": 13,
+            "StartLine": 2,
+            "StartColumn": 35,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 116,
+              "FragmentLength": 3,
+              "StartLine": 2,
+              "StartColumn": 35,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 120,
+              "FragmentLength": 9,
+              "StartLine": 2,
+              "StartColumn": 39,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 250,
+          "FragmentLength": 106,
+          "StartLine": 5,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 296,
+              "FragmentLength": 7,
+              "StartLine": 5,
+              "StartColumn": 47,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 296,
+                "FragmentLength": 7,
+                "StartLine": 5,
+                "StartColumn": 47,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 347,
+            "FragmentLength": 7,
+            "StartLine": 5,
+            "StartColumn": 98,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 272,
+            "FragmentLength": 9,
+            "StartLine": 5,
+            "StartColumn": 23,
+            "Value": "SI_Vector",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 285,
+            "FragmentLength": 9,
+            "StartLine": 5,
+            "StartColumn": 36,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 285,
+              "FragmentLength": 3,
+              "StartLine": 5,
+              "StartColumn": 36,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 289,
+              "FragmentLength": 5,
+              "StartLine": 5,
+              "StartColumn": 40,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 436,
+          "FragmentLength": 131,
+          "StartLine": 8,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 481,
+              "FragmentLength": 7,
+              "StartLine": 8,
+              "StartColumn": 46,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 481,
+                "FragmentLength": 7,
+                "StartLine": 8,
+                "StartColumn": 46,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            },
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 509,
+              "FragmentLength": 5,
+              "StartLine": 8,
+              "StartColumn": 74,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 509,
+                "FragmentLength": 5,
+                "StartLine": 8,
+                "StartColumn": 74,
+                "Value": "title",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 558,
+            "FragmentLength": 7,
+            "StartLine": 8,
+            "StartColumn": 123,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 458,
+            "FragmentLength": 8,
+            "StartLine": 8,
+            "StartColumn": 23,
+            "Value": "SI_Multi",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 470,
+            "FragmentLength": 9,
+            "StartLine": 8,
+            "StartColumn": 35,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 470,
+              "FragmentLength": 3,
+              "StartLine": 8,
+              "StartColumn": 35,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 474,
+              "FragmentLength": 5,
+              "StartLine": 8,
+              "StartColumn": 39,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 626,
+          "FragmentLength": 134,
+          "StartLine": 11,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 672,
+              "FragmentLength": 7,
+              "StartLine": 11,
+              "StartColumn": 47,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 672,
+                "FragmentLength": 7,
+                "StartLine": 11,
+                "StartColumn": 47,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Hybrid"
+            },
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 700,
+              "FragmentLength": 5,
+              "StartLine": 11,
+              "StartColumn": 75,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 700,
+                "FragmentLength": 5,
+                "StartLine": 11,
+                "StartColumn": 75,
+                "Value": "title",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Fulltext"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 751,
+            "FragmentLength": 7,
+            "StartLine": 11,
+            "StartColumn": 126,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 648,
+            "FragmentLength": 9,
+            "StartLine": 11,
+            "StartColumn": 23,
+            "Value": "SI_Hybrid",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 661,
+            "FragmentLength": 9,
+            "StartLine": 11,
+            "StartColumn": 36,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 661,
+              "FragmentLength": 3,
+              "StartLine": 11,
+              "StartColumn": 36,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 665,
+              "FragmentLength": 5,
+              "StartLine": 11,
+              "StartColumn": 40,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 828,
+          "FragmentLength": 117,
+          "StartLine": 14,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 879,
+              "FragmentLength": 32,
+              "StartLine": 14,
+              "StartColumn": 52,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 879,
+                "FragmentLength": 7,
+                "StartLine": 14,
+                "StartColumn": 52,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "NotSpecified",
+              "TypeColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 899,
+                "FragmentLength": 12,
+                "StartLine": 14,
+                "StartColumn": 72,
+                "Value": "content_type",
+                "QuoteType": "NotQuoted"
+              }
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 936,
+            "FragmentLength": 7,
+            "StartLine": 14,
+            "StartColumn": 109,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 850,
+            "FragmentLength": 10,
+            "StartLine": 14,
+            "StartColumn": 23,
+            "Value": "SI_TypeCol",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 864,
+            "FragmentLength": 13,
+            "StartLine": 14,
+            "StartColumn": 37,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 864,
+              "FragmentLength": 3,
+              "StartLine": 14,
+              "StartColumn": 37,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 868,
+              "FragmentLength": 9,
+              "StartLine": 14,
+              "StartColumn": 41,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 1010,
+          "FragmentLength": 106,
+          "StartLine": 17,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 1058,
+              "FragmentLength": 24,
+              "StartLine": 17,
+              "StartColumn": 49,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 1058,
+                "FragmentLength": 7,
+                "StartLine": 17,
+                "StartColumn": 49,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "NotSpecified",
+              "Language": {
+                "$type": "IdentifierOrValueExpression",
+                "StartOffset": 1075,
+                "FragmentLength": 7,
+                "StartLine": 17,
+                "StartColumn": 66,
+                "Value": "English",
+                "Identifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 1075,
+                  "FragmentLength": 7,
+                  "StartLine": 17,
+                  "StartColumn": 66,
+                  "Value": "English",
+                  "QuoteType": "NotQuoted"
+                }
+              }
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 1107,
+            "FragmentLength": 7,
+            "StartLine": 17,
+            "StartColumn": 98,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1032,
+            "FragmentLength": 7,
+            "StartLine": 17,
+            "StartColumn": 23,
+            "Value": "SI_Lang",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1043,
+            "FragmentLength": 13,
+            "StartLine": 17,
+            "StartColumn": 34,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1043,
+              "FragmentLength": 3,
+              "StartLine": 17,
+              "StartColumn": 34,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1047,
+              "FragmentLength": 9,
+              "StartLine": 17,
+              "StartColumn": 38,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 1192,
+          "FragmentLength": 146,
+          "StartLine": 20,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 1241,
+              "FragmentLength": 62,
+              "StartLine": 20,
+              "StartColumn": 50,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 1241,
+                "FragmentLength": 7,
+                "StartLine": 20,
+                "StartColumn": 50,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "NotSpecified",
+              "ChunkOptions": [
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 1268,
+                  "FragmentLength": 9,
+                  "StartLine": 20,
+                  "StartColumn": 77,
+                  "OptionKind": "Type",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 1268,
+                    "FragmentLength": 9,
+                    "StartLine": 20,
+                    "StartColumn": 77,
+                    "Value": "paragraph",
+                    "Identifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 1268,
+                      "FragmentLength": 9,
+                      "StartLine": 20,
+                      "StartColumn": 77,
+                      "Value": "paragraph",
+                      "QuoteType": "NotQuoted"
+                    }
+                  }
+                },
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 1286,
+                  "FragmentLength": 3,
+                  "StartLine": 20,
+                  "StartColumn": 95,
+                  "OptionKind": "Size",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 1286,
+                    "FragmentLength": 3,
+                    "StartLine": 20,
+                    "StartColumn": 95,
+                    "Value": "500",
+                    "ValueExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 1286,
+                      "FragmentLength": 3,
+                      "StartLine": 20,
+                      "StartColumn": 95,
+                      "LiteralType": "Integer",
+                      "Value": "500"
+                    }
+                  }
+                },
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 1301,
+                  "FragmentLength": 2,
+                  "StartLine": 20,
+                  "StartColumn": 110,
+                  "OptionKind": "Overlap",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 1301,
+                    "FragmentLength": 2,
+                    "StartLine": 20,
+                    "StartColumn": 110,
+                    "Value": "50",
+                    "ValueExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 1301,
+                      "FragmentLength": 2,
+                      "StartLine": 20,
+                      "StartColumn": 110,
+                      "LiteralType": "Integer",
+                      "Value": "50"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 1329,
+            "FragmentLength": 7,
+            "StartLine": 20,
+            "StartColumn": 138,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1214,
+            "FragmentLength": 8,
+            "StartLine": 20,
+            "StartColumn": 23,
+            "Value": "SI_Chunk",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1226,
+            "FragmentLength": 13,
+            "StartLine": 20,
+            "StartColumn": 35,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1226,
+              "FragmentLength": 3,
+              "StartLine": 20,
+              "StartColumn": 35,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1230,
+              "FragmentLength": 9,
+              "StartLine": 20,
+              "StartColumn": 39,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 1408,
+          "FragmentLength": 192,
+          "StartLine": 23,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 1456,
+              "FragmentLength": 109,
+              "StartLine": 23,
+              "StartColumn": 49,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 1456,
+                "FragmentLength": 7,
+                "StartLine": 23,
+                "StartColumn": 49,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector",
+              "TypeColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 1495,
+                "FragmentLength": 12,
+                "StartLine": 23,
+                "StartColumn": 88,
+                "Value": "content_type",
+                "QuoteType": "NotQuoted"
+              },
+              "Language": {
+                "$type": "IdentifierOrValueExpression",
+                "StartOffset": 1517,
+                "FragmentLength": 7,
+                "StartLine": 23,
+                "StartColumn": 110,
+                "Value": "English",
+                "Identifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 1517,
+                  "FragmentLength": 7,
+                  "StartLine": 23,
+                  "StartColumn": 110,
+                  "Value": "English",
+                  "QuoteType": "NotQuoted"
+                }
+              },
+              "ChunkOptions": [
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 1544,
+                  "FragmentLength": 8,
+                  "StartLine": 23,
+                  "StartColumn": 137,
+                  "OptionKind": "Type",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 1544,
+                    "FragmentLength": 8,
+                    "StartLine": 23,
+                    "StartColumn": 137,
+                    "Value": "sentence",
+                    "Identifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 1544,
+                      "FragmentLength": 8,
+                      "StartLine": 23,
+                      "StartColumn": 137,
+                      "Value": "sentence",
+                      "QuoteType": "NotQuoted"
+                    }
+                  }
+                },
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 1561,
+                  "FragmentLength": 4,
+                  "StartLine": 23,
+                  "StartColumn": 154,
+                  "OptionKind": "Size",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 1561,
+                    "FragmentLength": 4,
+                    "StartLine": 23,
+                    "StartColumn": 154,
+                    "Value": "1000",
+                    "ValueExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 1561,
+                      "FragmentLength": 4,
+                      "StartLine": 23,
+                      "StartColumn": 154,
+                      "LiteralType": "Integer",
+                      "Value": "1000"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 1591,
+            "FragmentLength": 7,
+            "StartLine": 23,
+            "StartColumn": 184,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1430,
+            "FragmentLength": 7,
+            "StartLine": 23,
+            "StartColumn": 23,
+            "Value": "SI_Full",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1441,
+            "FragmentLength": 13,
+            "StartLine": 23,
+            "StartColumn": 34,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1441,
+              "FragmentLength": 3,
+              "StartLine": 23,
+              "StartColumn": 34,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1445,
+              "FragmentLength": 9,
+              "StartLine": 23,
+              "StartColumn": 38,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 1625,
+          "FragmentLength": 109,
+          "StartLine": 26,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 1670,
+              "FragmentLength": 7,
+              "StartLine": 26,
+              "StartColumn": 46,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 1670,
+                "FragmentLength": 7,
+                "StartLine": 26,
+                "StartColumn": 46,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 1721,
+            "FragmentLength": 11,
+            "StartLine": 26,
+            "StartColumn": 97,
+            "Value": "OpenAIModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1647,
+            "FragmentLength": 8,
+            "StartLine": 26,
+            "StartColumn": 23,
+            "Value": "SI_Model",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1659,
+            "FragmentLength": 9,
+            "StartLine": 26,
+            "StartColumn": 35,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1659,
+              "FragmentLength": 3,
+              "StartLine": 26,
+              "StartColumn": 35,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1663,
+              "FragmentLength": 5,
+              "StartLine": 26,
+              "StartColumn": 39,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 1774,
+          "FragmentLength": 112,
+          "StartLine": 29,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 1824,
+              "FragmentLength": 7,
+              "StartLine": 29,
+              "StartColumn": 51,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 1824,
+                "FragmentLength": 7,
+                "StartLine": 29,
+                "StartColumn": 51,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 1876,
+            "FragmentLength": 7,
+            "StartLine": 29,
+            "StartColumn": 103,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1796,
+            "FragmentLength": 13,
+            "StartLine": 29,
+            "StartColumn": 23,
+            "Value": "SI_ModelParen",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1813,
+            "FragmentLength": 9,
+            "StartLine": 29,
+            "StartColumn": 40,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1813,
+              "FragmentLength": 3,
+              "StartLine": 29,
+              "StartColumn": 40,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1817,
+              "FragmentLength": 5,
+              "StartLine": 29,
+              "StartColumn": 44,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 1926,
+          "FragmentLength": 148,
+          "StartLine": 32,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 1977,
+              "FragmentLength": 7,
+              "StartLine": 32,
+              "StartColumn": 52,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 1977,
+                "FragmentLength": 7,
+                "StartLine": 32,
+                "StartColumn": 52,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 2028,
+            "FragmentLength": 7,
+            "StartLine": 32,
+            "StartColumn": 103,
+            "Value": "MyModel",
+            "QuoteType": "NotQuoted"
+          },
+          "ExternalModelParameters": {
+            "$type": "StringLiteral",
+            "StartOffset": 2050,
+            "FragmentLength": 21,
+            "StartLine": 32,
+            "StartColumn": 125,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "{\u0022dimension\u0022: 1536}"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1948,
+            "FragmentLength": 14,
+            "StartLine": 32,
+            "StartColumn": 23,
+            "Value": "SI_ModelParams",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1966,
+            "FragmentLength": 9,
+            "StartLine": 32,
+            "StartColumn": 41,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1966,
+              "FragmentLength": 3,
+              "StartLine": 32,
+              "StartColumn": 41,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1970,
+              "FragmentLength": 5,
+              "StartLine": 32,
+              "StartColumn": 45,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 2105,
+          "FragmentLength": 145,
+          "StartLine": 35,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 2152,
+              "FragmentLength": 7,
+              "StartLine": 35,
+              "StartColumn": 48,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 2152,
+                "FragmentLength": 7,
+                "StartLine": 35,
+                "StartColumn": 48,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 2203,
+            "FragmentLength": 11,
+            "StartLine": 35,
+            "StartColumn": 99,
+            "Value": "OpenAIModel",
+            "QuoteType": "NotQuoted"
+          },
+          "VectorIndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 2230,
+              "FragmentLength": 6,
+              "StartLine": 35,
+              "StartColumn": 126,
+              "MetricType": "Cosine",
+              "OptionKind": "VectorMetric"
+            }
+          ],
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 2127,
+            "FragmentLength": 10,
+            "StartLine": 35,
+            "StartColumn": 23,
+            "Value": "SI_VecOpts",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 2141,
+            "FragmentLength": 9,
+            "StartLine": 35,
+            "StartColumn": 37,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2141,
+              "FragmentLength": 3,
+              "StartLine": 35,
+              "StartColumn": 37,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2145,
+              "FragmentLength": 5,
+              "StartLine": 35,
+              "StartColumn": 41,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 2282,
+          "FragmentLength": 108,
+          "StartLine": 38,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 2329,
+              "FragmentLength": 7,
+              "StartLine": 38,
+              "StartColumn": 48,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 2329,
+                "FragmentLength": 7,
+                "StartLine": 38,
+                "StartColumn": 48,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Fulltext"
+            }
+          ],
+          "FulltextStoplistOption": {
+            "$type": "StopListFullTextIndexOption",
+            "StartOffset": 2365,
+            "FragmentLength": 23,
+            "StartLine": 38,
+            "StartColumn": 84,
+            "IsOff": true,
+            "OptionKind": "StopList"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 2304,
+            "FragmentLength": 10,
+            "StartLine": 38,
+            "StartColumn": 23,
+            "Value": "SI_StopOff",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 2318,
+            "FragmentLength": 9,
+            "StartLine": 38,
+            "StartColumn": 37,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2318,
+              "FragmentLength": 3,
+              "StartLine": 38,
+              "StartColumn": 37,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2322,
+              "FragmentLength": 5,
+              "StartLine": 38,
+              "StartColumn": 41,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 2425,
+          "FragmentLength": 111,
+          "StartLine": 41,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 2472,
+              "FragmentLength": 7,
+              "StartLine": 41,
+              "StartColumn": 48,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 2472,
+                "FragmentLength": 7,
+                "StartLine": 41,
+                "StartColumn": 48,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Fulltext"
+            }
+          ],
+          "FulltextStoplistOption": {
+            "$type": "StopListFullTextIndexOption",
+            "StartOffset": 2508,
+            "FragmentLength": 26,
+            "StartLine": 41,
+            "StartColumn": 84,
+            "IsOff": false,
+            "StopListName": {
+              "$type": "Identifier",
+              "StartOffset": 2528,
+              "FragmentLength": 6,
+              "StartLine": 41,
+              "StartColumn": 104,
+              "Value": "SYSTEM",
+              "QuoteType": "NotQuoted"
+            },
+            "OptionKind": "StopList"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 2447,
+            "FragmentLength": 10,
+            "StartLine": 41,
+            "StartColumn": 23,
+            "Value": "SI_StopSys",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 2461,
+            "FragmentLength": 9,
+            "StartLine": 41,
+            "StartColumn": 37,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2461,
+              "FragmentLength": 3,
+              "StartLine": 41,
+              "StartColumn": 37,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2465,
+              "FragmentLength": 5,
+              "StartLine": 41,
+              "StartColumn": 41,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 2569,
+          "FragmentLength": 116,
+          "StartLine": 44,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 2617,
+              "FragmentLength": 7,
+              "StartLine": 44,
+              "StartColumn": 49,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 2617,
+                "FragmentLength": 7,
+                "StartLine": 44,
+                "StartColumn": 49,
+                "Value": "content",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Fulltext"
+            }
+          ],
+          "FulltextStoplistOption": {
+            "$type": "StopListFullTextIndexOption",
+            "StartOffset": 2653,
+            "FragmentLength": 30,
+            "StartLine": 44,
+            "StartColumn": 85,
+            "IsOff": false,
+            "StopListName": {
+              "$type": "Identifier",
+              "StartOffset": 2673,
+              "FragmentLength": 10,
+              "StartLine": 44,
+              "StartColumn": 105,
+              "Value": "MyStoplist",
+              "QuoteType": "NotQuoted"
+            },
+            "OptionKind": "StopList"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 2591,
+            "FragmentLength": 11,
+            "StartLine": 44,
+            "StartColumn": 23,
+            "Value": "SI_StopName",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 2606,
+            "FragmentLength": 9,
+            "StartLine": 44,
+            "StartColumn": 38,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2606,
+              "FragmentLength": 3,
+              "StartLine": 44,
+              "StartColumn": 38,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2610,
+              "FragmentLength": 5,
+              "StartLine": 44,
+              "StartColumn": 42,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 2702,
+          "FragmentLength": 122,
+          "StartLine": 47,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 2748,
+              "FragmentLength": 7,
+              "StartLine": 47,
+              "StartColumn": 47,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 2748,
+                "FragmentLength": 7,
+                "StartLine": 47,
+                "StartColumn": 47,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 2799,
+            "FragmentLength": 11,
+            "StartLine": 47,
+            "StartColumn": 98,
+            "Value": "OpenAIModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 2724,
+            "FragmentLength": 9,
+            "StartLine": 47,
+            "StartColumn": 23,
+            "Value": "SI_MaxDop",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 2737,
+            "FragmentLength": 9,
+            "StartLine": 47,
+            "StartColumn": 36,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2737,
+              "FragmentLength": 3,
+              "StartLine": 47,
+              "StartColumn": 36,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2741,
+              "FragmentLength": 5,
+              "StartLine": 47,
+              "StartColumn": 40,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexExpressionOption",
+              "StartOffset": 2812,
+              "FragmentLength": 10,
+              "StartLine": 47,
+              "StartColumn": 111,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 2821,
+                "FragmentLength": 1,
+                "StartLine": 47,
+                "StartColumn": 120,
+                "LiteralType": "Integer",
+                "Value": "4"
+              },
+              "OptionKind": "MaxDop"
+            }
+          ]
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 2848,
+          "FragmentLength": 130,
+          "StartLine": 50,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 2894,
+              "FragmentLength": 7,
+              "StartLine": 50,
+              "StartColumn": 47,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 2894,
+                "FragmentLength": 7,
+                "StartLine": 50,
+                "StartColumn": 47,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 2945,
+            "FragmentLength": 11,
+            "StartLine": 50,
+            "StartColumn": 98,
+            "Value": "OpenAIModel",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 2870,
+            "FragmentLength": 9,
+            "StartLine": 50,
+            "StartColumn": 23,
+            "Value": "SI_DropEx",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 2883,
+            "FragmentLength": 9,
+            "StartLine": 50,
+            "StartColumn": 36,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2883,
+              "FragmentLength": 3,
+              "StartLine": 50,
+              "StartColumn": 36,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 2887,
+              "FragmentLength": 5,
+              "StartLine": 50,
+              "StartColumn": 40,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexStateOption",
+              "StartOffset": 2958,
+              "FragmentLength": 18,
+              "StartLine": 50,
+              "StartColumn": 111,
+              "OptionState": "On",
+              "OptionKind": "DropExisting"
+            }
+          ]
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 3001,
+          "FragmentLength": 119,
+          "StartLine": 53,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 3043,
+              "FragmentLength": 7,
+              "StartLine": 53,
+              "StartColumn": 43,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 3043,
+                "FragmentLength": 7,
+                "StartLine": 53,
+                "StartColumn": 43,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 3094,
+            "FragmentLength": 11,
+            "StartLine": 53,
+            "StartColumn": 94,
+            "Value": "OpenAIModel",
+            "QuoteType": "NotQuoted"
+          },
+          "OnFileGroupOrPartitionScheme": {
+            "$type": "FileGroupOrPartitionScheme",
+            "StartOffset": 3110,
+            "FragmentLength": 9,
+            "StartLine": 53,
+            "StartColumn": 110,
+            "Name": {
+              "$type": "IdentifierOrValueExpression",
+              "StartOffset": 3110,
+              "FragmentLength": 9,
+              "StartLine": 53,
+              "StartColumn": 110,
+              "Value": "PRIMARY",
+              "Identifier": {
+                "$type": "Identifier",
+                "StartOffset": 3110,
+                "FragmentLength": 9,
+                "StartLine": 53,
+                "StartColumn": 110,
+                "Value": "PRIMARY",
+                "QuoteType": "SquareBracket"
+              }
+            }
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 3023,
+            "FragmentLength": 5,
+            "StartLine": 53,
+            "StartColumn": 23,
+            "Value": "SI_FG",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 3032,
+            "FragmentLength": 9,
+            "StartLine": 53,
+            "StartColumn": 32,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 3032,
+              "FragmentLength": 3,
+              "StartLine": 53,
+              "StartColumn": 32,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 3036,
+              "FragmentLength": 5,
+              "StartLine": 53,
+              "StartColumn": 36,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateSemanticIndexStatement",
+          "StartOffset": 3158,
+          "FragmentLength": 355,
+          "StartLine": 56,
+          "StartColumn": 1,
+          "Columns": [
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 3206,
+              "FragmentLength": 7,
+              "StartLine": 56,
+              "StartColumn": 49,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 3206,
+                "FragmentLength": 7,
+                "StartLine": 56,
+                "StartColumn": 49,
+                "Value": "summary",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Vector"
+            },
+            {
+              "$type": "SemanticIndexColumn",
+              "StartOffset": 3234,
+              "FragmentLength": 77,
+              "StartLine": 56,
+              "StartColumn": 77,
+              "ColumnName": {
+                "$type": "Identifier",
+                "StartOffset": 3234,
+                "FragmentLength": 5,
+                "StartLine": 56,
+                "StartColumn": 77,
+                "Value": "title",
+                "QuoteType": "NotQuoted"
+              },
+              "SearchType": "Fulltext",
+              "ChunkOptions": [
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 3280,
+                  "FragmentLength": 5,
+                  "StartLine": 56,
+                  "StartColumn": 123,
+                  "OptionKind": "Type",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 3280,
+                    "FragmentLength": 5,
+                    "StartLine": 56,
+                    "StartColumn": 123,
+                    "Value": "fixed",
+                    "Identifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 3280,
+                      "FragmentLength": 5,
+                      "StartLine": 56,
+                      "StartColumn": 123,
+                      "Value": "fixed",
+                      "QuoteType": "NotQuoted"
+                    }
+                  }
+                },
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 3294,
+                  "FragmentLength": 3,
+                  "StartLine": 56,
+                  "StartColumn": 137,
+                  "OptionKind": "Size",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 3294,
+                    "FragmentLength": 3,
+                    "StartLine": 56,
+                    "StartColumn": 137,
+                    "Value": "200",
+                    "ValueExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 3294,
+                      "FragmentLength": 3,
+                      "StartLine": 56,
+                      "StartColumn": 137,
+                      "LiteralType": "Integer",
+                      "Value": "200"
+                    }
+                  }
+                },
+                {
+                  "$type": "SemanticIndexChunkOption",
+                  "StartOffset": 3309,
+                  "FragmentLength": 2,
+                  "StartLine": 56,
+                  "StartColumn": 152,
+                  "OptionKind": "Overlap",
+                  "Value": {
+                    "$type": "IdentifierOrValueExpression",
+                    "StartOffset": 3309,
+                    "FragmentLength": 2,
+                    "StartLine": 56,
+                    "StartColumn": 152,
+                    "Value": "25",
+                    "ValueExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 3309,
+                      "FragmentLength": 2,
+                      "StartLine": 56,
+                      "StartColumn": 152,
+                      "LiteralType": "Integer",
+                      "Value": "25"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "ExternalModelName": {
+            "$type": "Identifier",
+            "StartOffset": 3337,
+            "FragmentLength": 11,
+            "StartLine": 56,
+            "StartColumn": 180,
+            "Value": "OpenAIModel",
+            "QuoteType": "NotQuoted"
+          },
+          "ExternalModelParameters": {
+            "$type": "StringLiteral",
+            "StartOffset": 3363,
+            "FragmentLength": 21,
+            "StartLine": 56,
+            "StartColumn": 206,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "{\u0022api_key\u0022: \u0022test\u0022}"
+          },
+          "VectorIndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 3401,
+              "FragmentLength": 6,
+              "StartLine": 56,
+              "StartColumn": 244,
+              "MetricType": "Cosine",
+              "OptionKind": "VectorMetric"
+            },
+            {
+              "$type": "VectorTypeIndexOption",
+              "StartOffset": 3420,
+              "FragmentLength": 4,
+              "StartLine": 56,
+              "StartColumn": 263,
+              "VectorType": "DiskANN",
+              "OptionKind": "VectorType"
+            }
+          ],
+          "FulltextStoplistOption": {
+            "$type": "StopListFullTextIndexOption",
+            "StartOffset": 3439,
+            "FragmentLength": 26,
+            "StartLine": 56,
+            "StartColumn": 282,
+            "IsOff": false,
+            "StopListName": {
+              "$type": "Identifier",
+              "StartOffset": 3459,
+              "FragmentLength": 6,
+              "StartLine": 56,
+              "StartColumn": 302,
+              "Value": "SYSTEM",
+              "QuoteType": "NotQuoted"
+            },
+            "OptionKind": "StopList"
+          },
+          "OnFileGroupOrPartitionScheme": {
+            "$type": "FileGroupOrPartitionScheme",
+            "StartOffset": 3503,
+            "FragmentLength": 9,
+            "StartLine": 56,
+            "StartColumn": 346,
+            "Name": {
+              "$type": "IdentifierOrValueExpression",
+              "StartOffset": 3503,
+              "FragmentLength": 9,
+              "StartLine": 56,
+              "StartColumn": 346,
+              "Value": "PRIMARY",
+              "Identifier": {
+                "$type": "Identifier",
+                "StartOffset": 3503,
+                "FragmentLength": 9,
+                "StartLine": 56,
+                "StartColumn": 346,
+                "Value": "PRIMARY",
+                "QuoteType": "SquareBracket"
+              }
+            }
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 3180,
+            "FragmentLength": 11,
+            "StartLine": 56,
+            "StartColumn": 23,
+            "Value": "SI_Complete",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 3195,
+            "FragmentLength": 9,
+            "StartLine": 56,
+            "StartColumn": 38,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 3195,
+              "FragmentLength": 3,
+              "StartLine": 56,
+              "StartColumn": 38,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 3199,
+              "FragmentLength": 5,
+              "StartLine": 56,
+              "StartColumn": 42,
+              "Value": "books",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexExpressionOption",
+              "StartOffset": 3467,
+              "FragmentLength": 10,
+              "StartLine": 56,
+              "StartColumn": 310,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 3476,
+                "FragmentLength": 1,
+                "StartLine": 56,
+                "StartColumn": 319,
+                "LiteralType": "Integer",
+                "Value": "8"
+              },
+              "OptionKind": "MaxDop"
+            },
+            {
+              "$type": "IndexStateOption",
+              "StartOffset": 3479,
+              "FragmentLength": 19,
+              "StartLine": 56,
+              "StartColumn": 322,
+              "OptionState": "Off",
+              "OptionKind": "DropExisting"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

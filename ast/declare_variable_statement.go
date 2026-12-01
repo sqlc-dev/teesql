@@ -13,7 +13,7 @@ func (d *DeclareVariableStatement) statement() {}
 type DeclareVariableElement struct {
 	Fragment
 	VariableName *Identifier                   `json:"VariableName,omitempty"`
-	DataType     *SqlDataTypeReference         `json:"DataType,omitempty"`
+	DataType     DataTypeReference             `json:"DataType,omitempty"`
 	Value        ScalarExpression              `json:"Value,omitempty"`
 	Nullable     *NullableConstraintDefinition `json:"Nullable,omitempty"`
 }

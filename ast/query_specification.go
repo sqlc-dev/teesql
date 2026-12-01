@@ -24,6 +24,8 @@ type OffsetClause struct {
 	Fragment
 	OffsetExpression ScalarExpression `json:"OffsetExpression,omitempty"`
 	FetchExpression  ScalarExpression `json:"FetchExpression,omitempty"`
+	// WithApproximate is true for FETCH APPROXIMATE / FETCH APPROX.
+	WithApproximate bool `json:"WithApproximate"`
 }
 
 func (*OffsetClause) node() {}

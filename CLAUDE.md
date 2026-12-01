@@ -56,8 +56,8 @@ The `TsqlAstParser/` directory contains a C# tool that generates `ast.json` file
 2. Download the NuGet package (if `packages/` directory is empty):
    ```bash
    mkdir -p packages
-   curl -L -o packages/microsoft.sqlserver.transactsql.scriptdom.170.128.0.nupkg \
-     "https://api.nuget.org/v3-flatcontainer/microsoft.sqlserver.transactsql.scriptdom/170.128.0/microsoft.sqlserver.transactsql.scriptdom.170.128.0.nupkg"
+   curl -L -o packages/microsoft.sqlserver.transactsql.scriptdom.180.154.0.nupkg \
+     "https://api.nuget.org/v3-flatcontainer/microsoft.sqlserver.transactsql.scriptdom/180.154.0/microsoft.sqlserver.transactsql.scriptdom.180.154.0.nupkg"
    ```
 
 3. Build the tool:
@@ -83,10 +83,18 @@ done
 
 ### Limitations
 
-TsqlAstParser uses TSql160Parser (SQL Server 2022) and cannot parse:
-- SQL Server 170+ features (VECTOR indexes, AI functions, JSON enhancements)
-- Fabric DW-specific syntax (CLONE TABLE, CLUSTER BY)
-- Deprecated syntax removed in newer versions
+TsqlAstParser uses TSql180Parser (the newest SQL Server parser in ScriptDom 180.x), or TSqlFabricDWParser when the test name contains `FabricDW`. It cannot parse:
+- Deprecated syntax removed in newer versions (e.g. `*=` joins, `DUMP`/`LOAD`)
 - Intentionally invalid SQL (error test cases)
+- PhaseOne partial statements (their `ast.json` files are hand-written and have no positions)
 
 Tests for unsupported syntax will not have `ast.json` files generated.
+
+## Syncing tests with upstream ScriptDom
+
+Test cases come from [microsoft/SqlScriptDOM](https://github.com/microsoft/SqlScriptDOM) `Test/SqlDom`:
+- `TestScripts/<Name>.sql` → `parser/testdata/<Name>/query.sql`
+- `Baselines<Ver>/<Name>.sql` → `parser/testdata/Baselines<Ver>_<Name>/query.sql`
+- `PhaseOneTestScripts/<Name>.sql` → `parser/testdata/PhaseOne_<Name>/query.sql` (the first, intentionally invalid line is dropped)
+
+When bumping the ScriptDom version, update `TsqlAstParser.csproj` (and the parser class in `Program.cs` if a newer one exists), copy new or changed scripts from upstream, regenerate every `ast.json` that the tool can parse, and mark new tests `{"todo": true}`. Tests the tool cannot parse keep `{"invalid_syntax": true}`.

@@ -1,0 +1,4361 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 2756,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 49,
+      "FragmentLength": 2706,
+      "StartLine": 2,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 49,
+          "FragmentLength": 443,
+          "StartLine": 2,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 49,
+            "FragmentLength": 442,
+            "StartLine": 2,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 56,
+                "FragmentLength": 39,
+                "StartLine": 2,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 56,
+                  "FragmentLength": 26,
+                  "StartLine": 2,
+                  "StartColumn": 8,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 56,
+                    "FragmentLength": 7,
+                    "StartLine": 2,
+                    "StartColumn": 8,
+                    "Value": "DATEADD",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 64,
+                      "FragmentLength": 3,
+                      "StartLine": 2,
+                      "StartColumn": 16,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "day"
+                    },
+                    {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 69,
+                      "FragmentLength": 1,
+                      "StartLine": 2,
+                      "StartColumn": 21,
+                      "LiteralType": "Integer",
+                      "Value": "1"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 72,
+                      "FragmentLength": 9,
+                      "StartLine": 2,
+                      "StartColumn": 24,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 72,
+                        "FragmentLength": 9,
+                        "StartLine": 2,
+                        "StartColumn": 24,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 72,
+                            "FragmentLength": 9,
+                            "StartLine": 2,
+                            "StartColumn": 24,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 86,
+                  "FragmentLength": 9,
+                  "StartLine": 2,
+                  "StartColumn": 38,
+                  "Value": "AddedDate",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 86,
+                    "FragmentLength": 9,
+                    "StartLine": 2,
+                    "StartColumn": 38,
+                    "Value": "AddedDate",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 101,
+                "FragmentLength": 51,
+                "StartLine": 3,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 101,
+                  "FragmentLength": 32,
+                  "StartLine": 3,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 101,
+                    "FragmentLength": 8,
+                    "StartLine": 3,
+                    "StartColumn": 5,
+                    "Value": "DATEDIFF",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 110,
+                      "FragmentLength": 2,
+                      "StartLine": 3,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "mm"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 114,
+                      "FragmentLength": 9,
+                      "StartLine": 3,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 114,
+                        "FragmentLength": 9,
+                        "StartLine": 3,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 114,
+                            "FragmentLength": 9,
+                            "StartLine": 3,
+                            "StartColumn": 18,
+                            "Value": "StartDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 125,
+                      "FragmentLength": 7,
+                      "StartLine": 3,
+                      "StartColumn": 29,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 125,
+                        "FragmentLength": 7,
+                        "StartLine": 3,
+                        "StartColumn": 29,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 125,
+                            "FragmentLength": 7,
+                            "StartLine": 3,
+                            "StartColumn": 29,
+                            "Value": "EndDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 137,
+                  "FragmentLength": 15,
+                  "StartLine": 3,
+                  "StartColumn": 41,
+                  "Value": "MonthDifference",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 137,
+                    "FragmentLength": 15,
+                    "StartLine": 3,
+                    "StartColumn": 41,
+                    "Value": "MonthDifference",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 158,
+                "FragmentLength": 63,
+                "StartLine": 4,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 158,
+                  "FragmentLength": 40,
+                  "StartLine": 4,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 158,
+                    "FragmentLength": 12,
+                    "StartLine": 4,
+                    "StartColumn": 5,
+                    "Value": "DATEDIFF_BIG",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 171,
+                      "FragmentLength": 6,
+                      "StartLine": 4,
+                      "StartColumn": 18,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "second"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 179,
+                      "FragmentLength": 9,
+                      "StartLine": 4,
+                      "StartColumn": 26,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 179,
+                        "FragmentLength": 9,
+                        "StartLine": 4,
+                        "StartColumn": 26,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 179,
+                            "FragmentLength": 9,
+                            "StartLine": 4,
+                            "StartColumn": 26,
+                            "Value": "StartDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 190,
+                      "FragmentLength": 7,
+                      "StartLine": 4,
+                      "StartColumn": 37,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 190,
+                        "FragmentLength": 7,
+                        "StartLine": 4,
+                        "StartColumn": 37,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 190,
+                            "FragmentLength": 7,
+                            "StartLine": 4,
+                            "StartColumn": 37,
+                            "Value": "EndDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 202,
+                  "FragmentLength": 19,
+                  "StartLine": 4,
+                  "StartColumn": 49,
+                  "Value": "BigSecondDifference",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 202,
+                    "FragmentLength": 19,
+                    "StartLine": 4,
+                    "StartColumn": 49,
+                    "Value": "BigSecondDifference",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 227,
+                "FragmentLength": 39,
+                "StartLine": 5,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 227,
+                  "FragmentLength": 26,
+                  "StartLine": 5,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 227,
+                    "FragmentLength": 8,
+                    "StartLine": 5,
+                    "StartColumn": 5,
+                    "Value": "DATENAME",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 236,
+                      "FragmentLength": 5,
+                      "StartLine": 5,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "month"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 243,
+                      "FragmentLength": 9,
+                      "StartLine": 5,
+                      "StartColumn": 21,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 243,
+                        "FragmentLength": 9,
+                        "StartLine": 5,
+                        "StartColumn": 21,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 243,
+                            "FragmentLength": 9,
+                            "StartLine": 5,
+                            "StartColumn": 21,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 257,
+                  "FragmentLength": 9,
+                  "StartLine": 5,
+                  "StartColumn": 35,
+                  "Value": "MonthName",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 257,
+                    "FragmentLength": 9,
+                    "StartLine": 5,
+                    "StartColumn": 35,
+                    "Value": "MonthName",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 272,
+                "FragmentLength": 35,
+                "StartLine": 6,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 272,
+                  "FragmentLength": 23,
+                  "StartLine": 6,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 272,
+                    "FragmentLength": 8,
+                    "StartLine": 6,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 281,
+                      "FragmentLength": 2,
+                      "StartLine": 6,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "wk"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 285,
+                      "FragmentLength": 9,
+                      "StartLine": 6,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 285,
+                        "FragmentLength": 9,
+                        "StartLine": 6,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 285,
+                            "FragmentLength": 9,
+                            "StartLine": 6,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 299,
+                  "FragmentLength": 8,
+                  "StartLine": 6,
+                  "StartColumn": 32,
+                  "Value": "WeekPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 299,
+                    "FragmentLength": 8,
+                    "StartLine": 6,
+                    "StartColumn": 32,
+                    "Value": "WeekPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 313,
+                "FragmentLength": 45,
+                "StartLine": 7,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 313,
+                  "FragmentLength": 31,
+                  "StartLine": 7,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 313,
+                    "FragmentLength": 11,
+                    "StartLine": 7,
+                    "StartColumn": 5,
+                    "Value": "DATE_BUCKET",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 325,
+                      "FragmentLength": 4,
+                      "StartLine": 7,
+                      "StartColumn": 17,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "WEEK"
+                    },
+                    {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 331,
+                      "FragmentLength": 1,
+                      "StartLine": 7,
+                      "StartColumn": 23,
+                      "LiteralType": "Integer",
+                      "Value": "2"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 334,
+                      "FragmentLength": 9,
+                      "StartLine": 7,
+                      "StartColumn": 26,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 334,
+                        "FragmentLength": 9,
+                        "StartLine": 7,
+                        "StartColumn": 26,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 334,
+                            "FragmentLength": 9,
+                            "StartLine": 7,
+                            "StartColumn": 26,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 348,
+                  "FragmentLength": 10,
+                  "StartLine": 7,
+                  "StartColumn": 40,
+                  "Value": "WeekBucket",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 348,
+                    "FragmentLength": 10,
+                    "StartLine": 7,
+                    "StartColumn": 40,
+                    "Value": "WeekBucket",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 364,
+                "FragmentLength": 61,
+                "StartLine": 8,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 364,
+                  "FragmentLength": 42,
+                  "StartLine": 8,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 364,
+                    "FragmentLength": 11,
+                    "StartLine": 8,
+                    "StartColumn": 5,
+                    "Value": "DATE_BUCKET",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 376,
+                      "FragmentLength": 3,
+                      "StartLine": 8,
+                      "StartColumn": 17,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "DAY"
+                    },
+                    {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 381,
+                      "FragmentLength": 1,
+                      "StartLine": 8,
+                      "StartColumn": 22,
+                      "LiteralType": "Integer",
+                      "Value": "7"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 384,
+                      "FragmentLength": 9,
+                      "StartLine": 8,
+                      "StartColumn": 25,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 384,
+                        "FragmentLength": 9,
+                        "StartLine": 8,
+                        "StartColumn": 25,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 384,
+                            "FragmentLength": 9,
+                            "StartLine": 8,
+                            "StartColumn": 25,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 395,
+                      "FragmentLength": 10,
+                      "StartLine": 8,
+                      "StartColumn": 36,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 395,
+                        "FragmentLength": 10,
+                        "StartLine": 8,
+                        "StartColumn": 36,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 395,
+                            "FragmentLength": 10,
+                            "StartLine": 8,
+                            "StartColumn": 36,
+                            "Value": "OriginDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 410,
+                  "FragmentLength": 15,
+                  "StartLine": 8,
+                  "StartColumn": 51,
+                  "Value": "OriginDayBucket",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 410,
+                    "FragmentLength": 15,
+                    "StartLine": 8,
+                    "StartColumn": 51,
+                    "Value": "OriginDayBucket",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 431,
+                "FragmentLength": 44,
+                "StartLine": 9,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 431,
+                  "FragmentLength": 26,
+                  "StartLine": 9,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 431,
+                    "FragmentLength": 9,
+                    "StartLine": 9,
+                    "StartColumn": 5,
+                    "Value": "DATETRUNC",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 441,
+                      "FragmentLength": 4,
+                      "StartLine": 9,
+                      "StartColumn": 15,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "year"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 447,
+                      "FragmentLength": 9,
+                      "StartLine": 9,
+                      "StartColumn": 21,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 447,
+                        "FragmentLength": 9,
+                        "StartLine": 9,
+                        "StartColumn": 21,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 447,
+                            "FragmentLength": 9,
+                            "StartLine": 9,
+                            "StartColumn": 21,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 461,
+                  "FragmentLength": 14,
+                  "StartLine": 9,
+                  "StartColumn": 35,
+                  "Value": "YearTruncation",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 461,
+                    "FragmentLength": 14,
+                    "StartLine": 9,
+                    "StartColumn": 35,
+                    "Value": "YearTruncation",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 476,
+              "FragmentLength": 15,
+              "StartLine": 10,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 481,
+                  "FragmentLength": 10,
+                  "StartLine": 10,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 481,
+                    "FragmentLength": 10,
+                    "StartLine": 10,
+                    "StartColumn": 6,
+                    "SchemaIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 481,
+                      "FragmentLength": 3,
+                      "StartLine": 10,
+                      "StartColumn": 6,
+                      "Value": "dbo",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 485,
+                      "FragmentLength": 6,
+                      "StartLine": 10,
+                      "StartColumn": 10,
+                      "Value": "Orders",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      },
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 594,
+          "FragmentLength": 1974,
+          "StartLine": 13,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 594,
+            "FragmentLength": 1973,
+            "StartLine": 13,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 601,
+                "FragmentLength": 37,
+                "StartLine": 13,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 601,
+                  "FragmentLength": 25,
+                  "StartLine": 13,
+                  "StartColumn": 8,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 601,
+                    "FragmentLength": 8,
+                    "StartLine": 13,
+                    "StartColumn": 8,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 610,
+                      "FragmentLength": 4,
+                      "StartLine": 13,
+                      "StartColumn": 17,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "year"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 616,
+                      "FragmentLength": 9,
+                      "StartLine": 13,
+                      "StartColumn": 23,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 616,
+                        "FragmentLength": 9,
+                        "StartLine": 13,
+                        "StartColumn": 23,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 616,
+                            "FragmentLength": 9,
+                            "StartLine": 13,
+                            "StartColumn": 23,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 630,
+                  "FragmentLength": 8,
+                  "StartLine": 13,
+                  "StartColumn": 37,
+                  "Value": "YearPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 630,
+                    "FragmentLength": 8,
+                    "StartLine": 13,
+                    "StartColumn": 37,
+                    "Value": "YearPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 644,
+                "FragmentLength": 40,
+                "StartLine": 14,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 644,
+                  "FragmentLength": 23,
+                  "StartLine": 14,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 644,
+                    "FragmentLength": 8,
+                    "StartLine": 14,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 653,
+                      "FragmentLength": 2,
+                      "StartLine": 14,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "yy"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 657,
+                      "FragmentLength": 9,
+                      "StartLine": 14,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 657,
+                        "FragmentLength": 9,
+                        "StartLine": 14,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 657,
+                            "FragmentLength": 9,
+                            "StartLine": 14,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 671,
+                  "FragmentLength": 13,
+                  "StartLine": 14,
+                  "StartColumn": 32,
+                  "Value": "YearShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 671,
+                    "FragmentLength": 13,
+                    "StartLine": 14,
+                    "StartColumn": 32,
+                    "Value": "YearShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 690,
+                "FragmentLength": 41,
+                "StartLine": 15,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 690,
+                  "FragmentLength": 25,
+                  "StartLine": 15,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 690,
+                    "FragmentLength": 8,
+                    "StartLine": 15,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 699,
+                      "FragmentLength": 4,
+                      "StartLine": 15,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "yyyy"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 705,
+                      "FragmentLength": 9,
+                      "StartLine": 15,
+                      "StartColumn": 20,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 705,
+                        "FragmentLength": 9,
+                        "StartLine": 15,
+                        "StartColumn": 20,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 705,
+                            "FragmentLength": 9,
+                            "StartLine": 15,
+                            "StartColumn": 20,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 719,
+                  "FragmentLength": 12,
+                  "StartLine": 15,
+                  "StartColumn": 34,
+                  "Value": "YearLongPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 719,
+                    "FragmentLength": 12,
+                    "StartLine": 15,
+                    "StartColumn": 34,
+                    "Value": "YearLongPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 737,
+                "FragmentLength": 43,
+                "StartLine": 16,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 737,
+                  "FragmentLength": 28,
+                  "StartLine": 16,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 737,
+                    "FragmentLength": 8,
+                    "StartLine": 16,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 746,
+                      "FragmentLength": 7,
+                      "StartLine": 16,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "quarter"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 755,
+                      "FragmentLength": 9,
+                      "StartLine": 16,
+                      "StartColumn": 23,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 755,
+                        "FragmentLength": 9,
+                        "StartLine": 16,
+                        "StartColumn": 23,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 755,
+                            "FragmentLength": 9,
+                            "StartLine": 16,
+                            "StartColumn": 23,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 769,
+                  "FragmentLength": 11,
+                  "StartLine": 16,
+                  "StartColumn": 37,
+                  "Value": "QuarterPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 769,
+                    "FragmentLength": 11,
+                    "StartLine": 16,
+                    "StartColumn": 37,
+                    "Value": "QuarterPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 786,
+                "FragmentLength": 43,
+                "StartLine": 17,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 786,
+                  "FragmentLength": 23,
+                  "StartLine": 17,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 786,
+                    "FragmentLength": 8,
+                    "StartLine": 17,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 795,
+                      "FragmentLength": 2,
+                      "StartLine": 17,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "qq"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 799,
+                      "FragmentLength": 9,
+                      "StartLine": 17,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 799,
+                        "FragmentLength": 9,
+                        "StartLine": 17,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 799,
+                            "FragmentLength": 9,
+                            "StartLine": 17,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 813,
+                  "FragmentLength": 16,
+                  "StartLine": 17,
+                  "StartColumn": 32,
+                  "Value": "QuarterShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 813,
+                    "FragmentLength": 16,
+                    "StartLine": 17,
+                    "StartColumn": 32,
+                    "Value": "QuarterShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 835,
+                "FragmentLength": 43,
+                "StartLine": 18,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 835,
+                  "FragmentLength": 22,
+                  "StartLine": 18,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 835,
+                    "FragmentLength": 8,
+                    "StartLine": 18,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 844,
+                      "FragmentLength": 1,
+                      "StartLine": 18,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "q"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 847,
+                      "FragmentLength": 9,
+                      "StartLine": 18,
+                      "StartColumn": 17,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 847,
+                        "FragmentLength": 9,
+                        "StartLine": 18,
+                        "StartColumn": 17,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 847,
+                            "FragmentLength": 9,
+                            "StartLine": 18,
+                            "StartColumn": 17,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 861,
+                  "FragmentLength": 17,
+                  "StartLine": 18,
+                  "StartColumn": 31,
+                  "Value": "QuarterSinglePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 861,
+                    "FragmentLength": 17,
+                    "StartLine": 18,
+                    "StartColumn": 31,
+                    "Value": "QuarterSinglePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 884,
+                "FragmentLength": 39,
+                "StartLine": 19,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 884,
+                  "FragmentLength": 26,
+                  "StartLine": 19,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 884,
+                    "FragmentLength": 8,
+                    "StartLine": 19,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 893,
+                      "FragmentLength": 5,
+                      "StartLine": 19,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "month"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 900,
+                      "FragmentLength": 9,
+                      "StartLine": 19,
+                      "StartColumn": 21,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 900,
+                        "FragmentLength": 9,
+                        "StartLine": 19,
+                        "StartColumn": 21,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 900,
+                            "FragmentLength": 9,
+                            "StartLine": 19,
+                            "StartColumn": 21,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 914,
+                  "FragmentLength": 9,
+                  "StartLine": 19,
+                  "StartColumn": 35,
+                  "Value": "MonthPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 914,
+                    "FragmentLength": 9,
+                    "StartLine": 19,
+                    "StartColumn": 35,
+                    "Value": "MonthPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 929,
+                "FragmentLength": 41,
+                "StartLine": 20,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 929,
+                  "FragmentLength": 23,
+                  "StartLine": 20,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 929,
+                    "FragmentLength": 8,
+                    "StartLine": 20,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 938,
+                      "FragmentLength": 2,
+                      "StartLine": 20,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "mm"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 942,
+                      "FragmentLength": 9,
+                      "StartLine": 20,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 942,
+                        "FragmentLength": 9,
+                        "StartLine": 20,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 942,
+                            "FragmentLength": 9,
+                            "StartLine": 20,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 956,
+                  "FragmentLength": 14,
+                  "StartLine": 20,
+                  "StartColumn": 32,
+                  "Value": "MonthShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 956,
+                    "FragmentLength": 14,
+                    "StartLine": 20,
+                    "StartColumn": 32,
+                    "Value": "MonthShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 976,
+                "FragmentLength": 41,
+                "StartLine": 21,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 976,
+                  "FragmentLength": 22,
+                  "StartLine": 21,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 976,
+                    "FragmentLength": 8,
+                    "StartLine": 21,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 985,
+                      "FragmentLength": 1,
+                      "StartLine": 21,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "m"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 988,
+                      "FragmentLength": 9,
+                      "StartLine": 21,
+                      "StartColumn": 17,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 988,
+                        "FragmentLength": 9,
+                        "StartLine": 21,
+                        "StartColumn": 17,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 988,
+                            "FragmentLength": 9,
+                            "StartLine": 21,
+                            "StartColumn": 17,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1002,
+                  "FragmentLength": 15,
+                  "StartLine": 21,
+                  "StartColumn": 31,
+                  "Value": "MonthSinglePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1002,
+                    "FragmentLength": 15,
+                    "StartLine": 21,
+                    "StartColumn": 31,
+                    "Value": "MonthSinglePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1023,
+                "FragmentLength": 47,
+                "StartLine": 22,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1023,
+                  "FragmentLength": 30,
+                  "StartLine": 22,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1023,
+                    "FragmentLength": 8,
+                    "StartLine": 22,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1032,
+                      "FragmentLength": 9,
+                      "StartLine": 22,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "dayofyear"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1043,
+                      "FragmentLength": 9,
+                      "StartLine": 22,
+                      "StartColumn": 25,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1043,
+                        "FragmentLength": 9,
+                        "StartLine": 22,
+                        "StartColumn": 25,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1043,
+                            "FragmentLength": 9,
+                            "StartLine": 22,
+                            "StartColumn": 25,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1057,
+                  "FragmentLength": 13,
+                  "StartLine": 22,
+                  "StartColumn": 39,
+                  "Value": "DayOfYearPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1057,
+                    "FragmentLength": 13,
+                    "StartLine": 22,
+                    "StartColumn": 39,
+                    "Value": "DayOfYearPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1076,
+                "FragmentLength": 45,
+                "StartLine": 23,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1076,
+                  "FragmentLength": 23,
+                  "StartLine": 23,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1076,
+                    "FragmentLength": 8,
+                    "StartLine": 23,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1085,
+                      "FragmentLength": 2,
+                      "StartLine": 23,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "dy"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1089,
+                      "FragmentLength": 9,
+                      "StartLine": 23,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1089,
+                        "FragmentLength": 9,
+                        "StartLine": 23,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1089,
+                            "FragmentLength": 9,
+                            "StartLine": 23,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1103,
+                  "FragmentLength": 18,
+                  "StartLine": 23,
+                  "StartColumn": 32,
+                  "Value": "DayOfYearShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1103,
+                    "FragmentLength": 18,
+                    "StartLine": 23,
+                    "StartColumn": 32,
+                    "Value": "DayOfYearShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1127,
+                "FragmentLength": 45,
+                "StartLine": 24,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1127,
+                  "FragmentLength": 22,
+                  "StartLine": 24,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1127,
+                    "FragmentLength": 8,
+                    "StartLine": 24,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1136,
+                      "FragmentLength": 1,
+                      "StartLine": 24,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "y"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1139,
+                      "FragmentLength": 9,
+                      "StartLine": 24,
+                      "StartColumn": 17,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1139,
+                        "FragmentLength": 9,
+                        "StartLine": 24,
+                        "StartColumn": 17,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1139,
+                            "FragmentLength": 9,
+                            "StartLine": 24,
+                            "StartColumn": 17,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1153,
+                  "FragmentLength": 19,
+                  "StartLine": 24,
+                  "StartColumn": 31,
+                  "Value": "DayOfYearSinglePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1153,
+                    "FragmentLength": 19,
+                    "StartLine": 24,
+                    "StartColumn": 31,
+                    "Value": "DayOfYearSinglePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1178,
+                "FragmentLength": 35,
+                "StartLine": 25,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1178,
+                  "FragmentLength": 24,
+                  "StartLine": 25,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1178,
+                    "FragmentLength": 8,
+                    "StartLine": 25,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1187,
+                      "FragmentLength": 3,
+                      "StartLine": 25,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "day"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1192,
+                      "FragmentLength": 9,
+                      "StartLine": 25,
+                      "StartColumn": 19,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1192,
+                        "FragmentLength": 9,
+                        "StartLine": 25,
+                        "StartColumn": 19,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1192,
+                            "FragmentLength": 9,
+                            "StartLine": 25,
+                            "StartColumn": 19,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1206,
+                  "FragmentLength": 7,
+                  "StartLine": 25,
+                  "StartColumn": 33,
+                  "Value": "DayPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1206,
+                    "FragmentLength": 7,
+                    "StartLine": 25,
+                    "StartColumn": 33,
+                    "Value": "DayPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1219,
+                "FragmentLength": 39,
+                "StartLine": 26,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1219,
+                  "FragmentLength": 23,
+                  "StartLine": 26,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1219,
+                    "FragmentLength": 8,
+                    "StartLine": 26,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1228,
+                      "FragmentLength": 2,
+                      "StartLine": 26,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "dd"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1232,
+                      "FragmentLength": 9,
+                      "StartLine": 26,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1232,
+                        "FragmentLength": 9,
+                        "StartLine": 26,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1232,
+                            "FragmentLength": 9,
+                            "StartLine": 26,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1246,
+                  "FragmentLength": 12,
+                  "StartLine": 26,
+                  "StartColumn": 32,
+                  "Value": "DayShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1246,
+                    "FragmentLength": 12,
+                    "StartLine": 26,
+                    "StartColumn": 32,
+                    "Value": "DayShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1264,
+                "FragmentLength": 39,
+                "StartLine": 27,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1264,
+                  "FragmentLength": 22,
+                  "StartLine": 27,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1264,
+                    "FragmentLength": 8,
+                    "StartLine": 27,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1273,
+                      "FragmentLength": 1,
+                      "StartLine": 27,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "d"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1276,
+                      "FragmentLength": 9,
+                      "StartLine": 27,
+                      "StartColumn": 17,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1276,
+                        "FragmentLength": 9,
+                        "StartLine": 27,
+                        "StartColumn": 17,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1276,
+                            "FragmentLength": 9,
+                            "StartLine": 27,
+                            "StartColumn": 17,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1290,
+                  "FragmentLength": 13,
+                  "StartLine": 27,
+                  "StartColumn": 31,
+                  "Value": "DaySinglePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1290,
+                    "FragmentLength": 13,
+                    "StartLine": 27,
+                    "StartColumn": 31,
+                    "Value": "DaySinglePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1309,
+                "FragmentLength": 37,
+                "StartLine": 28,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1309,
+                  "FragmentLength": 25,
+                  "StartLine": 28,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1309,
+                    "FragmentLength": 8,
+                    "StartLine": 28,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1318,
+                      "FragmentLength": 4,
+                      "StartLine": 28,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "week"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1324,
+                      "FragmentLength": 9,
+                      "StartLine": 28,
+                      "StartColumn": 20,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1324,
+                        "FragmentLength": 9,
+                        "StartLine": 28,
+                        "StartColumn": 20,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1324,
+                            "FragmentLength": 9,
+                            "StartLine": 28,
+                            "StartColumn": 20,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1338,
+                  "FragmentLength": 8,
+                  "StartLine": 28,
+                  "StartColumn": 34,
+                  "Value": "WeekPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1338,
+                    "FragmentLength": 8,
+                    "StartLine": 28,
+                    "StartColumn": 34,
+                    "Value": "WeekPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1352,
+                "FragmentLength": 40,
+                "StartLine": 29,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1352,
+                  "FragmentLength": 23,
+                  "StartLine": 29,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1352,
+                    "FragmentLength": 8,
+                    "StartLine": 29,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1361,
+                      "FragmentLength": 2,
+                      "StartLine": 29,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "wk"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1365,
+                      "FragmentLength": 9,
+                      "StartLine": 29,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1365,
+                        "FragmentLength": 9,
+                        "StartLine": 29,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1365,
+                            "FragmentLength": 9,
+                            "StartLine": 29,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1379,
+                  "FragmentLength": 13,
+                  "StartLine": 29,
+                  "StartColumn": 32,
+                  "Value": "WeekShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1379,
+                    "FragmentLength": 13,
+                    "StartLine": 29,
+                    "StartColumn": 32,
+                    "Value": "WeekShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1398,
+                "FragmentLength": 38,
+                "StartLine": 30,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1398,
+                  "FragmentLength": 23,
+                  "StartLine": 30,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1398,
+                    "FragmentLength": 8,
+                    "StartLine": 30,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1407,
+                      "FragmentLength": 2,
+                      "StartLine": 30,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "ww"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1411,
+                      "FragmentLength": 9,
+                      "StartLine": 30,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1411,
+                        "FragmentLength": 9,
+                        "StartLine": 30,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1411,
+                            "FragmentLength": 9,
+                            "StartLine": 30,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1425,
+                  "FragmentLength": 11,
+                  "StartLine": 30,
+                  "StartColumn": 32,
+                  "Value": "WeekAltPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1425,
+                    "FragmentLength": 11,
+                    "StartLine": 30,
+                    "StartColumn": 32,
+                    "Value": "WeekAltPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1442,
+                "FragmentLength": 43,
+                "StartLine": 31,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1442,
+                  "FragmentLength": 28,
+                  "StartLine": 31,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1442,
+                    "FragmentLength": 8,
+                    "StartLine": 31,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1451,
+                      "FragmentLength": 7,
+                      "StartLine": 31,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "weekday"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1460,
+                      "FragmentLength": 9,
+                      "StartLine": 31,
+                      "StartColumn": 23,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1460,
+                        "FragmentLength": 9,
+                        "StartLine": 31,
+                        "StartColumn": 23,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1460,
+                            "FragmentLength": 9,
+                            "StartLine": 31,
+                            "StartColumn": 23,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1474,
+                  "FragmentLength": 11,
+                  "StartLine": 31,
+                  "StartColumn": 37,
+                  "Value": "WeekdayPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1474,
+                    "FragmentLength": 11,
+                    "StartLine": 31,
+                    "StartColumn": 37,
+                    "Value": "WeekdayPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1491,
+                "FragmentLength": 43,
+                "StartLine": 32,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1491,
+                  "FragmentLength": 23,
+                  "StartLine": 32,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1491,
+                    "FragmentLength": 8,
+                    "StartLine": 32,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1500,
+                      "FragmentLength": 2,
+                      "StartLine": 32,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "dw"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1504,
+                      "FragmentLength": 9,
+                      "StartLine": 32,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1504,
+                        "FragmentLength": 9,
+                        "StartLine": 32,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1504,
+                            "FragmentLength": 9,
+                            "StartLine": 32,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1518,
+                  "FragmentLength": 16,
+                  "StartLine": 32,
+                  "StartColumn": 32,
+                  "Value": "WeekdayShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1518,
+                    "FragmentLength": 16,
+                    "StartLine": 32,
+                    "StartColumn": 32,
+                    "Value": "WeekdayShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1540,
+                "FragmentLength": 43,
+                "StartLine": 33,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1540,
+                  "FragmentLength": 22,
+                  "StartLine": 33,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1540,
+                    "FragmentLength": 8,
+                    "StartLine": 33,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1549,
+                      "FragmentLength": 1,
+                      "StartLine": 33,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "w"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1552,
+                      "FragmentLength": 9,
+                      "StartLine": 33,
+                      "StartColumn": 17,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1552,
+                        "FragmentLength": 9,
+                        "StartLine": 33,
+                        "StartColumn": 17,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1552,
+                            "FragmentLength": 9,
+                            "StartLine": 33,
+                            "StartColumn": 17,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1566,
+                  "FragmentLength": 17,
+                  "StartLine": 33,
+                  "StartColumn": 31,
+                  "Value": "WeekdaySinglePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1566,
+                    "FragmentLength": 17,
+                    "StartLine": 33,
+                    "StartColumn": 31,
+                    "Value": "WeekdaySinglePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1589,
+                "FragmentLength": 37,
+                "StartLine": 34,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1589,
+                  "FragmentLength": 25,
+                  "StartLine": 34,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1589,
+                    "FragmentLength": 8,
+                    "StartLine": 34,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1598,
+                      "FragmentLength": 4,
+                      "StartLine": 34,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "hour"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1604,
+                      "FragmentLength": 9,
+                      "StartLine": 34,
+                      "StartColumn": 20,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1604,
+                        "FragmentLength": 9,
+                        "StartLine": 34,
+                        "StartColumn": 20,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1604,
+                            "FragmentLength": 9,
+                            "StartLine": 34,
+                            "StartColumn": 20,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1618,
+                  "FragmentLength": 8,
+                  "StartLine": 34,
+                  "StartColumn": 34,
+                  "Value": "HourPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1618,
+                    "FragmentLength": 8,
+                    "StartLine": 34,
+                    "StartColumn": 34,
+                    "Value": "HourPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1632,
+                "FragmentLength": 40,
+                "StartLine": 35,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1632,
+                  "FragmentLength": 23,
+                  "StartLine": 35,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1632,
+                    "FragmentLength": 8,
+                    "StartLine": 35,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1641,
+                      "FragmentLength": 2,
+                      "StartLine": 35,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "hh"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1645,
+                      "FragmentLength": 9,
+                      "StartLine": 35,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1645,
+                        "FragmentLength": 9,
+                        "StartLine": 35,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1645,
+                            "FragmentLength": 9,
+                            "StartLine": 35,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1659,
+                  "FragmentLength": 13,
+                  "StartLine": 35,
+                  "StartColumn": 32,
+                  "Value": "HourShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1659,
+                    "FragmentLength": 13,
+                    "StartLine": 35,
+                    "StartColumn": 32,
+                    "Value": "HourShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1678,
+                "FragmentLength": 41,
+                "StartLine": 36,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1678,
+                  "FragmentLength": 27,
+                  "StartLine": 36,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1678,
+                    "FragmentLength": 8,
+                    "StartLine": 36,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1687,
+                      "FragmentLength": 6,
+                      "StartLine": 36,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "minute"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1695,
+                      "FragmentLength": 9,
+                      "StartLine": 36,
+                      "StartColumn": 22,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1695,
+                        "FragmentLength": 9,
+                        "StartLine": 36,
+                        "StartColumn": 22,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1695,
+                            "FragmentLength": 9,
+                            "StartLine": 36,
+                            "StartColumn": 22,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1709,
+                  "FragmentLength": 10,
+                  "StartLine": 36,
+                  "StartColumn": 36,
+                  "Value": "MinutePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1709,
+                    "FragmentLength": 10,
+                    "StartLine": 36,
+                    "StartColumn": 36,
+                    "Value": "MinutePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1725,
+                "FragmentLength": 42,
+                "StartLine": 37,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1725,
+                  "FragmentLength": 23,
+                  "StartLine": 37,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1725,
+                    "FragmentLength": 8,
+                    "StartLine": 37,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1734,
+                      "FragmentLength": 2,
+                      "StartLine": 37,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "mi"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1738,
+                      "FragmentLength": 9,
+                      "StartLine": 37,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1738,
+                        "FragmentLength": 9,
+                        "StartLine": 37,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1738,
+                            "FragmentLength": 9,
+                            "StartLine": 37,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1752,
+                  "FragmentLength": 15,
+                  "StartLine": 37,
+                  "StartColumn": 32,
+                  "Value": "MinuteShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1752,
+                    "FragmentLength": 15,
+                    "StartLine": 37,
+                    "StartColumn": 32,
+                    "Value": "MinuteShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1773,
+                "FragmentLength": 42,
+                "StartLine": 38,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1773,
+                  "FragmentLength": 22,
+                  "StartLine": 38,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1773,
+                    "FragmentLength": 8,
+                    "StartLine": 38,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1782,
+                      "FragmentLength": 1,
+                      "StartLine": 38,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "n"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1785,
+                      "FragmentLength": 9,
+                      "StartLine": 38,
+                      "StartColumn": 17,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1785,
+                        "FragmentLength": 9,
+                        "StartLine": 38,
+                        "StartColumn": 17,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1785,
+                            "FragmentLength": 9,
+                            "StartLine": 38,
+                            "StartColumn": 17,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1799,
+                  "FragmentLength": 16,
+                  "StartLine": 38,
+                  "StartColumn": 31,
+                  "Value": "MinuteSinglePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1799,
+                    "FragmentLength": 16,
+                    "StartLine": 38,
+                    "StartColumn": 31,
+                    "Value": "MinuteSinglePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1821,
+                "FragmentLength": 41,
+                "StartLine": 39,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1821,
+                  "FragmentLength": 27,
+                  "StartLine": 39,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1821,
+                    "FragmentLength": 8,
+                    "StartLine": 39,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1830,
+                      "FragmentLength": 6,
+                      "StartLine": 39,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "second"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1838,
+                      "FragmentLength": 9,
+                      "StartLine": 39,
+                      "StartColumn": 22,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1838,
+                        "FragmentLength": 9,
+                        "StartLine": 39,
+                        "StartColumn": 22,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1838,
+                            "FragmentLength": 9,
+                            "StartLine": 39,
+                            "StartColumn": 22,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1852,
+                  "FragmentLength": 10,
+                  "StartLine": 39,
+                  "StartColumn": 36,
+                  "Value": "SecondPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1852,
+                    "FragmentLength": 10,
+                    "StartLine": 39,
+                    "StartColumn": 36,
+                    "Value": "SecondPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1868,
+                "FragmentLength": 42,
+                "StartLine": 40,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1868,
+                  "FragmentLength": 23,
+                  "StartLine": 40,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1868,
+                    "FragmentLength": 8,
+                    "StartLine": 40,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1877,
+                      "FragmentLength": 2,
+                      "StartLine": 40,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "ss"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1881,
+                      "FragmentLength": 9,
+                      "StartLine": 40,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1881,
+                        "FragmentLength": 9,
+                        "StartLine": 40,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1881,
+                            "FragmentLength": 9,
+                            "StartLine": 40,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1895,
+                  "FragmentLength": 15,
+                  "StartLine": 40,
+                  "StartColumn": 32,
+                  "Value": "SecondShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1895,
+                    "FragmentLength": 15,
+                    "StartLine": 40,
+                    "StartColumn": 32,
+                    "Value": "SecondShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1916,
+                "FragmentLength": 42,
+                "StartLine": 41,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1916,
+                  "FragmentLength": 22,
+                  "StartLine": 41,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1916,
+                    "FragmentLength": 8,
+                    "StartLine": 41,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1925,
+                      "FragmentLength": 1,
+                      "StartLine": 41,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "s"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1928,
+                      "FragmentLength": 9,
+                      "StartLine": 41,
+                      "StartColumn": 17,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1928,
+                        "FragmentLength": 9,
+                        "StartLine": 41,
+                        "StartColumn": 17,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1928,
+                            "FragmentLength": 9,
+                            "StartLine": 41,
+                            "StartColumn": 17,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1942,
+                  "FragmentLength": 16,
+                  "StartLine": 41,
+                  "StartColumn": 31,
+                  "Value": "SecondSinglePart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1942,
+                    "FragmentLength": 16,
+                    "StartLine": 41,
+                    "StartColumn": 31,
+                    "Value": "SecondSinglePart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1964,
+                "FragmentLength": 51,
+                "StartLine": 42,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 1964,
+                  "FragmentLength": 32,
+                  "StartLine": 42,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 1964,
+                    "FragmentLength": 8,
+                    "StartLine": 42,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 1973,
+                      "FragmentLength": 11,
+                      "StartLine": 42,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "millisecond"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1986,
+                      "FragmentLength": 9,
+                      "StartLine": 42,
+                      "StartColumn": 27,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1986,
+                        "FragmentLength": 9,
+                        "StartLine": 42,
+                        "StartColumn": 27,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1986,
+                            "FragmentLength": 9,
+                            "StartLine": 42,
+                            "StartColumn": 27,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2000,
+                  "FragmentLength": 15,
+                  "StartLine": 42,
+                  "StartColumn": 41,
+                  "Value": "MillisecondPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2000,
+                    "FragmentLength": 15,
+                    "StartLine": 42,
+                    "StartColumn": 41,
+                    "Value": "MillisecondPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2021,
+                "FragmentLength": 47,
+                "StartLine": 43,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2021,
+                  "FragmentLength": 23,
+                  "StartLine": 43,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2021,
+                    "FragmentLength": 8,
+                    "StartLine": 43,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2030,
+                      "FragmentLength": 2,
+                      "StartLine": 43,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "ms"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2034,
+                      "FragmentLength": 9,
+                      "StartLine": 43,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2034,
+                        "FragmentLength": 9,
+                        "StartLine": 43,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2034,
+                            "FragmentLength": 9,
+                            "StartLine": 43,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2048,
+                  "FragmentLength": 20,
+                  "StartLine": 43,
+                  "StartColumn": 32,
+                  "Value": "MillisecondShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2048,
+                    "FragmentLength": 20,
+                    "StartLine": 43,
+                    "StartColumn": 32,
+                    "Value": "MillisecondShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2074,
+                "FragmentLength": 51,
+                "StartLine": 44,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2074,
+                  "FragmentLength": 32,
+                  "StartLine": 44,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2074,
+                    "FragmentLength": 8,
+                    "StartLine": 44,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2083,
+                      "FragmentLength": 11,
+                      "StartLine": 44,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "microsecond"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2096,
+                      "FragmentLength": 9,
+                      "StartLine": 44,
+                      "StartColumn": 27,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2096,
+                        "FragmentLength": 9,
+                        "StartLine": 44,
+                        "StartColumn": 27,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2096,
+                            "FragmentLength": 9,
+                            "StartLine": 44,
+                            "StartColumn": 27,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2110,
+                  "FragmentLength": 15,
+                  "StartLine": 44,
+                  "StartColumn": 41,
+                  "Value": "MicrosecondPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2110,
+                    "FragmentLength": 15,
+                    "StartLine": 44,
+                    "StartColumn": 41,
+                    "Value": "MicrosecondPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2131,
+                "FragmentLength": 48,
+                "StartLine": 45,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2131,
+                  "FragmentLength": 24,
+                  "StartLine": 45,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2131,
+                    "FragmentLength": 8,
+                    "StartLine": 45,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2140,
+                      "FragmentLength": 3,
+                      "StartLine": 45,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "mcs"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2145,
+                      "FragmentLength": 9,
+                      "StartLine": 45,
+                      "StartColumn": 19,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2145,
+                        "FragmentLength": 9,
+                        "StartLine": 45,
+                        "StartColumn": 19,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2145,
+                            "FragmentLength": 9,
+                            "StartLine": 45,
+                            "StartColumn": 19,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2159,
+                  "FragmentLength": 20,
+                  "StartLine": 45,
+                  "StartColumn": 33,
+                  "Value": "MicrosecondShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2159,
+                    "FragmentLength": 20,
+                    "StartLine": 45,
+                    "StartColumn": 33,
+                    "Value": "MicrosecondShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2185,
+                "FragmentLength": 49,
+                "StartLine": 46,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2185,
+                  "FragmentLength": 31,
+                  "StartLine": 46,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2185,
+                    "FragmentLength": 8,
+                    "StartLine": 46,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2194,
+                      "FragmentLength": 10,
+                      "StartLine": 46,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "nanosecond"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2206,
+                      "FragmentLength": 9,
+                      "StartLine": 46,
+                      "StartColumn": 26,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2206,
+                        "FragmentLength": 9,
+                        "StartLine": 46,
+                        "StartColumn": 26,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2206,
+                            "FragmentLength": 9,
+                            "StartLine": 46,
+                            "StartColumn": 26,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2220,
+                  "FragmentLength": 14,
+                  "StartLine": 46,
+                  "StartColumn": 40,
+                  "Value": "NanosecondPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2220,
+                    "FragmentLength": 14,
+                    "StartLine": 46,
+                    "StartColumn": 40,
+                    "Value": "NanosecondPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2240,
+                "FragmentLength": 46,
+                "StartLine": 47,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2240,
+                  "FragmentLength": 23,
+                  "StartLine": 47,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2240,
+                    "FragmentLength": 8,
+                    "StartLine": 47,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2249,
+                      "FragmentLength": 2,
+                      "StartLine": 47,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "ns"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2253,
+                      "FragmentLength": 9,
+                      "StartLine": 47,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2253,
+                        "FragmentLength": 9,
+                        "StartLine": 47,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2253,
+                            "FragmentLength": 9,
+                            "StartLine": 47,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2267,
+                  "FragmentLength": 19,
+                  "StartLine": 47,
+                  "StartColumn": 32,
+                  "Value": "NanosecondShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2267,
+                    "FragmentLength": 19,
+                    "StartLine": 47,
+                    "StartColumn": 32,
+                    "Value": "NanosecondShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2292,
+                "FragmentLength": 51,
+                "StartLine": 48,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2292,
+                  "FragmentLength": 29,
+                  "StartLine": 48,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2292,
+                    "FragmentLength": 8,
+                    "StartLine": 48,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2301,
+                      "FragmentLength": 8,
+                      "StartLine": 48,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "tzoffset"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2311,
+                      "FragmentLength": 9,
+                      "StartLine": 48,
+                      "StartColumn": 24,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2311,
+                        "FragmentLength": 9,
+                        "StartLine": 48,
+                        "StartColumn": 24,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2311,
+                            "FragmentLength": 9,
+                            "StartLine": 48,
+                            "StartColumn": 24,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2325,
+                  "FragmentLength": 18,
+                  "StartLine": 48,
+                  "StartColumn": 38,
+                  "Value": "TimeZoneOffsetPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2325,
+                    "FragmentLength": 18,
+                    "StartLine": 48,
+                    "StartColumn": 38,
+                    "Value": "TimeZoneOffsetPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2349,
+                "FragmentLength": 50,
+                "StartLine": 49,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2349,
+                  "FragmentLength": 23,
+                  "StartLine": 49,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2349,
+                    "FragmentLength": 8,
+                    "StartLine": 49,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2358,
+                      "FragmentLength": 2,
+                      "StartLine": 49,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "tz"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2362,
+                      "FragmentLength": 9,
+                      "StartLine": 49,
+                      "StartColumn": 18,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2362,
+                        "FragmentLength": 9,
+                        "StartLine": 49,
+                        "StartColumn": 18,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2362,
+                            "FragmentLength": 9,
+                            "StartLine": 49,
+                            "StartColumn": 18,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2376,
+                  "FragmentLength": 23,
+                  "StartLine": 49,
+                  "StartColumn": 32,
+                  "Value": "TimeZoneOffsetShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2376,
+                    "FragmentLength": 23,
+                    "StartLine": 49,
+                    "StartColumn": 32,
+                    "Value": "TimeZoneOffsetShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2405,
+                "FragmentLength": 44,
+                "StartLine": 50,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2405,
+                  "FragmentLength": 29,
+                  "StartLine": 50,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2405,
+                    "FragmentLength": 8,
+                    "StartLine": 50,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2414,
+                      "FragmentLength": 8,
+                      "StartLine": 50,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "iso_week"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2424,
+                      "FragmentLength": 9,
+                      "StartLine": 50,
+                      "StartColumn": 24,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2424,
+                        "FragmentLength": 9,
+                        "StartLine": 50,
+                        "StartColumn": 24,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2424,
+                            "FragmentLength": 9,
+                            "StartLine": 50,
+                            "StartColumn": 24,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2438,
+                  "FragmentLength": 11,
+                  "StartLine": 50,
+                  "StartColumn": 38,
+                  "Value": "IsoWeekPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2438,
+                    "FragmentLength": 11,
+                    "StartLine": 50,
+                    "StartColumn": 38,
+                    "Value": "IsoWeekPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2455,
+                "FragmentLength": 46,
+                "StartLine": 51,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2455,
+                  "FragmentLength": 26,
+                  "StartLine": 51,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2455,
+                    "FragmentLength": 8,
+                    "StartLine": 51,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2464,
+                      "FragmentLength": 5,
+                      "StartLine": 51,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "isowk"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2471,
+                      "FragmentLength": 9,
+                      "StartLine": 51,
+                      "StartColumn": 21,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2471,
+                        "FragmentLength": 9,
+                        "StartLine": 51,
+                        "StartColumn": 21,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2471,
+                            "FragmentLength": 9,
+                            "StartLine": 51,
+                            "StartColumn": 21,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2485,
+                  "FragmentLength": 16,
+                  "StartLine": 51,
+                  "StartColumn": 35,
+                  "Value": "IsoWeekShortPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2485,
+                    "FragmentLength": 16,
+                    "StartLine": 51,
+                    "StartColumn": 35,
+                    "Value": "IsoWeekShortPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2507,
+                "FragmentLength": 44,
+                "StartLine": 52,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2507,
+                  "FragmentLength": 26,
+                  "StartLine": 52,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2507,
+                    "FragmentLength": 8,
+                    "StartLine": 52,
+                    "StartColumn": 5,
+                    "Value": "DATEPART",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "IdentifierLiteral",
+                      "StartOffset": 2516,
+                      "FragmentLength": 5,
+                      "StartLine": 52,
+                      "StartColumn": 14,
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "isoww"
+                    },
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2523,
+                      "FragmentLength": 9,
+                      "StartLine": 52,
+                      "StartColumn": 21,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2523,
+                        "FragmentLength": 9,
+                        "StartLine": 52,
+                        "StartColumn": 21,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2523,
+                            "FragmentLength": 9,
+                            "StartLine": 52,
+                            "StartColumn": 21,
+                            "Value": "OrderDate",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2537,
+                  "FragmentLength": 14,
+                  "StartLine": 52,
+                  "StartColumn": 35,
+                  "Value": "IsoWeekAltPart",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2537,
+                    "FragmentLength": 14,
+                    "StartLine": 52,
+                    "StartColumn": 35,
+                    "Value": "IsoWeekAltPart",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 2552,
+              "FragmentLength": 15,
+              "StartLine": 53,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 2557,
+                  "FragmentLength": 10,
+                  "StartLine": 53,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 2557,
+                    "FragmentLength": 10,
+                    "StartLine": 53,
+                    "StartColumn": 6,
+                    "SchemaIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 2557,
+                      "FragmentLength": 3,
+                      "StartLine": 53,
+                      "StartColumn": 6,
+                      "Value": "dbo",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 2561,
+                      "FragmentLength": 6,
+                      "StartLine": 53,
+                      "StartColumn": 10,
+                      "Value": "Orders",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      },
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 2656,
+          "FragmentLength": 99,
+          "StartLine": 56,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 2656,
+            "FragmentLength": 98,
+            "StartLine": 56,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2663,
+                "FragmentLength": 29,
+                "StartLine": 56,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2663,
+                  "FragmentLength": 11,
+                  "StartLine": 56,
+                  "StartColumn": 8,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2663,
+                    "FragmentLength": 3,
+                    "StartLine": 56,
+                    "StartColumn": 8,
+                    "Value": "ABS",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2667,
+                      "FragmentLength": 6,
+                      "StartLine": 56,
+                      "StartColumn": 12,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2667,
+                        "FragmentLength": 6,
+                        "StartLine": 56,
+                        "StartColumn": 12,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2667,
+                            "FragmentLength": 6,
+                            "StartLine": 56,
+                            "StartColumn": 12,
+                            "Value": "Amount",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2678,
+                  "FragmentLength": 14,
+                  "StartLine": 56,
+                  "StartColumn": 23,
+                  "Value": "AbsoluteAmount",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2678,
+                    "FragmentLength": 14,
+                    "StartLine": 56,
+                    "StartColumn": 23,
+                    "Value": "AbsoluteAmount",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 2698,
+                "FragmentLength": 40,
+                "StartLine": 57,
+                "StartColumn": 5,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 2698,
+                  "FragmentLength": 19,
+                  "StartLine": 57,
+                  "StartColumn": 5,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 2698,
+                    "FragmentLength": 5,
+                    "StartLine": 57,
+                    "StartColumn": 5,
+                    "Value": "UPPER",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 2704,
+                      "FragmentLength": 12,
+                      "StartLine": 57,
+                      "StartColumn": 11,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 2704,
+                        "FragmentLength": 12,
+                        "StartLine": 57,
+                        "StartColumn": 11,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 2704,
+                            "FragmentLength": 12,
+                            "StartLine": 57,
+                            "StartColumn": 11,
+                            "Value": "CustomerName",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 2721,
+                  "FragmentLength": 17,
+                  "StartLine": 57,
+                  "StartColumn": 28,
+                  "Value": "UpperCustomerName",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 2721,
+                    "FragmentLength": 17,
+                    "StartLine": 57,
+                    "StartColumn": 28,
+                    "Value": "UpperCustomerName",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 2739,
+              "FragmentLength": 15,
+              "StartLine": 58,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 2744,
+                  "FragmentLength": 10,
+                  "StartLine": 58,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 2744,
+                    "FragmentLength": 10,
+                    "StartLine": 58,
+                    "StartColumn": 6,
+                    "SchemaIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 2744,
+                      "FragmentLength": 3,
+                      "StartLine": 58,
+                      "StartColumn": 6,
+                      "Value": "dbo",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 2748,
+                      "FragmentLength": 6,
+                      "StartLine": 58,
+                      "StartColumn": 10,
+                      "Value": "Orders",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      },
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

@@ -34,6 +34,7 @@ func scriptToJSON(s *ast.Script) jsonNode {
 		}
 		node["Batches"] = batches
 	}
+	node["TrailingGoCount"] = s.TrailingGoCount
 	return addSpan(node, frag(s))
 }
 
@@ -1913,6 +1914,7 @@ func offsetClauseToJSON(oc *ast.OffsetClause) jsonNode {
 	if oc.FetchExpression != nil {
 		node["FetchExpression"] = scalarExpressionToJSON(oc.FetchExpression)
 	}
+	node["WithApproximate"] = oc.WithApproximate
 	return addSpan(node, frag(oc))
 }
 
@@ -1988,6 +1990,7 @@ func topRowFilterToJSON(t *ast.TopRowFilter) jsonNode {
 	}
 	node["Percent"] = t.Percent
 	node["WithTies"] = t.WithTies
+	node["WithApproximate"] = t.WithApproximate
 	return addSpan(node, frag(t))
 }
 
@@ -4010,6 +4013,12 @@ func orderByClauseToJSON(obc *ast.OrderByClause) jsonNode {
 		}
 		node["OrderByElements"] = elems
 	}
+	node["All"] = obc.All
+	if obc.AllSortOrder != "" {
+		node["AllSortOrder"] = obc.AllSortOrder
+	} else {
+		node["AllSortOrder"] = "NotSpecified"
+	}
 	return addSpan(node, frag(obc))
 }
 
@@ -4762,7 +4771,7 @@ func declareVariableElementToJSON(elem *ast.DeclareVariableElement) jsonNode {
 		node["VariableName"] = identifierToJSON(elem.VariableName)
 	}
 	if elem.DataType != nil {
-		node["DataType"] = sqlDataTypeReferenceToJSON(elem.DataType)
+		node["DataType"] = dataTypeReferenceToJSON(elem.DataType)
 	}
 	if elem.Nullable != nil {
 		node["Nullable"] = nullableConstraintToJSON(elem.Nullable)
@@ -10726,9 +10735,27 @@ func dataTypeReferenceToJSON(d ast.DataTypeReference) jsonNode {
 		return addSpan(xmlDataTypeReferenceToJSON(dt), frag(d))
 	case *ast.UserDataTypeReference:
 		return addSpan(userDataTypeReferenceToJSON(dt), frag(d))
+	case *ast.VectorDataTypeReference:
+		return addSpan(vectorDataTypeReferenceToJSON(dt), frag(d))
 	default:
 		return addSpan(jsonNode{"$type": "UnknownDataType"}, frag(d))
 	}
+}
+
+func vectorDataTypeReferenceToJSON(dt *ast.VectorDataTypeReference) jsonNode {
+	node := jsonNode{
+		"$type": "VectorDataTypeReference",
+	}
+	if dt.Dimension != nil {
+		node["Dimension"] = scalarExpressionToJSON(dt.Dimension)
+	}
+	if dt.BaseType != nil {
+		node["BaseType"] = identifierToJSON(dt.BaseType)
+	}
+	if dt.Name != nil {
+		node["Name"] = schemaObjectNameToJSON(dt.Name)
+	}
+	return addSpan(node, frag(dt))
 }
 
 func userDataTypeReferenceToJSON(dt *ast.UserDataTypeReference) jsonNode {

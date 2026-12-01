@@ -1,0 +1,104 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 317,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 317,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateExternalDataSourceStatement",
+          "StartOffset": 0,
+          "FragmentLength": 104,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 28,
+            "FragmentLength": 12,
+            "StartLine": 1,
+            "StartColumn": 29,
+            "Value": "MyDataSource",
+            "QuoteType": "NotQuoted"
+          },
+          "DataSourceType": "EXTERNAL_GENERICS",
+          "Location": {
+            "$type": "StringLiteral",
+            "StartOffset": 67,
+            "FragmentLength": 30,
+            "StartLine": 3,
+            "StartColumn": 16,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "sqlserver://10.10.10.10:1433"
+          }
+        },
+        {
+          "$type": "CreateExternalDataSourceStatement",
+          "StartOffset": 106,
+          "FragmentLength": 121,
+          "StartLine": 6,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 134,
+            "FragmentLength": 10,
+            "StartLine": 6,
+            "StartColumn": 29,
+            "Value": "BlobSource",
+            "QuoteType": "NotQuoted"
+          },
+          "DataSourceType": "EXTERNAL_GENERICS",
+          "Location": {
+            "$type": "StringLiteral",
+            "StartOffset": 171,
+            "FragmentLength": 49,
+            "StartLine": 8,
+            "StartColumn": 16,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "wasbs://container@account.blob.core.windows.net"
+          }
+        },
+        {
+          "$type": "AlterExternalDataSourceStatement",
+          "StartOffset": 229,
+          "FragmentLength": 88,
+          "StartLine": 11,
+          "StartColumn": 1,
+          "PreviousPushDownOption": "ON",
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 256,
+            "FragmentLength": 12,
+            "StartLine": 11,
+            "StartColumn": 28,
+            "Value": "MyDataSource",
+            "QuoteType": "NotQuoted"
+          },
+          "DataSourceType": "HADOOP",
+          "Location": {
+            "$type": "StringLiteral",
+            "StartOffset": 284,
+            "FragmentLength": 32,
+            "StartLine": 11,
+            "StartColumn": 56,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "sqlserver://192.168.1.100:1433"
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

@@ -24,7 +24,12 @@ class Program
 
         string sql = File.ReadAllText(sqlFile);
 
-        var parser = new TSql160Parser(initialQuotedIdentifiers: true);
+        // Use the newest SQL Server parser by default. Fabric DW-only syntax
+        // needs the Fabric DW parser, so pick it for tests named *FabricDW
+        // (matching the upstream SqlScriptDOM test layout).
+        TSqlParser parser = Path.GetFullPath(sqlFile).Contains("FabricDW")
+            ? new TSqlFabricDWParser(initialQuotedIdentifiers: true)
+            : new TSql180Parser(initialQuotedIdentifiers: true);
 
         using var reader = new StringReader(sql);
         var fragment = parser.Parse(reader, out var errors);

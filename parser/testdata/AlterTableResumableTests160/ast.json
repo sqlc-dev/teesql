@@ -1,0 +1,511 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 514,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 71,
+      "FragmentLength": 442,
+      "StartLine": 2,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "AlterTableAddTableElementStatement",
+          "StartOffset": 71,
+          "FragmentLength": 140,
+          "StartLine": 2,
+          "StartColumn": 1,
+          "ExistingRowsCheckEnforcement": "NotSpecified",
+          "Definition": {
+            "$type": "TableDefinition",
+            "StartOffset": 94,
+            "FragmentLength": 116,
+            "StartLine": 2,
+            "StartColumn": 24,
+            "TableConstraints": [
+              {
+                "$type": "UniqueConstraintDefinition",
+                "StartOffset": 94,
+                "FragmentLength": 116,
+                "StartLine": 2,
+                "StartColumn": 24,
+                "Clustered": true,
+                "IsPrimaryKey": true,
+                "Columns": [
+                  {
+                    "$type": "ColumnWithSortOrder",
+                    "StartOffset": 141,
+                    "FragmentLength": 1,
+                    "StartLine": 2,
+                    "StartColumn": 71,
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 141,
+                      "FragmentLength": 1,
+                      "StartLine": 2,
+                      "StartColumn": 71,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 141,
+                        "FragmentLength": 1,
+                        "StartLine": 2,
+                        "StartColumn": 71,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 141,
+                            "FragmentLength": 1,
+                            "StartLine": 2,
+                            "StartColumn": 71,
+                            "Value": "a",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SortOrder": "NotSpecified"
+                  }
+                ],
+                "IndexOptions": [
+                  {
+                    "$type": "OnlineIndexOption",
+                    "StartOffset": 150,
+                    "FragmentLength": 11,
+                    "StartLine": 2,
+                    "StartColumn": 80,
+                    "OptionState": "On",
+                    "OptionKind": "Online"
+                  },
+                  {
+                    "$type": "IndexExpressionOption",
+                    "StartOffset": 163,
+                    "FragmentLength": 10,
+                    "StartLine": 2,
+                    "StartColumn": 93,
+                    "Expression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 172,
+                      "FragmentLength": 1,
+                      "StartLine": 2,
+                      "StartColumn": 102,
+                      "LiteralType": "Integer",
+                      "Value": "2"
+                    },
+                    "OptionKind": "MaxDop"
+                  },
+                  {
+                    "$type": "IndexStateOption",
+                    "StartOffset": 175,
+                    "FragmentLength": 14,
+                    "StartLine": 2,
+                    "StartColumn": 105,
+                    "OptionState": "On",
+                    "OptionKind": "Resumable"
+                  },
+                  {
+                    "$type": "MaxDurationOption",
+                    "StartOffset": 191,
+                    "FragmentLength": 18,
+                    "StartLine": 2,
+                    "StartColumn": 121,
+                    "MaxDuration": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 206,
+                      "FragmentLength": 3,
+                      "StartLine": 2,
+                      "StartColumn": 136,
+                      "LiteralType": "Integer",
+                      "Value": "240"
+                    },
+                    "OptionKind": "MaxDuration"
+                  }
+                ],
+                "IndexType": {
+                  "$type": "IndexType",
+                  "IndexTypeKind": "Clustered"
+                },
+                "ConstraintIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 105,
+                  "FragmentLength": 12,
+                  "StartLine": 2,
+                  "StartColumn": 35,
+                  "Value": "PK_Constrain",
+                  "QuoteType": "NotQuoted"
+                }
+              }
+            ]
+          },
+          "SchemaObjectName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 83,
+            "FragmentLength": 6,
+            "StartLine": 2,
+            "StartColumn": 13,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 83,
+              "FragmentLength": 6,
+              "StartLine": 2,
+              "StartColumn": 13,
+              "Value": "table1",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "AlterTableAddTableElementStatement",
+          "StartOffset": 212,
+          "FragmentLength": 95,
+          "StartLine": 3,
+          "StartColumn": 1,
+          "ExistingRowsCheckEnforcement": "NotSpecified",
+          "Definition": {
+            "$type": "TableDefinition",
+            "StartOffset": 235,
+            "FragmentLength": 71,
+            "StartLine": 3,
+            "StartColumn": 24,
+            "TableConstraints": [
+              {
+                "$type": "UniqueConstraintDefinition",
+                "StartOffset": 235,
+                "FragmentLength": 71,
+                "StartLine": 3,
+                "StartColumn": 24,
+                "Clustered": true,
+                "IsPrimaryKey": true,
+                "Columns": [
+                  {
+                    "$type": "ColumnWithSortOrder",
+                    "StartOffset": 282,
+                    "FragmentLength": 1,
+                    "StartLine": 3,
+                    "StartColumn": 71,
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 282,
+                      "FragmentLength": 1,
+                      "StartLine": 3,
+                      "StartColumn": 71,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 282,
+                        "FragmentLength": 1,
+                        "StartLine": 3,
+                        "StartColumn": 71,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 282,
+                            "FragmentLength": 1,
+                            "StartLine": 3,
+                            "StartColumn": 71,
+                            "Value": "a",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SortOrder": "NotSpecified"
+                  }
+                ],
+                "IndexOptions": [
+                  {
+                    "$type": "IndexStateOption",
+                    "StartOffset": 291,
+                    "FragmentLength": 14,
+                    "StartLine": 3,
+                    "StartColumn": 80,
+                    "OptionState": "On",
+                    "OptionKind": "Resumable"
+                  }
+                ],
+                "IndexType": {
+                  "$type": "IndexType",
+                  "IndexTypeKind": "Clustered"
+                },
+                "ConstraintIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 246,
+                  "FragmentLength": 12,
+                  "StartLine": 3,
+                  "StartColumn": 35,
+                  "Value": "PK_Constrain",
+                  "QuoteType": "NotQuoted"
+                }
+              }
+            ]
+          },
+          "SchemaObjectName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 224,
+            "FragmentLength": 6,
+            "StartLine": 3,
+            "StartColumn": 13,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 224,
+              "FragmentLength": 6,
+              "StartLine": 3,
+              "StartColumn": 13,
+              "Value": "table1",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "AlterTableAddTableElementStatement",
+          "StartOffset": 308,
+          "FragmentLength": 96,
+          "StartLine": 4,
+          "StartColumn": 1,
+          "ExistingRowsCheckEnforcement": "NotSpecified",
+          "Definition": {
+            "$type": "TableDefinition",
+            "StartOffset": 331,
+            "FragmentLength": 72,
+            "StartLine": 4,
+            "StartColumn": 24,
+            "TableConstraints": [
+              {
+                "$type": "UniqueConstraintDefinition",
+                "StartOffset": 331,
+                "FragmentLength": 72,
+                "StartLine": 4,
+                "StartColumn": 24,
+                "Clustered": true,
+                "IsPrimaryKey": true,
+                "Columns": [
+                  {
+                    "$type": "ColumnWithSortOrder",
+                    "StartOffset": 378,
+                    "FragmentLength": 1,
+                    "StartLine": 4,
+                    "StartColumn": 71,
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 378,
+                      "FragmentLength": 1,
+                      "StartLine": 4,
+                      "StartColumn": 71,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 378,
+                        "FragmentLength": 1,
+                        "StartLine": 4,
+                        "StartColumn": 71,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 378,
+                            "FragmentLength": 1,
+                            "StartLine": 4,
+                            "StartColumn": 71,
+                            "Value": "a",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SortOrder": "NotSpecified"
+                  }
+                ],
+                "IndexOptions": [
+                  {
+                    "$type": "IndexStateOption",
+                    "StartOffset": 387,
+                    "FragmentLength": 15,
+                    "StartLine": 4,
+                    "StartColumn": 80,
+                    "OptionState": "Off",
+                    "OptionKind": "Resumable"
+                  }
+                ],
+                "IndexType": {
+                  "$type": "IndexType",
+                  "IndexTypeKind": "Clustered"
+                },
+                "ConstraintIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 342,
+                  "FragmentLength": 12,
+                  "StartLine": 4,
+                  "StartColumn": 35,
+                  "Value": "PK_Constrain",
+                  "QuoteType": "NotQuoted"
+                }
+              }
+            ]
+          },
+          "SchemaObjectName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 320,
+            "FragmentLength": 6,
+            "StartLine": 4,
+            "StartColumn": 13,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 320,
+              "FragmentLength": 6,
+              "StartLine": 4,
+              "StartColumn": 13,
+              "Value": "table1",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "AlterTableAddTableElementStatement",
+          "StartOffset": 405,
+          "FragmentLength": 108,
+          "StartLine": 5,
+          "StartColumn": 1,
+          "ExistingRowsCheckEnforcement": "NotSpecified",
+          "Definition": {
+            "$type": "TableDefinition",
+            "StartOffset": 428,
+            "FragmentLength": 84,
+            "StartLine": 5,
+            "StartColumn": 24,
+            "TableConstraints": [
+              {
+                "$type": "UniqueConstraintDefinition",
+                "StartOffset": 428,
+                "FragmentLength": 84,
+                "StartLine": 5,
+                "StartColumn": 24,
+                "IsPrimaryKey": false,
+                "Columns": [
+                  {
+                    "$type": "ColumnWithSortOrder",
+                    "StartOffset": 460,
+                    "FragmentLength": 1,
+                    "StartLine": 5,
+                    "StartColumn": 56,
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 460,
+                      "FragmentLength": 1,
+                      "StartLine": 5,
+                      "StartColumn": 56,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 460,
+                        "FragmentLength": 1,
+                        "StartLine": 5,
+                        "StartColumn": 56,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 460,
+                            "FragmentLength": 1,
+                            "StartLine": 5,
+                            "StartColumn": 56,
+                            "Value": "b",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SortOrder": "NotSpecified"
+                  }
+                ],
+                "IndexOptions": [
+                  {
+                    "$type": "IndexStateOption",
+                    "StartOffset": 469,
+                    "FragmentLength": 14,
+                    "StartLine": 5,
+                    "StartColumn": 65,
+                    "OptionState": "On",
+                    "OptionKind": "Resumable"
+                  },
+                  {
+                    "$type": "MaxDurationOption",
+                    "StartOffset": 485,
+                    "FragmentLength": 26,
+                    "StartLine": 5,
+                    "StartColumn": 81,
+                    "MaxDuration": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 500,
+                      "FragmentLength": 3,
+                      "StartLine": 5,
+                      "StartColumn": 96,
+                      "LiteralType": "Integer",
+                      "Value": "120"
+                    },
+                    "Unit": "Minutes",
+                    "OptionKind": "MaxDuration"
+                  }
+                ],
+                "ConstraintIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 439,
+                  "FragmentLength": 12,
+                  "StartLine": 5,
+                  "StartColumn": 35,
+                  "Value": "UQ_Constrain",
+                  "QuoteType": "NotQuoted"
+                }
+              }
+            ]
+          },
+          "SchemaObjectName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 417,
+            "FragmentLength": 6,
+            "StartLine": 5,
+            "StartColumn": 13,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 417,
+              "FragmentLength": 6,
+              "StartLine": 5,
+              "StartColumn": 13,
+              "Value": "table1",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

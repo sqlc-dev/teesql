@@ -1,0 +1,227 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 537,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 537,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "AlterExternalModelStatement",
+          "StartOffset": 0,
+          "FragmentLength": 164,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 21,
+            "FragmentLength": 3,
+            "StartLine": 1,
+            "StartColumn": 22,
+            "Value": "abc",
+            "QuoteType": "NotQuoted"
+          },
+          "Location": {
+            "$type": "StringLiteral",
+            "StartOffset": 42,
+            "FragmentLength": 14,
+            "StartLine": 3,
+            "StartColumn": 12,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "new_location"
+          },
+          "ApiFormat": {
+            "$type": "StringLiteral",
+            "StartOffset": 71,
+            "FragmentLength": 8,
+            "StartLine": 4,
+            "StartColumn": 14,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "Ollama"
+          },
+          "ModelType": "EMBEDDINGS",
+          "ModelTypeSpecification": {
+            "$type": "ExternalModelTypeSpecification",
+            "StartOffset": 81,
+            "FragmentLength": 23,
+            "StartLine": 5,
+            "StartColumn": 1,
+            "OptionKind": "EMBEDDINGS"
+          },
+          "ModelName": {
+            "$type": "StringLiteral",
+            "StartOffset": 114,
+            "FragmentLength": 11,
+            "StartLine": 6,
+            "StartColumn": 9,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "new_model"
+          },
+          "Parameters": {
+            "$type": "StringLiteral",
+            "StartOffset": 140,
+            "FragmentLength": 21,
+            "StartLine": 7,
+            "StartColumn": 14,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "{\u0022key\u0022:\u0022new_value\u0022}"
+          }
+        },
+        {
+          "$type": "AlterExternalModelStatement",
+          "StartOffset": 165,
+          "FragmentLength": 53,
+          "StartLine": 9,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 186,
+            "FragmentLength": 3,
+            "StartLine": 9,
+            "StartColumn": 22,
+            "Value": "abc",
+            "QuoteType": "NotQuoted"
+          },
+          "ModelName": {
+            "$type": "StringLiteral",
+            "StartOffset": 204,
+            "FragmentLength": 11,
+            "StartLine": 11,
+            "StartColumn": 9,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "new_model"
+          }
+        },
+        {
+          "$type": "AlterExternalModelStatement",
+          "StartOffset": 219,
+          "FragmentLength": 96,
+          "StartLine": 13,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 240,
+            "FragmentLength": 12,
+            "StartLine": 13,
+            "StartColumn": 22,
+            "Value": "params_model",
+            "QuoteType": "NotQuoted"
+          },
+          "Parameters": {
+            "$type": "StringLiteral",
+            "StartOffset": 272,
+            "FragmentLength": 40,
+            "StartLine": 15,
+            "StartColumn": 14,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "{\u0022temperature\u0022:0.7, \u0022max_tokens\u0022:2048}"
+          }
+        },
+        {
+          "$type": "AlterExternalModelStatement",
+          "StartOffset": 316,
+          "FragmentLength": 121,
+          "StartLine": 17,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 337,
+            "FragmentLength": 8,
+            "StartLine": 17,
+            "StartColumn": 22,
+            "Value": "ml_model",
+            "QuoteType": "NotQuoted"
+          },
+          "ApiFormat": {
+            "$type": "StringLiteral",
+            "StartOffset": 365,
+            "FragmentLength": 8,
+            "StartLine": 19,
+            "StartColumn": 14,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "OpenAI"
+          },
+          "ModelName": {
+            "$type": "StringLiteral",
+            "StartOffset": 383,
+            "FragmentLength": 19,
+            "StartLine": 20,
+            "StartColumn": 9,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "gpt-3.5-turbo-16k"
+          },
+          "Parameters": {
+            "$type": "StringLiteral",
+            "StartOffset": 417,
+            "FragmentLength": 17,
+            "StartLine": 21,
+            "StartColumn": 14,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "{\u0022stream\u0022:true}"
+          }
+        },
+        {
+          "$type": "AlterExternalModelStatement",
+          "StartOffset": 438,
+          "FragmentLength": 99,
+          "StartLine": 23,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 459,
+            "FragmentLength": 15,
+            "StartLine": 23,
+            "StartColumn": 22,
+            "Value": "location_change",
+            "QuoteType": "NotQuoted"
+          },
+          "Location": {
+            "$type": "StringLiteral",
+            "StartOffset": 492,
+            "FragmentLength": 17,
+            "StartLine": 25,
+            "StartColumn": 12,
+            "LiteralType": "String",
+            "IsNational": false,
+            "IsLargeObject": false,
+            "Value": "/new/model/path"
+          },
+          "ModelType": "EMBEDDINGS",
+          "ModelTypeSpecification": {
+            "$type": "ExternalModelTypeSpecification",
+            "StartOffset": 511,
+            "FragmentLength": 23,
+            "StartLine": 26,
+            "StartColumn": 1,
+            "OptionKind": "EMBEDDINGS"
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

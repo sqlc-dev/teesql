@@ -1,0 +1,1706 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 1521,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 301,
+      "FragmentLength": 255,
+      "StartLine": 6,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 301,
+          "FragmentLength": 255,
+          "StartLine": 6,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 301,
+            "FragmentLength": 254,
+            "StartLine": 6,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "TopRowFilter": {
+              "$type": "TopRowFilter",
+              "StartOffset": 308,
+              "FragmentLength": 18,
+              "StartLine": 6,
+              "StartColumn": 8,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 312,
+                "FragmentLength": 2,
+                "StartLine": 6,
+                "StartColumn": 12,
+                "LiteralType": "Integer",
+                "Value": "10"
+              },
+              "Percent": false,
+              "WithTies": false,
+              "WithApproximate": true
+            },
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 327,
+                "FragmentLength": 6,
+                "StartLine": 6,
+                "StartColumn": 27,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 327,
+                  "FragmentLength": 6,
+                  "StartLine": 6,
+                  "StartColumn": 27,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 327,
+                    "FragmentLength": 6,
+                    "StartLine": 6,
+                    "StartColumn": 27,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 327,
+                        "FragmentLength": 2,
+                        "StartLine": 6,
+                        "StartColumn": 27,
+                        "Value": "qt",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 330,
+                        "FragmentLength": 3,
+                        "StartLine": 6,
+                        "StartColumn": 30,
+                        "Value": "qid",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 335,
+                "FragmentLength": 6,
+                "StartLine": 6,
+                "StartColumn": 35,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 335,
+                  "FragmentLength": 6,
+                  "StartLine": 6,
+                  "StartColumn": 35,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 335,
+                    "FragmentLength": 6,
+                    "StartLine": 6,
+                    "StartColumn": 35,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 335,
+                        "FragmentLength": 3,
+                        "StartLine": 6,
+                        "StartColumn": 35,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 339,
+                        "FragmentLength": 2,
+                        "StartLine": 6,
+                        "StartColumn": 39,
+                        "Value": "id",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 343,
+                "FragmentLength": 12,
+                "StartLine": 6,
+                "StartColumn": 43,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 343,
+                  "FragmentLength": 12,
+                  "StartLine": 6,
+                  "StartColumn": 43,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 343,
+                    "FragmentLength": 12,
+                    "StartLine": 6,
+                    "StartColumn": 43,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 343,
+                        "FragmentLength": 3,
+                        "StartLine": 6,
+                        "StartColumn": 43,
+                        "Value": "ann",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 347,
+                        "FragmentLength": 8,
+                        "StartLine": 6,
+                        "StartColumn": 47,
+                        "Value": "distance",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 356,
+              "FragmentLength": 177,
+              "StartLine": 6,
+              "StartColumn": 56,
+              "TableReferences": [
+                {
+                  "$type": "UnqualifiedJoin",
+                  "StartOffset": 361,
+                  "FragmentLength": 172,
+                  "StartLine": 6,
+                  "StartColumn": 61,
+                  "UnqualifiedJoinType": "CrossApply",
+                  "FirstTableReference": {
+                    "$type": "NamedTableReference",
+                    "StartOffset": 361,
+                    "FragmentLength": 13,
+                    "StartLine": 6,
+                    "StartColumn": 61,
+                    "SchemaObject": {
+                      "$type": "SchemaObjectName",
+                      "StartOffset": 361,
+                      "FragmentLength": 10,
+                      "StartLine": 6,
+                      "StartColumn": 61,
+                      "BaseIdentifier": {
+                        "$type": "Identifier",
+                        "StartOffset": 361,
+                        "FragmentLength": 10,
+                        "StartLine": 6,
+                        "StartColumn": 61,
+                        "Value": "QueryTable",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "Count": 1,
+                      "Identifiers": [
+                        {
+                          "$ref": "Identifier"
+                        }
+                      ]
+                    },
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 372,
+                      "FragmentLength": 2,
+                      "StartLine": 6,
+                      "StartColumn": 72,
+                      "Value": "qt",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  },
+                  "SecondTableReference": {
+                    "$type": "VectorSearchTableReference",
+                    "StartOffset": 388,
+                    "FragmentLength": 145,
+                    "StartLine": 8,
+                    "StartColumn": 2,
+                    "Table": {
+                      "$type": "NamedTableReference",
+                      "StartOffset": 414,
+                      "FragmentLength": 16,
+                      "StartLine": 9,
+                      "StartColumn": 12,
+                      "SchemaObject": {
+                        "$type": "SchemaObjectName",
+                        "StartOffset": 414,
+                        "FragmentLength": 9,
+                        "StartLine": 9,
+                        "StartColumn": 12,
+                        "BaseIdentifier": {
+                          "$type": "Identifier",
+                          "StartOffset": 414,
+                          "FragmentLength": 9,
+                          "StartLine": 9,
+                          "StartColumn": 12,
+                          "Value": "graphnode",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$ref": "Identifier"
+                          }
+                        ]
+                      },
+                      "Alias": {
+                        "$type": "Identifier",
+                        "StartOffset": 427,
+                        "FragmentLength": 3,
+                        "StartLine": 9,
+                        "StartColumn": 25,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "ForPath": false
+                    },
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 444,
+                      "FragmentLength": 9,
+                      "StartLine": 10,
+                      "StartColumn": 13,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 444,
+                        "FragmentLength": 9,
+                        "StartLine": 10,
+                        "StartColumn": 13,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 444,
+                            "FragmentLength": 9,
+                            "StartLine": 10,
+                            "StartColumn": 13,
+                            "Value": "embedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SimilarTo": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 470,
+                      "FragmentLength": 13,
+                      "StartLine": 11,
+                      "StartColumn": 16,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 470,
+                        "FragmentLength": 13,
+                        "StartLine": 11,
+                        "StartColumn": 16,
+                        "Count": 2,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 470,
+                            "FragmentLength": 2,
+                            "StartLine": 11,
+                            "StartColumn": 16,
+                            "Value": "qt",
+                            "QuoteType": "NotQuoted"
+                          },
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 473,
+                            "FragmentLength": 10,
+                            "StartLine": 11,
+                            "StartColumn": 19,
+                            "Value": "qembedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "Metric": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 497,
+                      "FragmentLength": 11,
+                      "StartLine": 12,
+                      "StartColumn": 13,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "euclidean"
+                    },
+                    "TopN": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 521,
+                      "FragmentLength": 2,
+                      "StartLine": 13,
+                      "StartColumn": 12,
+                      "LiteralType": "Integer",
+                      "Value": "10"
+                    },
+                    "ForceAnnOnly": false,
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 530,
+                      "FragmentLength": 3,
+                      "StartLine": 14,
+                      "StartColumn": 7,
+                      "Value": "ann",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  }
+                }
+              ]
+            },
+            "OrderByClause": {
+              "$type": "OrderByClause",
+              "StartOffset": 534,
+              "FragmentLength": 21,
+              "StartLine": 15,
+              "StartColumn": 1,
+              "OrderByElements": [
+                {
+                  "$type": "ExpressionWithSortOrder",
+                  "StartOffset": 543,
+                  "FragmentLength": 12,
+                  "StartLine": 15,
+                  "StartColumn": 10,
+                  "SortOrder": "NotSpecified",
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 543,
+                    "FragmentLength": 12,
+                    "StartLine": 15,
+                    "StartColumn": 10,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 543,
+                      "FragmentLength": 12,
+                      "StartLine": 15,
+                      "StartColumn": 10,
+                      "Count": 2,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 543,
+                          "FragmentLength": 3,
+                          "StartLine": 15,
+                          "StartColumn": 10,
+                          "Value": "ann",
+                          "QuoteType": "NotQuoted"
+                        },
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 547,
+                          "FragmentLength": 8,
+                          "StartLine": 15,
+                          "StartColumn": 14,
+                          "Value": "distance",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "All": false,
+              "AllSortOrder": "NotSpecified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 608,
+      "FragmentLength": 260,
+      "StartLine": 19,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 608,
+          "FragmentLength": 260,
+          "StartLine": 19,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 608,
+            "FragmentLength": 259,
+            "StartLine": 19,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "TopRowFilter": {
+              "$type": "TopRowFilter",
+              "StartOffset": 615,
+              "FragmentLength": 23,
+              "StartLine": 19,
+              "StartColumn": 8,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 619,
+                "FragmentLength": 2,
+                "StartLine": 19,
+                "StartColumn": 12,
+                "LiteralType": "Integer",
+                "Value": "10"
+              },
+              "Percent": false,
+              "WithTies": false,
+              "WithApproximate": true
+            },
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 639,
+                "FragmentLength": 6,
+                "StartLine": 19,
+                "StartColumn": 32,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 639,
+                  "FragmentLength": 6,
+                  "StartLine": 19,
+                  "StartColumn": 32,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 639,
+                    "FragmentLength": 6,
+                    "StartLine": 19,
+                    "StartColumn": 32,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 639,
+                        "FragmentLength": 2,
+                        "StartLine": 19,
+                        "StartColumn": 32,
+                        "Value": "qt",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 642,
+                        "FragmentLength": 3,
+                        "StartLine": 19,
+                        "StartColumn": 35,
+                        "Value": "qid",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 647,
+                "FragmentLength": 6,
+                "StartLine": 19,
+                "StartColumn": 40,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 647,
+                  "FragmentLength": 6,
+                  "StartLine": 19,
+                  "StartColumn": 40,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 647,
+                    "FragmentLength": 6,
+                    "StartLine": 19,
+                    "StartColumn": 40,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 647,
+                        "FragmentLength": 3,
+                        "StartLine": 19,
+                        "StartColumn": 40,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 651,
+                        "FragmentLength": 2,
+                        "StartLine": 19,
+                        "StartColumn": 44,
+                        "Value": "id",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 655,
+                "FragmentLength": 12,
+                "StartLine": 19,
+                "StartColumn": 48,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 655,
+                  "FragmentLength": 12,
+                  "StartLine": 19,
+                  "StartColumn": 48,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 655,
+                    "FragmentLength": 12,
+                    "StartLine": 19,
+                    "StartColumn": 48,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 655,
+                        "FragmentLength": 3,
+                        "StartLine": 19,
+                        "StartColumn": 48,
+                        "Value": "ann",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 659,
+                        "FragmentLength": 8,
+                        "StartLine": 19,
+                        "StartColumn": 52,
+                        "Value": "distance",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 668,
+              "FragmentLength": 177,
+              "StartLine": 19,
+              "StartColumn": 61,
+              "TableReferences": [
+                {
+                  "$type": "UnqualifiedJoin",
+                  "StartOffset": 673,
+                  "FragmentLength": 172,
+                  "StartLine": 19,
+                  "StartColumn": 66,
+                  "UnqualifiedJoinType": "CrossApply",
+                  "FirstTableReference": {
+                    "$type": "NamedTableReference",
+                    "StartOffset": 673,
+                    "FragmentLength": 13,
+                    "StartLine": 19,
+                    "StartColumn": 66,
+                    "SchemaObject": {
+                      "$type": "SchemaObjectName",
+                      "StartOffset": 673,
+                      "FragmentLength": 10,
+                      "StartLine": 19,
+                      "StartColumn": 66,
+                      "BaseIdentifier": {
+                        "$type": "Identifier",
+                        "StartOffset": 673,
+                        "FragmentLength": 10,
+                        "StartLine": 19,
+                        "StartColumn": 66,
+                        "Value": "QueryTable",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "Count": 1,
+                      "Identifiers": [
+                        {
+                          "$ref": "Identifier"
+                        }
+                      ]
+                    },
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 684,
+                      "FragmentLength": 2,
+                      "StartLine": 19,
+                      "StartColumn": 77,
+                      "Value": "qt",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  },
+                  "SecondTableReference": {
+                    "$type": "VectorSearchTableReference",
+                    "StartOffset": 700,
+                    "FragmentLength": 145,
+                    "StartLine": 21,
+                    "StartColumn": 2,
+                    "Table": {
+                      "$type": "NamedTableReference",
+                      "StartOffset": 726,
+                      "FragmentLength": 16,
+                      "StartLine": 22,
+                      "StartColumn": 12,
+                      "SchemaObject": {
+                        "$type": "SchemaObjectName",
+                        "StartOffset": 726,
+                        "FragmentLength": 9,
+                        "StartLine": 22,
+                        "StartColumn": 12,
+                        "BaseIdentifier": {
+                          "$type": "Identifier",
+                          "StartOffset": 726,
+                          "FragmentLength": 9,
+                          "StartLine": 22,
+                          "StartColumn": 12,
+                          "Value": "graphnode",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$ref": "Identifier"
+                          }
+                        ]
+                      },
+                      "Alias": {
+                        "$type": "Identifier",
+                        "StartOffset": 739,
+                        "FragmentLength": 3,
+                        "StartLine": 22,
+                        "StartColumn": 25,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "ForPath": false
+                    },
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 756,
+                      "FragmentLength": 9,
+                      "StartLine": 23,
+                      "StartColumn": 13,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 756,
+                        "FragmentLength": 9,
+                        "StartLine": 23,
+                        "StartColumn": 13,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 756,
+                            "FragmentLength": 9,
+                            "StartLine": 23,
+                            "StartColumn": 13,
+                            "Value": "embedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SimilarTo": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 782,
+                      "FragmentLength": 13,
+                      "StartLine": 24,
+                      "StartColumn": 16,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 782,
+                        "FragmentLength": 13,
+                        "StartLine": 24,
+                        "StartColumn": 16,
+                        "Count": 2,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 782,
+                            "FragmentLength": 2,
+                            "StartLine": 24,
+                            "StartColumn": 16,
+                            "Value": "qt",
+                            "QuoteType": "NotQuoted"
+                          },
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 785,
+                            "FragmentLength": 10,
+                            "StartLine": 24,
+                            "StartColumn": 19,
+                            "Value": "qembedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "Metric": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 809,
+                      "FragmentLength": 11,
+                      "StartLine": 25,
+                      "StartColumn": 13,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "euclidean"
+                    },
+                    "TopN": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 833,
+                      "FragmentLength": 2,
+                      "StartLine": 26,
+                      "StartColumn": 12,
+                      "LiteralType": "Integer",
+                      "Value": "10"
+                    },
+                    "ForceAnnOnly": false,
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 842,
+                      "FragmentLength": 3,
+                      "StartLine": 27,
+                      "StartColumn": 7,
+                      "Value": "ann",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  }
+                }
+              ]
+            },
+            "OrderByClause": {
+              "$type": "OrderByClause",
+              "StartOffset": 846,
+              "FragmentLength": 21,
+              "StartLine": 28,
+              "StartColumn": 1,
+              "OrderByElements": [
+                {
+                  "$type": "ExpressionWithSortOrder",
+                  "StartOffset": 855,
+                  "FragmentLength": 12,
+                  "StartLine": 28,
+                  "StartColumn": 10,
+                  "SortOrder": "NotSpecified",
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 855,
+                    "FragmentLength": 12,
+                    "StartLine": 28,
+                    "StartColumn": 10,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 855,
+                      "FragmentLength": 12,
+                      "StartLine": 28,
+                      "StartColumn": 10,
+                      "Count": 2,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 855,
+                          "FragmentLength": 3,
+                          "StartLine": 28,
+                          "StartColumn": 10,
+                          "Value": "ann",
+                          "QuoteType": "NotQuoted"
+                        },
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 859,
+                          "FragmentLength": 8,
+                          "StartLine": 28,
+                          "StartColumn": 14,
+                          "Value": "distance",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "All": false,
+              "AllSortOrder": "NotSpecified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 920,
+      "FragmentLength": 267,
+      "StartLine": 32,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 920,
+          "FragmentLength": 267,
+          "StartLine": 32,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 920,
+            "FragmentLength": 266,
+            "StartLine": 32,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 927,
+                "FragmentLength": 6,
+                "StartLine": 32,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 927,
+                  "FragmentLength": 6,
+                  "StartLine": 32,
+                  "StartColumn": 8,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 927,
+                    "FragmentLength": 6,
+                    "StartLine": 32,
+                    "StartColumn": 8,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 927,
+                        "FragmentLength": 2,
+                        "StartLine": 32,
+                        "StartColumn": 8,
+                        "Value": "qt",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 930,
+                        "FragmentLength": 3,
+                        "StartLine": 32,
+                        "StartColumn": 11,
+                        "Value": "qid",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 935,
+                "FragmentLength": 6,
+                "StartLine": 32,
+                "StartColumn": 16,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 935,
+                  "FragmentLength": 6,
+                  "StartLine": 32,
+                  "StartColumn": 16,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 935,
+                    "FragmentLength": 6,
+                    "StartLine": 32,
+                    "StartColumn": 16,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 935,
+                        "FragmentLength": 3,
+                        "StartLine": 32,
+                        "StartColumn": 16,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 939,
+                        "FragmentLength": 2,
+                        "StartLine": 32,
+                        "StartColumn": 20,
+                        "Value": "id",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 943,
+                "FragmentLength": 12,
+                "StartLine": 32,
+                "StartColumn": 24,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 943,
+                  "FragmentLength": 12,
+                  "StartLine": 32,
+                  "StartColumn": 24,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 943,
+                    "FragmentLength": 12,
+                    "StartLine": 32,
+                    "StartColumn": 24,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 943,
+                        "FragmentLength": 3,
+                        "StartLine": 32,
+                        "StartColumn": 24,
+                        "Value": "ann",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 947,
+                        "FragmentLength": 8,
+                        "StartLine": 32,
+                        "StartColumn": 28,
+                        "Value": "distance",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 956,
+              "FragmentLength": 177,
+              "StartLine": 32,
+              "StartColumn": 37,
+              "TableReferences": [
+                {
+                  "$type": "UnqualifiedJoin",
+                  "StartOffset": 961,
+                  "FragmentLength": 172,
+                  "StartLine": 32,
+                  "StartColumn": 42,
+                  "UnqualifiedJoinType": "CrossApply",
+                  "FirstTableReference": {
+                    "$type": "NamedTableReference",
+                    "StartOffset": 961,
+                    "FragmentLength": 13,
+                    "StartLine": 32,
+                    "StartColumn": 42,
+                    "SchemaObject": {
+                      "$type": "SchemaObjectName",
+                      "StartOffset": 961,
+                      "FragmentLength": 10,
+                      "StartLine": 32,
+                      "StartColumn": 42,
+                      "BaseIdentifier": {
+                        "$type": "Identifier",
+                        "StartOffset": 961,
+                        "FragmentLength": 10,
+                        "StartLine": 32,
+                        "StartColumn": 42,
+                        "Value": "QueryTable",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "Count": 1,
+                      "Identifiers": [
+                        {
+                          "$ref": "Identifier"
+                        }
+                      ]
+                    },
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 972,
+                      "FragmentLength": 2,
+                      "StartLine": 32,
+                      "StartColumn": 53,
+                      "Value": "qt",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  },
+                  "SecondTableReference": {
+                    "$type": "VectorSearchTableReference",
+                    "StartOffset": 988,
+                    "FragmentLength": 145,
+                    "StartLine": 34,
+                    "StartColumn": 2,
+                    "Table": {
+                      "$type": "NamedTableReference",
+                      "StartOffset": 1014,
+                      "FragmentLength": 16,
+                      "StartLine": 35,
+                      "StartColumn": 12,
+                      "SchemaObject": {
+                        "$type": "SchemaObjectName",
+                        "StartOffset": 1014,
+                        "FragmentLength": 9,
+                        "StartLine": 35,
+                        "StartColumn": 12,
+                        "BaseIdentifier": {
+                          "$type": "Identifier",
+                          "StartOffset": 1014,
+                          "FragmentLength": 9,
+                          "StartLine": 35,
+                          "StartColumn": 12,
+                          "Value": "graphnode",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$ref": "Identifier"
+                          }
+                        ]
+                      },
+                      "Alias": {
+                        "$type": "Identifier",
+                        "StartOffset": 1027,
+                        "FragmentLength": 3,
+                        "StartLine": 35,
+                        "StartColumn": 25,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "ForPath": false
+                    },
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1044,
+                      "FragmentLength": 9,
+                      "StartLine": 36,
+                      "StartColumn": 13,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1044,
+                        "FragmentLength": 9,
+                        "StartLine": 36,
+                        "StartColumn": 13,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1044,
+                            "FragmentLength": 9,
+                            "StartLine": 36,
+                            "StartColumn": 13,
+                            "Value": "embedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SimilarTo": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1070,
+                      "FragmentLength": 13,
+                      "StartLine": 37,
+                      "StartColumn": 16,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1070,
+                        "FragmentLength": 13,
+                        "StartLine": 37,
+                        "StartColumn": 16,
+                        "Count": 2,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1070,
+                            "FragmentLength": 2,
+                            "StartLine": 37,
+                            "StartColumn": 16,
+                            "Value": "qt",
+                            "QuoteType": "NotQuoted"
+                          },
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1073,
+                            "FragmentLength": 10,
+                            "StartLine": 37,
+                            "StartColumn": 19,
+                            "Value": "qembedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "Metric": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 1097,
+                      "FragmentLength": 11,
+                      "StartLine": 38,
+                      "StartColumn": 13,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "euclidean"
+                    },
+                    "TopN": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 1121,
+                      "FragmentLength": 2,
+                      "StartLine": 39,
+                      "StartColumn": 12,
+                      "LiteralType": "Integer",
+                      "Value": "10"
+                    },
+                    "ForceAnnOnly": false,
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 1130,
+                      "FragmentLength": 3,
+                      "StartLine": 40,
+                      "StartColumn": 7,
+                      "Value": "ann",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  }
+                }
+              ]
+            },
+            "OrderByClause": {
+              "$type": "OrderByClause",
+              "StartOffset": 1134,
+              "FragmentLength": 21,
+              "StartLine": 41,
+              "StartColumn": 1,
+              "OrderByElements": [
+                {
+                  "$type": "ExpressionWithSortOrder",
+                  "StartOffset": 1143,
+                  "FragmentLength": 12,
+                  "StartLine": 41,
+                  "StartColumn": 10,
+                  "SortOrder": "NotSpecified",
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 1143,
+                    "FragmentLength": 12,
+                    "StartLine": 41,
+                    "StartColumn": 10,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 1143,
+                      "FragmentLength": 12,
+                      "StartLine": 41,
+                      "StartColumn": 10,
+                      "Count": 2,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 1143,
+                          "FragmentLength": 3,
+                          "StartLine": 41,
+                          "StartColumn": 10,
+                          "Value": "ann",
+                          "QuoteType": "NotQuoted"
+                        },
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 1147,
+                          "FragmentLength": 8,
+                          "StartLine": 41,
+                          "StartColumn": 14,
+                          "Value": "distance",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "All": false,
+              "AllSortOrder": "NotSpecified"
+            },
+            "OffsetClause": {
+              "$type": "OffsetClause",
+              "StartOffset": 1156,
+              "FragmentLength": 30,
+              "StartLine": 42,
+              "StartColumn": 1,
+              "FetchExpression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 1174,
+                "FragmentLength": 2,
+                "StartLine": 42,
+                "StartColumn": 19,
+                "LiteralType": "Integer",
+                "Value": "10"
+              },
+              "WithApproximate": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 1245,
+      "FragmentLength": 272,
+      "StartLine": 46,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 1245,
+          "FragmentLength": 272,
+          "StartLine": 46,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 1245,
+            "FragmentLength": 271,
+            "StartLine": 46,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1252,
+                "FragmentLength": 6,
+                "StartLine": 46,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 1252,
+                  "FragmentLength": 6,
+                  "StartLine": 46,
+                  "StartColumn": 8,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 1252,
+                    "FragmentLength": 6,
+                    "StartLine": 46,
+                    "StartColumn": 8,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 1252,
+                        "FragmentLength": 2,
+                        "StartLine": 46,
+                        "StartColumn": 8,
+                        "Value": "qt",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 1255,
+                        "FragmentLength": 3,
+                        "StartLine": 46,
+                        "StartColumn": 11,
+                        "Value": "qid",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1260,
+                "FragmentLength": 6,
+                "StartLine": 46,
+                "StartColumn": 16,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 1260,
+                  "FragmentLength": 6,
+                  "StartLine": 46,
+                  "StartColumn": 16,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 1260,
+                    "FragmentLength": 6,
+                    "StartLine": 46,
+                    "StartColumn": 16,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 1260,
+                        "FragmentLength": 3,
+                        "StartLine": 46,
+                        "StartColumn": 16,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 1264,
+                        "FragmentLength": 2,
+                        "StartLine": 46,
+                        "StartColumn": 20,
+                        "Value": "id",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1268,
+                "FragmentLength": 12,
+                "StartLine": 46,
+                "StartColumn": 24,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 1268,
+                  "FragmentLength": 12,
+                  "StartLine": 46,
+                  "StartColumn": 24,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 1268,
+                    "FragmentLength": 12,
+                    "StartLine": 46,
+                    "StartColumn": 24,
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 1268,
+                        "FragmentLength": 3,
+                        "StartLine": 46,
+                        "StartColumn": 24,
+                        "Value": "ann",
+                        "QuoteType": "NotQuoted"
+                      },
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 1272,
+                        "FragmentLength": 8,
+                        "StartLine": 46,
+                        "StartColumn": 28,
+                        "Value": "distance",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 1281,
+              "FragmentLength": 177,
+              "StartLine": 46,
+              "StartColumn": 37,
+              "TableReferences": [
+                {
+                  "$type": "UnqualifiedJoin",
+                  "StartOffset": 1286,
+                  "FragmentLength": 172,
+                  "StartLine": 46,
+                  "StartColumn": 42,
+                  "UnqualifiedJoinType": "CrossApply",
+                  "FirstTableReference": {
+                    "$type": "NamedTableReference",
+                    "StartOffset": 1286,
+                    "FragmentLength": 13,
+                    "StartLine": 46,
+                    "StartColumn": 42,
+                    "SchemaObject": {
+                      "$type": "SchemaObjectName",
+                      "StartOffset": 1286,
+                      "FragmentLength": 10,
+                      "StartLine": 46,
+                      "StartColumn": 42,
+                      "BaseIdentifier": {
+                        "$type": "Identifier",
+                        "StartOffset": 1286,
+                        "FragmentLength": 10,
+                        "StartLine": 46,
+                        "StartColumn": 42,
+                        "Value": "QueryTable",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "Count": 1,
+                      "Identifiers": [
+                        {
+                          "$ref": "Identifier"
+                        }
+                      ]
+                    },
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 1297,
+                      "FragmentLength": 2,
+                      "StartLine": 46,
+                      "StartColumn": 53,
+                      "Value": "qt",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  },
+                  "SecondTableReference": {
+                    "$type": "VectorSearchTableReference",
+                    "StartOffset": 1313,
+                    "FragmentLength": 145,
+                    "StartLine": 48,
+                    "StartColumn": 2,
+                    "Table": {
+                      "$type": "NamedTableReference",
+                      "StartOffset": 1339,
+                      "FragmentLength": 16,
+                      "StartLine": 49,
+                      "StartColumn": 12,
+                      "SchemaObject": {
+                        "$type": "SchemaObjectName",
+                        "StartOffset": 1339,
+                        "FragmentLength": 9,
+                        "StartLine": 49,
+                        "StartColumn": 12,
+                        "BaseIdentifier": {
+                          "$type": "Identifier",
+                          "StartOffset": 1339,
+                          "FragmentLength": 9,
+                          "StartLine": 49,
+                          "StartColumn": 12,
+                          "Value": "graphnode",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$ref": "Identifier"
+                          }
+                        ]
+                      },
+                      "Alias": {
+                        "$type": "Identifier",
+                        "StartOffset": 1352,
+                        "FragmentLength": 3,
+                        "StartLine": 49,
+                        "StartColumn": 25,
+                        "Value": "src",
+                        "QuoteType": "NotQuoted"
+                      },
+                      "ForPath": false
+                    },
+                    "Column": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1369,
+                      "FragmentLength": 9,
+                      "StartLine": 50,
+                      "StartColumn": 13,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1369,
+                        "FragmentLength": 9,
+                        "StartLine": 50,
+                        "StartColumn": 13,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1369,
+                            "FragmentLength": 9,
+                            "StartLine": 50,
+                            "StartColumn": 13,
+                            "Value": "embedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "SimilarTo": {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 1395,
+                      "FragmentLength": 13,
+                      "StartLine": 51,
+                      "StartColumn": 16,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 1395,
+                        "FragmentLength": 13,
+                        "StartLine": 51,
+                        "StartColumn": 16,
+                        "Count": 2,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1395,
+                            "FragmentLength": 2,
+                            "StartLine": 51,
+                            "StartColumn": 16,
+                            "Value": "qt",
+                            "QuoteType": "NotQuoted"
+                          },
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 1398,
+                            "FragmentLength": 10,
+                            "StartLine": 51,
+                            "StartColumn": 19,
+                            "Value": "qembedding",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    },
+                    "Metric": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 1422,
+                      "FragmentLength": 11,
+                      "StartLine": 52,
+                      "StartColumn": 13,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "euclidean"
+                    },
+                    "TopN": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 1446,
+                      "FragmentLength": 2,
+                      "StartLine": 53,
+                      "StartColumn": 12,
+                      "LiteralType": "Integer",
+                      "Value": "10"
+                    },
+                    "ForceAnnOnly": false,
+                    "Alias": {
+                      "$type": "Identifier",
+                      "StartOffset": 1455,
+                      "FragmentLength": 3,
+                      "StartLine": 54,
+                      "StartColumn": 7,
+                      "Value": "ann",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "ForPath": false
+                  }
+                }
+              ]
+            },
+            "OrderByClause": {
+              "$type": "OrderByClause",
+              "StartOffset": 1459,
+              "FragmentLength": 21,
+              "StartLine": 55,
+              "StartColumn": 1,
+              "OrderByElements": [
+                {
+                  "$type": "ExpressionWithSortOrder",
+                  "StartOffset": 1468,
+                  "FragmentLength": 12,
+                  "StartLine": 55,
+                  "StartColumn": 10,
+                  "SortOrder": "NotSpecified",
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 1468,
+                    "FragmentLength": 12,
+                    "StartLine": 55,
+                    "StartColumn": 10,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 1468,
+                      "FragmentLength": 12,
+                      "StartLine": 55,
+                      "StartColumn": 10,
+                      "Count": 2,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 1468,
+                          "FragmentLength": 3,
+                          "StartLine": 55,
+                          "StartColumn": 10,
+                          "Value": "ann",
+                          "QuoteType": "NotQuoted"
+                        },
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 1472,
+                          "FragmentLength": 8,
+                          "StartLine": 55,
+                          "StartColumn": 14,
+                          "Value": "distance",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "All": false,
+              "AllSortOrder": "NotSpecified"
+            },
+            "OffsetClause": {
+              "$type": "OffsetClause",
+              "StartOffset": 1481,
+              "FragmentLength": 35,
+              "StartLine": 56,
+              "StartColumn": 1,
+              "FetchExpression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 1504,
+                "FragmentLength": 2,
+                "StartLine": 56,
+                "StartColumn": 24,
+                "LiteralType": "Integer",
+                "Value": "10"
+              },
+              "WithApproximate": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 1
+}

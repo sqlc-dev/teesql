@@ -1,0 +1,1051 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 652,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 487,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 0,
+          "FragmentLength": 28,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 0,
+            "FragmentLength": 27,
+            "StartLine": 1,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 7,
+                "FragmentLength": 20,
+                "StartLine": 1,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 7,
+                  "FragmentLength": 20,
+                  "StartLine": 1,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "StringLiteral",
+                    "StartOffset": 20,
+                    "FragmentLength": 6,
+                    "StartLine": 1,
+                    "StartColumn": 21,
+                    "LiteralType": "String",
+                    "IsNational": false,
+                    "IsLargeObject": false,
+                    "Value": "text"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 30,
+          "FragmentLength": 52,
+          "StartLine": 3,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 30,
+            "FragmentLength": 51,
+            "StartLine": 3,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 37,
+                "FragmentLength": 24,
+                "StartLine": 3,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 37,
+                  "FragmentLength": 24,
+                  "StartLine": 3,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 50,
+                    "FragmentLength": 10,
+                    "StartLine": 3,
+                    "StartColumn": 21,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 50,
+                      "FragmentLength": 10,
+                      "StartLine": 3,
+                      "StartColumn": 21,
+                      "Count": 2,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 50,
+                          "FragmentLength": 1,
+                          "StartLine": 3,
+                          "StartColumn": 21,
+                          "Value": "t",
+                          "QuoteType": "NotQuoted"
+                        },
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 52,
+                          "FragmentLength": 8,
+                          "StartLine": 3,
+                          "StartColumn": 23,
+                          "Value": "text_col",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 62,
+              "FragmentLength": 19,
+              "StartLine": 4,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 67,
+                  "FragmentLength": 14,
+                  "StartLine": 4,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 67,
+                    "FragmentLength": 9,
+                    "StartLine": 4,
+                    "StartColumn": 6,
+                    "SchemaIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 67,
+                      "FragmentLength": 3,
+                      "StartLine": 4,
+                      "StartColumn": 6,
+                      "Value": "dbo",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 71,
+                      "FragmentLength": 5,
+                      "StartLine": 4,
+                      "StartColumn": 10,
+                      "Value": "Texts",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 2,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      },
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "Alias": {
+                    "$type": "Identifier",
+                    "StartOffset": 80,
+                    "FragmentLength": 1,
+                    "StartLine": 4,
+                    "StartColumn": 19,
+                    "Value": "t",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 84,
+          "FragmentLength": 41,
+          "StartLine": 6,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 84,
+            "FragmentLength": 40,
+            "StartLine": 6,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 91,
+                "FragmentLength": 22,
+                "StartLine": 6,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 91,
+                  "FragmentLength": 22,
+                  "StartLine": 6,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 104,
+                    "FragmentLength": 8,
+                    "StartLine": 6,
+                    "StartColumn": 21,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 104,
+                      "FragmentLength": 8,
+                      "StartLine": 6,
+                      "StartColumn": 21,
+                      "Count": 1,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 104,
+                          "FragmentLength": 8,
+                          "StartLine": 6,
+                          "StartColumn": 21,
+                          "Value": "text_col",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 114,
+              "FragmentLength": 10,
+              "StartLine": 7,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 119,
+                  "FragmentLength": 5,
+                  "StartLine": 7,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 119,
+                    "FragmentLength": 5,
+                    "StartLine": 7,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 119,
+                      "FragmentLength": 5,
+                      "StartLine": 7,
+                      "StartColumn": 6,
+                      "Value": "Texts",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$type": "DeclareVariableStatement",
+          "StartOffset": 127,
+          "FragmentLength": 47,
+          "StartLine": 9,
+          "StartColumn": 1,
+          "Declarations": [
+            {
+              "$type": "DeclareVariableElement",
+              "StartOffset": 135,
+              "FragmentLength": 38,
+              "StartLine": 9,
+              "StartColumn": 9,
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 135,
+                "FragmentLength": 3,
+                "StartLine": 9,
+                "StartColumn": 9,
+                "Value": "@s0",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "SqlDataTypeReference",
+                "StartOffset": 142,
+                "FragmentLength": 14,
+                "StartLine": 9,
+                "StartColumn": 16,
+                "SqlDataTypeOption": "NVarChar",
+                "Parameters": [
+                  {
+                    "$type": "MaxLiteral",
+                    "StartOffset": 152,
+                    "FragmentLength": 3,
+                    "StartLine": 9,
+                    "StartColumn": 26,
+                    "LiteralType": "Max",
+                    "Value": "MAX"
+                  }
+                ],
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 142,
+                  "FragmentLength": 8,
+                  "StartLine": 9,
+                  "StartColumn": 16,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 142,
+                    "FragmentLength": 8,
+                    "StartLine": 9,
+                    "StartColumn": 16,
+                    "Value": "NVARCHAR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              },
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 159,
+                "FragmentLength": 14,
+                "StartLine": 9,
+                "StartColumn": 33,
+                "LiteralType": "String",
+                "IsNational": true,
+                "IsLargeObject": false,
+                "Value": "Hello world"
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 176,
+          "FragmentLength": 31,
+          "StartLine": 11,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 176,
+            "FragmentLength": 30,
+            "StartLine": 11,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 183,
+                "FragmentLength": 23,
+                "StartLine": 11,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 183,
+                  "FragmentLength": 23,
+                  "StartLine": 11,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "BinaryExpression",
+                    "StartOffset": 196,
+                    "FragmentLength": 9,
+                    "StartLine": 11,
+                    "StartColumn": 21,
+                    "BinaryExpressionType": "Add",
+                    "FirstExpression": {
+                      "$type": "VariableReference",
+                      "StartOffset": 196,
+                      "FragmentLength": 3,
+                      "StartLine": 11,
+                      "StartColumn": 21,
+                      "Name": "@s0"
+                    },
+                    "SecondExpression": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 202,
+                      "FragmentLength": 3,
+                      "StartLine": 11,
+                      "StartColumn": 27,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "a"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 209,
+          "FragmentLength": 31,
+          "StartLine": 13,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 209,
+            "FragmentLength": 30,
+            "StartLine": 13,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 216,
+                "FragmentLength": 23,
+                "StartLine": 13,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 216,
+                  "FragmentLength": 23,
+                  "StartLine": 13,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "BinaryExpression",
+                    "StartOffset": 229,
+                    "FragmentLength": 9,
+                    "StartLine": 13,
+                    "StartColumn": 21,
+                    "BinaryExpressionType": "Add",
+                    "FirstExpression": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 229,
+                      "FragmentLength": 3,
+                      "StartLine": 13,
+                      "StartColumn": 21,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "b"
+                    },
+                    "SecondExpression": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 235,
+                      "FragmentLength": 3,
+                      "StartLine": 13,
+                      "StartColumn": 27,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "a"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 242,
+          "FragmentLength": 43,
+          "StartLine": 15,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 242,
+            "FragmentLength": 42,
+            "StartLine": 15,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 249,
+                "FragmentLength": 35,
+                "StartLine": 15,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 249,
+                  "FragmentLength": 35,
+                  "StartLine": 15,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "StringLiteral",
+                    "StartOffset": 262,
+                    "FragmentLength": 6,
+                    "StartLine": 15,
+                    "StartColumn": 21,
+                    "LiteralType": "String",
+                    "IsNational": false,
+                    "IsLargeObject": false,
+                    "Value": "text"
+                  },
+                  "OnErrorClause": {
+                    "$type": "AIErrorOnErrorClause",
+                    "StartOffset": 269,
+                    "FragmentLength": 14,
+                    "StartLine": 15,
+                    "StartColumn": 28
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 287,
+          "FragmentLength": 42,
+          "StartLine": 17,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 287,
+            "FragmentLength": 41,
+            "StartLine": 17,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 294,
+                "FragmentLength": 34,
+                "StartLine": 17,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 294,
+                  "FragmentLength": 34,
+                  "StartLine": 17,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "StringLiteral",
+                    "StartOffset": 307,
+                    "FragmentLength": 6,
+                    "StartLine": 17,
+                    "StartColumn": 21,
+                    "LiteralType": "String",
+                    "IsNational": false,
+                    "IsLargeObject": false,
+                    "Value": "text"
+                  },
+                  "OnErrorClause": {
+                    "$type": "AINullOnErrorClause",
+                    "StartOffset": 314,
+                    "FragmentLength": 13,
+                    "StartLine": 17,
+                    "StartColumn": 28
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 331,
+          "FragmentLength": 67,
+          "StartLine": 19,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 331,
+            "FragmentLength": 66,
+            "StartLine": 19,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 338,
+                "FragmentLength": 59,
+                "StartLine": 19,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "AISummarizeFunctionCall",
+                  "StartOffset": 338,
+                  "FragmentLength": 59,
+                  "StartLine": 19,
+                  "StartColumn": 8,
+                  "Input": {
+                    "$type": "StringLiteral",
+                    "StartOffset": 351,
+                    "FragmentLength": 6,
+                    "StartLine": 19,
+                    "StartColumn": 21,
+                    "LiteralType": "String",
+                    "IsNational": false,
+                    "IsLargeObject": false,
+                    "Value": "text"
+                  },
+                  "OnErrorClause": {
+                    "$type": "AIDefaultOnErrorClause",
+                    "StartOffset": 358,
+                    "FragmentLength": 38,
+                    "StartLine": 19,
+                    "StartColumn": 28,
+                    "Value": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 366,
+                      "FragmentLength": 21,
+                      "StartLine": 19,
+                      "StartColumn": 36,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "Summary unavailable"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 400,
+          "FragmentLength": 87,
+          "StartLine": 21,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 400,
+            "FragmentLength": 86,
+            "StartLine": 21,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectStarExpression",
+                "StartOffset": 407,
+                "FragmentLength": 1,
+                "StartLine": 21,
+                "StartColumn": 8
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 409,
+              "FragmentLength": 77,
+              "StartLine": 22,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "SchemaObjectFunctionTableReference",
+                  "StartOffset": 414,
+                  "FragmentLength": 72,
+                  "StartLine": 22,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 414,
+                    "FragmentLength": 12,
+                    "StartLine": 22,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 414,
+                      "FragmentLength": 12,
+                      "StartLine": 22,
+                      "StartColumn": 6,
+                      "Value": "AI_SUMMARIZE",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "ScalarSubquery",
+                      "StartOffset": 427,
+                      "FragmentLength": 58,
+                      "StartLine": 22,
+                      "StartColumn": 19,
+                      "QueryExpression": {
+                        "$type": "QuerySpecification",
+                        "StartOffset": 428,
+                        "FragmentLength": 56,
+                        "StartLine": 22,
+                        "StartColumn": 20,
+                        "UniqueRowFilter": "NotSpecified",
+                        "SelectElements": [
+                          {
+                            "$type": "SelectScalarExpression",
+                            "StartOffset": 435,
+                            "FragmentLength": 10,
+                            "StartLine": 22,
+                            "StartColumn": 27,
+                            "Expression": {
+                              "$type": "ColumnReferenceExpression",
+                              "StartOffset": 435,
+                              "FragmentLength": 10,
+                              "StartLine": 22,
+                              "StartColumn": 27,
+                              "ColumnType": "Regular",
+                              "MultiPartIdentifier": {
+                                "$type": "MultiPartIdentifier",
+                                "StartOffset": 435,
+                                "FragmentLength": 10,
+                                "StartLine": 22,
+                                "StartColumn": 27,
+                                "Count": 2,
+                                "Identifiers": [
+                                  {
+                                    "$type": "Identifier",
+                                    "StartOffset": 435,
+                                    "FragmentLength": 1,
+                                    "StartLine": 22,
+                                    "StartColumn": 27,
+                                    "Value": "t",
+                                    "QuoteType": "NotQuoted"
+                                  },
+                                  {
+                                    "$type": "Identifier",
+                                    "StartOffset": 437,
+                                    "FragmentLength": 8,
+                                    "StartLine": 22,
+                                    "StartColumn": 29,
+                                    "Value": "text_col",
+                                    "QuoteType": "NotQuoted"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ],
+                        "FromClause": {
+                          "$type": "FromClause",
+                          "StartOffset": 465,
+                          "FragmentLength": 19,
+                          "StartLine": 23,
+                          "StartColumn": 20,
+                          "TableReferences": [
+                            {
+                              "$type": "NamedTableReference",
+                              "StartOffset": 470,
+                              "FragmentLength": 14,
+                              "StartLine": 23,
+                              "StartColumn": 25,
+                              "SchemaObject": {
+                                "$type": "SchemaObjectName",
+                                "StartOffset": 470,
+                                "FragmentLength": 9,
+                                "StartLine": 23,
+                                "StartColumn": 25,
+                                "SchemaIdentifier": {
+                                  "$type": "Identifier",
+                                  "StartOffset": 470,
+                                  "FragmentLength": 3,
+                                  "StartLine": 23,
+                                  "StartColumn": 25,
+                                  "Value": "dbo",
+                                  "QuoteType": "NotQuoted"
+                                },
+                                "BaseIdentifier": {
+                                  "$type": "Identifier",
+                                  "StartOffset": 474,
+                                  "FragmentLength": 5,
+                                  "StartLine": 23,
+                                  "StartColumn": 29,
+                                  "Value": "Texts",
+                                  "QuoteType": "NotQuoted"
+                                },
+                                "Count": 2,
+                                "Identifiers": [
+                                  {
+                                    "$ref": "Identifier"
+                                  },
+                                  {
+                                    "$ref": "Identifier"
+                                  }
+                                ]
+                              },
+                              "Alias": {
+                                "$type": "Identifier",
+                                "StartOffset": 483,
+                                "FragmentLength": 1,
+                                "StartLine": 23,
+                                "StartColumn": 38,
+                                "Value": "t",
+                                "QuoteType": "NotQuoted"
+                              },
+                              "ForPath": false
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "ForPath": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 493,
+      "FragmentLength": 158,
+      "StartLine": 27,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateOrAlterFunctionStatement",
+          "StartOffset": 493,
+          "FragmentLength": 158,
+          "StartLine": 27,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 518,
+            "FragmentLength": 6,
+            "StartLine": 27,
+            "StartColumn": 26,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 518,
+              "FragmentLength": 3,
+              "StartLine": 27,
+              "StartColumn": 26,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 522,
+              "FragmentLength": 2,
+              "StartLine": 27,
+              "StartColumn": 30,
+              "Value": "fx",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "ReturnType": {
+            "$type": "ScalarFunctionReturnType",
+            "StartOffset": 553,
+            "FragmentLength": 14,
+            "StartLine": 29,
+            "StartColumn": 9,
+            "DataType": {
+              "$type": "SqlDataTypeReference",
+              "StartOffset": 553,
+              "FragmentLength": 14,
+              "StartLine": 29,
+              "StartColumn": 9,
+              "SqlDataTypeOption": "NVarChar",
+              "Parameters": [
+                {
+                  "$type": "MaxLiteral",
+                  "StartOffset": 563,
+                  "FragmentLength": 3,
+                  "StartLine": 29,
+                  "StartColumn": 19,
+                  "LiteralType": "Max",
+                  "Value": "MAX"
+                }
+              ],
+              "Name": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 553,
+                "FragmentLength": 8,
+                "StartLine": 29,
+                "StartColumn": 9,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 553,
+                  "FragmentLength": 8,
+                  "StartLine": 29,
+                  "StartColumn": 9,
+                  "Value": "NVARCHAR",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              }
+            }
+          },
+          "Parameters": [
+            {
+              "$type": "ProcedureParameter",
+              "StartOffset": 526,
+              "FragmentLength": 17,
+              "StartLine": 28,
+              "StartColumn": 2,
+              "IsVarying": false,
+              "Modifier": "None",
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 526,
+                "FragmentLength": 2,
+                "StartLine": 28,
+                "StartColumn": 2,
+                "Value": "@s",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "SqlDataTypeReference",
+                "StartOffset": 529,
+                "FragmentLength": 14,
+                "StartLine": 28,
+                "StartColumn": 5,
+                "SqlDataTypeOption": "NVarChar",
+                "Parameters": [
+                  {
+                    "$type": "MaxLiteral",
+                    "StartOffset": 539,
+                    "FragmentLength": 3,
+                    "StartLine": 28,
+                    "StartColumn": 15,
+                    "LiteralType": "Max",
+                    "Value": "MAX"
+                  }
+                ],
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 529,
+                  "FragmentLength": 8,
+                  "StartLine": 28,
+                  "StartColumn": 5,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 529,
+                    "FragmentLength": 8,
+                    "StartLine": 28,
+                    "StartColumn": 5,
+                    "Value": "NVARCHAR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 571,
+            "FragmentLength": 80,
+            "StartLine": 31,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "BeginEndBlockStatement",
+                "StartOffset": 571,
+                "FragmentLength": 80,
+                "StartLine": 31,
+                "StartColumn": 1,
+                "StatementList": {
+                  "$type": "StatementList",
+                  "Statements": [
+                    {
+                      "$type": "ReturnStatement",
+                      "StartOffset": 581,
+                      "FragmentLength": 66,
+                      "StartLine": 32,
+                      "StartColumn": 5,
+                      "Expression": {
+                        "$type": "ParenthesisExpression",
+                        "StartOffset": 588,
+                        "FragmentLength": 58,
+                        "StartLine": 32,
+                        "StartColumn": 12,
+                        "Expression": {
+                          "$type": "AISummarizeFunctionCall",
+                          "StartOffset": 589,
+                          "FragmentLength": 56,
+                          "StartLine": 32,
+                          "StartColumn": 13,
+                          "Input": {
+                            "$type": "VariableReference",
+                            "StartOffset": 602,
+                            "FragmentLength": 2,
+                            "StartLine": 32,
+                            "StartColumn": 26,
+                            "Name": "@s"
+                          },
+                          "OnErrorClause": {
+                            "$type": "AIDefaultOnErrorClause",
+                            "StartOffset": 605,
+                            "FragmentLength": 39,
+                            "StartLine": 32,
+                            "StartColumn": 29,
+                            "Value": {
+                              "$type": "StringLiteral",
+                              "StartOffset": 613,
+                              "FragmentLength": 22,
+                              "StartLine": 32,
+                              "StartColumn": 37,
+                              "LiteralType": "String",
+                              "IsNational": true,
+                              "IsLargeObject": false,
+                              "Value": "Summary unavailable"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}
