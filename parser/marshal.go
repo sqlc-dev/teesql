@@ -2763,6 +2763,9 @@ func tableReferenceToJSON(ref ast.TableReference) jsonNode {
 		if r.QualifiedJoinType != "" {
 			node["QualifiedJoinType"] = r.QualifiedJoinType
 		}
+		if r.JoinHintColumnsCount != nil {
+			node["JoinHintColumnsCount"] = scalarExpressionToJSON(r.JoinHintColumnsCount)
+		}
 		if r.JoinHint != "" {
 			node["JoinHint"] = r.JoinHint
 		} else {
@@ -4696,6 +4699,9 @@ func commonTableExpressionToJSON(cte *ast.CommonTableExpression) jsonNode {
 	}
 	if cte.QueryExpression != nil {
 		node["QueryExpression"] = queryExpressionToJSON(cte.QueryExpression)
+	}
+	if cte.WithCtesAndXmlNamespaces != nil {
+		node["WithCtesAndXmlNamespaces"] = withCtesAndXmlNamespacesToJSON(cte.WithCtesAndXmlNamespaces)
 	}
 	return addSpan(node, frag(cte))
 }

@@ -217,8 +217,9 @@ func (p *Parser) parseQueryExpressionWithInto() (ast.QueryExpression, *ast.Schem
 		}
 	}
 
-	// Parse OFFSET...FETCH clause after ORDER BY
-	if strings.ToUpper(p.curTok.Literal) == "OFFSET" {
+	// Parse OFFSET...FETCH clause after ORDER BY (or FETCH APPROXIMATE
+	// without OFFSET)
+	if strings.ToUpper(p.curTok.Literal) == "OFFSET" || p.isFetchApproximate() {
 		oc, err := p.parseOffsetClause()
 		if err != nil {
 			return nil, nil, nil, err
@@ -499,11 +500,14 @@ func (p *Parser) parseTopRowFilter() (*ast.TopRowFilter, error) {
 		p.nextToken()
 	}
 
-	// Check for WITH TIES
+	// Check for WITH TIES / WITH APPROXIMATE (APPROX)
 	if p.curTok.Type == TokenWith {
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenTies {
 			top.WithTies = true
+			p.nextToken()
+		} else if u := strings.ToUpper(p.curTok.Literal); u == "APPROXIMATE" || u == "APPROX" {
+			top.WithApproximate = true
 			p.nextToken()
 		}
 	}
@@ -2858,14 +2862,9 @@ func (p *Parser) parseTableReference() (ast.TableReference, error) {
 		}
 
 		// Check for join hints (REMOTE, LOOP, HASH, MERGE, REDUCE, REPLICATE, REDISTRIBUTE)
-		joinHint := ""
-		if p.curTok.Type == TokenIdent {
-			upper := strings.ToUpper(p.curTok.Literal)
-			switch upper {
-			case "REMOTE", "LOOP", "HASH", "MERGE", "REDUCE", "REPLICATE", "REDISTRIBUTE":
-				joinHint = upper[:1] + strings.ToLower(upper[1:]) // "REMOTE" -> "Remote"
-				p.nextToken()
-			}
+		joinHint, joinHintCount, err := p.parseJoinHint()
+		if err != nil {
+			return nil, err
 		}
 
 		if p.curTok.Type != TokenJoin {
@@ -2881,7 +2880,7 @@ func (p *Parser) parseTableReference() (ast.TableReference, error) {
 		// Check for nested join - if we see another join type instead of ON,
 		// the right side is actually a join expression
 		for p.isJoinKeyword() {
-			nestedJoinType, nestedJoinHint := p.parseJoinTypeAndHint()
+			nestedJoinType, nestedJoinHint, nestedJoinHintCount := p.parseJoinTypeAndHint()
 			if nestedJoinType == "" {
 				break
 			}
@@ -2911,6 +2910,7 @@ func (p *Parser) parseTableReference() (ast.TableReference, error) {
 			right = &ast.QualifiedJoin{
 				QualifiedJoinType:    nestedJoinType,
 				JoinHint:             nestedJoinHint,
+				JoinHintColumnsCount: nestedJoinHintCount,
 				FirstTableReference:  right,
 				SecondTableReference: nestedRight,
 				SearchCondition:      nestedCondition,
@@ -2931,6 +2931,7 @@ func (p *Parser) parseTableReference() (ast.TableReference, error) {
 		left = &ast.QualifiedJoin{
 			QualifiedJoinType:    joinType,
 			JoinHint:             joinHint,
+			JoinHintColumnsCount: joinHintCount,
 			FirstTableReference:  left,
 			SecondTableReference: right,
 			SearchCondition:      condition,
@@ -2952,7 +2953,7 @@ func (p *Parser) isJoinKeyword() bool {
 
 // parseJoinTypeAndHint parses the join type (INNER, LEFT OUTER, etc.) and optional hint (REMOTE, LOOP, etc.)
 // Returns empty string for joinType if no join is found
-func (p *Parser) parseJoinTypeAndHint() (joinType, joinHint string) {
+func (p *Parser) parseJoinTypeAndHint() (joinType, joinHint string, joinHintCount *ast.IntegerLiteral) {
 	switch p.curTok.Type {
 	case TokenInner:
 		joinType = "Inner"
@@ -2978,7 +2979,7 @@ func (p *Parser) parseJoinTypeAndHint() (joinType, joinHint string) {
 	case TokenJoin:
 		joinType = "Inner"
 	default:
-		return "", ""
+		return "", "", nil
 	}
 
 	// Check for LOCAL modifier (undocumented feature) and join hints
@@ -2988,16 +2989,44 @@ func (p *Parser) parseJoinTypeAndHint() (joinType, joinHint string) {
 	}
 
 	// Check for join hints (REMOTE, LOOP, HASH, MERGE, REDUCE, REPLICATE, REDISTRIBUTE)
-	if p.curTok.Type == TokenIdent {
-		upper := strings.ToUpper(p.curTok.Literal)
-		switch upper {
-		case "REMOTE", "LOOP", "HASH", "MERGE", "REDUCE", "REPLICATE", "REDISTRIBUTE":
-			joinHint = upper[:1] + strings.ToLower(upper[1:])
-			p.nextToken()
-		}
-	}
+	joinHint, joinHintCount, _ = p.parseJoinHint()
 
-	return joinType, joinHint
+	return joinType, joinHint, joinHintCount
+}
+
+// parseJoinHint parses an optional join hint (REMOTE, LOOP, HASH, MERGE,
+// REDUCE, REPLICATE, REDISTRIBUTE). REDISTRIBUTE may take a column count,
+// as in REDISTRIBUTE(2) (Fabric DW).
+func (p *Parser) parseJoinHint() (string, *ast.IntegerLiteral, error) {
+	if p.curTok.Type != TokenIdent {
+		return "", nil, nil
+	}
+	upper := strings.ToUpper(p.curTok.Literal)
+	switch upper {
+	case "REMOTE", "LOOP", "HASH", "MERGE", "REDUCE", "REPLICATE", "REDISTRIBUTE":
+	default:
+		return "", nil, nil
+	}
+	hint := upper[:1] + strings.ToLower(upper[1:]) // "REMOTE" -> "Remote"
+	p.nextToken()
+	var count *ast.IntegerLiteral
+	if upper == "REDISTRIBUTE" && p.curTok.Type == TokenLParen {
+		p.nextToken() // consume (
+		expr, err := p.parseScalarExpression()
+		if err != nil {
+			return "", nil, err
+		}
+		lit, ok := expr.(*ast.IntegerLiteral)
+		if !ok {
+			return "", nil, fmt.Errorf("expected integer in REDISTRIBUTE hint")
+		}
+		count = lit
+		if p.curTok.Type != TokenRParen {
+			return "", nil, fmt.Errorf("expected ) after REDISTRIBUTE column count, got %s", p.curTok.Literal)
+		}
+		p.nextToken() // consume )
+	}
+	return hint, count, nil
 }
 
 func (p *Parser) parseSingleTableReference() (ast.TableReference, error) {
@@ -3579,7 +3608,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 
 			// Check for qualified JOINs
 			if p.isJoinKeyword() {
-				joinType, joinHint := p.parseJoinTypeAndHint()
+				joinType, joinHint, joinHintCount := p.parseJoinTypeAndHint()
 				if joinType == "" {
 					break
 				}
@@ -3595,7 +3624,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 
 				// Check for nested join
 				for p.isJoinKeyword() {
-					nestedJoinType, nestedJoinHint := p.parseJoinTypeAndHint()
+					nestedJoinType, nestedJoinHint, nestedJoinHintCount := p.parseJoinTypeAndHint()
 					if nestedJoinType == "" {
 						break
 					}
@@ -3622,6 +3651,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 					right = &ast.QualifiedJoin{
 						QualifiedJoinType:    nestedJoinType,
 						JoinHint:             nestedJoinHint,
+						JoinHintColumnsCount: nestedJoinHintCount,
 						FirstTableReference:  right,
 						SecondTableReference: nestedRight,
 						SearchCondition:      nestedCondition,
@@ -3641,6 +3671,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 				tableRef = &ast.QualifiedJoin{
 					QualifiedJoinType:    joinType,
 					JoinHint:             joinHint,
+					JoinHintColumnsCount: joinHintCount,
 					FirstTableReference:  tableRef,
 					SecondTableReference: right,
 					SearchCondition:      condition,
@@ -3765,7 +3796,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 
 			// Check for qualified JOINs
 			if p.isJoinKeyword() {
-				joinType, joinHint := p.parseJoinTypeAndHint()
+				joinType, joinHint, joinHintCount := p.parseJoinTypeAndHint()
 				if joinType == "" {
 					break
 				}
@@ -3781,7 +3812,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 
 				// Check for nested join
 				for p.isJoinKeyword() {
-					nestedJoinType, nestedJoinHint := p.parseJoinTypeAndHint()
+					nestedJoinType, nestedJoinHint, nestedJoinHintCount := p.parseJoinTypeAndHint()
 					if nestedJoinType == "" {
 						break
 					}
@@ -3808,6 +3839,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 					right = &ast.QualifiedJoin{
 						QualifiedJoinType:    nestedJoinType,
 						JoinHint:             nestedJoinHint,
+						JoinHintColumnsCount: nestedJoinHintCount,
 						FirstTableReference:  right,
 						SecondTableReference: nestedRight,
 						SearchCondition:      nestedCondition,
@@ -3827,6 +3859,7 @@ func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
 				tableRef = &ast.QualifiedJoin{
 					QualifiedJoinType:    joinType,
 					JoinHint:             joinHint,
+					JoinHintColumnsCount: joinHintCount,
 					FirstTableReference:  tableRef,
 					SecondTableReference: right,
 					SearchCondition:      condition,
@@ -5513,6 +5546,48 @@ func (p *Parser) parseOptimizerHint() (ast.OptimizerHintBase, error) {
 		p.nextToken() // consume NO_PERFORMANCE_SPOOL
 		return p.optHint("NoPerformanceSpool", astStart), nil
 
+	case "FOR":
+		// FOR TIMESTAMP AS OF 'datetime' (Fabric DW time travel)
+		if strings.ToUpper(p.peekTok.Literal) == "TIMESTAMP" {
+			p.nextToken() // consume FOR
+			p.nextToken() // consume TIMESTAMP
+			if p.curTok.Type == TokenAs {
+				p.nextToken() // consume AS
+			}
+			if strings.ToUpper(p.curTok.Literal) == "OF" {
+				p.nextToken() // consume OF
+			}
+			value, err := p.parseScalarExpression()
+			if err != nil {
+				return nil, err
+			}
+			h := &ast.LiteralOptimizerHint{HintKind: "ForTimestampAsOf", Value: value}
+			p.spanFrom(astStart, h)
+			return h, nil
+		}
+		p.nextToken()
+		return p.optHint("For", astStart), nil
+
+	case "FORCE":
+		// FORCE SINGLE NODE PLAN / FORCE DISTRIBUTED PLAN (Fabric DW)
+		if next := strings.ToUpper(p.peekTok.Literal); next == "SINGLE" || next == "DISTRIBUTED" {
+			p.nextToken() // consume FORCE
+			p.nextToken() // consume SINGLE / DISTRIBUTED
+			kind := "ForceDistributedPlan"
+			if next == "SINGLE" {
+				kind = "ForceSingleNodePlan"
+				if strings.ToUpper(p.curTok.Literal) == "NODE" {
+					p.nextToken() // consume NODE
+				}
+			}
+			if strings.ToUpper(p.curTok.Literal) == "PLAN" {
+				p.nextToken() // consume PLAN
+			}
+			// ScriptDom spans this hint over the FORCE token only.
+			return p.optHint(kind, astStart), nil
+		}
+		fallthrough
+
 	default:
 		// Handle generic hints
 		hintKind := convertHintKind(p.curTok.Literal)
@@ -5818,6 +5893,11 @@ func (p *Parser) parseGroupByClause() (*ast.GroupByClause, error) {
 	if p.curTok.Type == TokenAll {
 		gbc.All = true
 		p.nextToken()
+		// GROUP BY ALL with no grouping list (Fabric DW): groups by every
+		// non-aggregated column in the select list.
+		if p.groupByListEnded() {
+			return spanned(p, gbc, astStart), nil
+		}
 	}
 
 	// Parse grouping specifications
@@ -6200,6 +6280,21 @@ func (p *Parser) parseOrderByClause() (*ast.OrderByClause, error) {
 
 	obc := &ast.OrderByClause{}
 
+	// ORDER BY ALL [ASC|DESC]
+	if p.curTok.Type == TokenAll {
+		obc.All = true
+		obc.AllSortOrder = "NotSpecified"
+		p.nextToken()
+		if p.curTok.Type == TokenAsc {
+			obc.AllSortOrder = "Ascending"
+			p.nextToken()
+		} else if p.curTok.Type == TokenDesc {
+			obc.AllSortOrder = "Descending"
+			p.nextToken()
+		}
+		return spanned(p, obc, astStart), nil
+	}
+
 	// Parse order by elements
 	for {
 		expr, err := p.parseScalarExpression()
@@ -6238,27 +6333,35 @@ func (p *Parser) parseOrderByClause() (*ast.OrderByClause, error) {
 func (p *Parser) parseOffsetClause() (*ast.OffsetClause, error) {
 	astStart := p.curTok
 
-	// Consume OFFSET
-	p.nextToken()
-
 	oc := &ast.OffsetClause{}
+	var upperLit string
 
-	// Parse offset expression
-	offsetExpr, err := p.parseScalarExpression()
-	if err != nil {
-		return nil, err
-	}
-	oc.OffsetExpression = offsetExpr
+	if strings.ToUpper(p.curTok.Literal) == "OFFSET" {
+		p.nextToken() // consume OFFSET
 
-	// Skip ROWS/ROW keyword
-	upperLit := strings.ToUpper(p.curTok.Literal)
-	if upperLit == "ROWS" || upperLit == "ROW" {
-		p.nextToken()
+		// Parse offset expression
+		offsetExpr, err := p.parseScalarExpression()
+		if err != nil {
+			return nil, err
+		}
+		oc.OffsetExpression = offsetExpr
+
+		// Skip ROWS/ROW keyword
+		upperLit = strings.ToUpper(p.curTok.Literal)
+		if upperLit == "ROWS" || upperLit == "ROW" {
+			p.nextToken()
+		}
 	}
 
 	// Parse FETCH NEXT/FIRST m ROWS ONLY
 	if strings.ToUpper(p.curTok.Literal) == "FETCH" {
 		p.nextToken() // consume FETCH
+
+		// FETCH APPROXIMATE / APPROX
+		if u := strings.ToUpper(p.curTok.Literal); u == "APPROXIMATE" || u == "APPROX" {
+			oc.WithApproximate = true
+			p.nextToken()
+		}
 
 		// Skip NEXT or FIRST
 		upperLit = strings.ToUpper(p.curTok.Literal)
@@ -6499,6 +6602,12 @@ func (p *Parser) parseBooleanPrimaryExpression() (ast.BooleanExpression, error) 
 
 			if notDefined {
 				return nil, fmt.Errorf("expected IN, LIKE, or BETWEEN after NOT, got %s", p.curTok.Literal)
+			}
+
+			// Nested parentheses such as ((expr)) = 1: hand the scalar back
+			// to the enclosing level, which applies the comparison.
+			if p.curTok.Type == TokenRParen {
+				return &ast.BooleanScalarPlaceholder{Scalar: parenExpr}, nil
 			}
 
 			// If no comparison follows, return error
@@ -9702,4 +9811,28 @@ func normalizeDatePartFunctionFirstParameter(fc *ast.FunctionCall) {
 	}
 	lit.Fragment = col.Fragment
 	fc.Parameters[0] = lit
+}
+
+// isFetchApproximate reports whether the current tokens start a
+// FETCH APPROXIMATE / FETCH APPROX clause (valid without OFFSET).
+func (p *Parser) isFetchApproximate() bool {
+	if strings.ToUpper(p.curTok.Literal) != "FETCH" {
+		return false
+	}
+	u := strings.ToUpper(p.peekTok.Literal)
+	return u == "APPROXIMATE" || u == "APPROX"
+}
+
+// groupByListEnded reports whether the current token cannot start a grouping
+// specification, i.e. the GROUP BY ALL shorthand has no explicit list.
+func (p *Parser) groupByListEnded() bool {
+	switch p.curTok.Type {
+	case TokenEOF, TokenSemicolon, TokenRParen, TokenHaving, TokenOrder, TokenOption,
+		TokenUnion, TokenExcept, TokenIntersect, TokenSelect:
+		return true
+	case TokenIdent:
+		u := strings.ToUpper(p.curTok.Literal)
+		return u == "GO" || u == "WINDOW"
+	}
+	return false
 }
