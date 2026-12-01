@@ -482,6 +482,8 @@ func statementToJSON(stmt ast.Statement) jsonNode {
 		return addSpan(dropLoginStatementToJSON(s), frag(stmt))
 	case *ast.CreateIndexStatement:
 		return addSpan(createIndexStatementToJSON(s), frag(stmt))
+	case *ast.CreateVectorIndexStatement:
+		return addSpan(createVectorIndexStatementToJSON(s), frag(stmt))
 	case *ast.CreateJsonIndexStatement:
 		return addSpan(createJsonIndexStatementToJSON(s), frag(stmt))
 	case *ast.CreateSpatialIndexStatement:
@@ -3261,6 +3263,31 @@ func tableReferenceToJSON(ref ast.TableReference) jsonNode {
 			node["Alias"] = identifierToJSON(r.Alias)
 		}
 		node["ForPath"] = r.ForPath
+		return addSpan(node, frag(ref))
+	case *ast.VectorSearchTableReference:
+		node := jsonNode{
+			"$type": "VectorSearchTableReference",
+		}
+		if r.Table != nil {
+			node["Table"] = tableReferenceToJSON(r.Table)
+		}
+		if r.Column != nil {
+			node["Column"] = scalarExpressionToJSON(r.Column)
+		}
+		if r.SimilarTo != nil {
+			node["SimilarTo"] = scalarExpressionToJSON(r.SimilarTo)
+		}
+		if r.Metric != nil {
+			node["Metric"] = stringLiteralToJSON(r.Metric)
+		}
+		if r.TopN != nil {
+			node["TopN"] = scalarExpressionToJSON(r.TopN)
+		}
+		node["ForceAnnOnly"] = r.ForceAnnOnly
+		if r.Alias != nil {
+			node["Alias"] = identifierToJSON(r.Alias)
+		}
+		node["ForPath"] = false
 		return addSpan(node, frag(ref))
 	case *ast.PredictTableReference:
 		node := jsonNode{
@@ -17265,6 +17292,18 @@ func partitionSpecifierToJSON(p *ast.PartitionSpecifier) jsonNode {
 
 func indexOptionToJSON(opt ast.IndexOption) jsonNode {
 	switch o := opt.(type) {
+	case *ast.VectorMetricIndexOption:
+		return addSpan(jsonNode{
+			"$type":      "VectorMetricIndexOption",
+			"MetricType": o.MetricType,
+			"OptionKind": o.OptionKind,
+		}, frag(opt))
+	case *ast.VectorTypeIndexOption:
+		return addSpan(jsonNode{
+			"$type":      "VectorTypeIndexOption",
+			"VectorType": o.VectorType,
+			"OptionKind": o.OptionKind,
+		}, frag(opt))
 	case *ast.IndexStateOption:
 		return addSpan(jsonNode{
 			"$type":       "IndexStateOption",
@@ -22811,6 +22850,32 @@ func createJsonIndexStatementToJSON(s *ast.CreateJsonIndexStatement) jsonNode {
 			paths[i] = stringLiteralToJSON(path)
 		}
 		node["ForJsonPaths"] = paths
+	}
+	if s.Name != nil {
+		node["Name"] = identifierToJSON(s.Name)
+	}
+	if s.OnName != nil {
+		node["OnName"] = schemaObjectNameToJSON(s.OnName)
+	}
+	if len(s.IndexOptions) > 0 {
+		opts := make([]jsonNode, len(s.IndexOptions))
+		for i, opt := range s.IndexOptions {
+			opts[i] = indexOptionToJSON(opt)
+		}
+		node["IndexOptions"] = opts
+	}
+	return addSpan(node, frag(s))
+}
+
+func createVectorIndexStatementToJSON(s *ast.CreateVectorIndexStatement) jsonNode {
+	node := jsonNode{
+		"$type": "CreateVectorIndexStatement",
+	}
+	if s.VectorColumn != nil {
+		node["VectorColumn"] = identifierToJSON(s.VectorColumn)
+	}
+	if s.OnFileGroupOrPartitionScheme != nil {
+		node["OnFileGroupOrPartitionScheme"] = fileGroupOrPartitionSchemeToJSON(s.OnFileGroupOrPartitionScheme)
 	}
 	if s.Name != nil {
 		node["Name"] = identifierToJSON(s.Name)
