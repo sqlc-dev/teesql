@@ -3066,6 +3066,11 @@ func (p *Parser) parseCreateStatement() (ast.Statement, error) {
 		case "SPATIAL":
 			spanV317, spanErr317 := p.parseCreateSpatialIndexStatement()
 			return spanned(p, spanV317, astStart), spanErr317
+		case "VECTOR":
+			if p.peekTok.Type == TokenIndex {
+				stmt, err := p.parseCreateVectorIndexStatement()
+				return spanned(p, stmt, astStart), err
+			}
 		case "JSON":
 			if p.peekTok.Type == TokenIndex {
 				stmt, err := p.parseCreateJsonIndexStatement()
@@ -12044,6 +12049,29 @@ func (p *Parser) parseCreateIndexOptions() []ast.IndexOption {
 		p.nextToken() // consume value
 
 		switch optionName {
+		case "METRIC":
+			metric := strings.Trim(valueToken.Literal, "'")
+			switch strings.ToLower(metric) {
+			case "cosine":
+				metric = "Cosine"
+			case "dot":
+				metric = "Dot"
+			case "euclidean":
+				metric = "Euclidean"
+			}
+			options = append(options, &ast.VectorMetricIndexOption{
+				OptionKind: "VectorMetric",
+				MetricType: metric,
+			})
+		case "TYPE":
+			vtype := strings.Trim(valueToken.Literal, "'")
+			if strings.EqualFold(vtype, "DiskANN") {
+				vtype = "DiskANN"
+			}
+			options = append(options, &ast.VectorTypeIndexOption{
+				OptionKind: "VectorType",
+				VectorType: vtype,
+			})
 		case "OPTIMIZE_FOR_ARRAY_SEARCH":
 			options = append(options, &ast.IndexStateOption{
 				OptionKind:  "OptimizeForArraySearch",
@@ -12312,6 +12340,11 @@ func (p *Parser) parseCreateIndexOptions() []ast.IndexOption {
 			last := options[len(options)-1]
 			if o, ok := last.(spannable); ok {
 				p.spanFrom(optStart, o)
+			}
+			// ScriptDom spans vector index METRIC / TYPE on the option keyword only.
+			switch last.(type) {
+			case *ast.VectorMetricIndexOption, *ast.VectorTypeIndexOption:
+				p.tokSpan(last.(spannable), optStart)
 			}
 			// ScriptDom spans BUCKET_COUNT on its value only.
 			if eo, ok := last.(*ast.IndexExpressionOption); ok && eo.OptionKind == "BucketCount" {
@@ -16914,6 +16947,55 @@ func (p *Parser) parseCreateJsonIndexStatement() (*ast.CreateJsonIndexStatement,
 	if p.curTok.Type == TokenWith {
 		p.nextToken() // consume WITH
 		stmt.IndexOptions = p.parseCreateIndexOptions()
+	}
+
+	if p.curTok.Type == TokenSemicolon {
+		p.nextToken()
+	}
+	return stmt, nil
+}
+
+// parseCreateVectorIndexStatement parses
+// CREATE VECTOR INDEX name ON table (column) [WITH (options)] [ON filegroup].
+// The current token is VECTOR.
+func (p *Parser) parseCreateVectorIndexStatement() (*ast.CreateVectorIndexStatement, error) {
+	p.nextToken() // consume VECTOR
+	p.nextToken() // consume INDEX
+
+	stmt := &ast.CreateVectorIndexStatement{Name: p.parseIdentifier()}
+
+	if p.curTok.Type != TokenOn {
+		return nil, fmt.Errorf("expected ON in CREATE VECTOR INDEX, got %s", p.curTok.Literal)
+	}
+	p.nextToken() // consume ON
+	onName, err := p.parseSchemaObjectName()
+	if err != nil {
+		return nil, err
+	}
+	stmt.OnName = onName
+
+	if p.curTok.Type != TokenLParen {
+		return nil, fmt.Errorf("expected ( in CREATE VECTOR INDEX, got %s", p.curTok.Literal)
+	}
+	p.nextToken() // consume (
+	stmt.VectorColumn = p.parseIdentifier()
+	if p.curTok.Type != TokenRParen {
+		return nil, fmt.Errorf("expected ) in CREATE VECTOR INDEX, got %s", p.curTok.Literal)
+	}
+	p.nextToken() // consume )
+
+	if p.curTok.Type == TokenWith {
+		p.nextToken() // consume WITH
+		stmt.IndexOptions = p.parseCreateIndexOptions()
+	}
+
+	if p.curTok.Type == TokenOn {
+		p.nextToken() // consume ON
+		fg, err := p.parseFileGroupOrPartitionScheme()
+		if err != nil {
+			return nil, err
+		}
+		stmt.OnFileGroupOrPartitionScheme = fg
 	}
 
 	if p.curTok.Type == TokenSemicolon {

@@ -3085,6 +3085,12 @@ func (p *Parser) parseSingleTableReference() (ast.TableReference, error) {
 		return spanned(p, spanV41, astStart), spanErr41
 	}
 
+	// Check for VECTOR_SEARCH
+	if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "VECTOR_SEARCH" && p.peekTok.Type == TokenLParen {
+		ref, err := p.parseVectorSearchTableReference()
+		return spanned(p, ref, astStart), err
+	}
+
 	// Check for PREDICT
 	if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "PREDICT" {
 		spanV42, spanErr42 := p.parsePredictTableReference()
@@ -9822,6 +9828,105 @@ func (p *Parser) groupByListEnded() bool {
 	case TokenIdent:
 		u := strings.ToUpper(p.curTok.Literal)
 		return u == "GO" || u == "WINDOW"
+	}
+	return false
+}
+
+// parseVectorSearchTableReference parses
+// VECTOR_SEARCH(TABLE = t [AS a], COLUMN = c, SIMILAR_TO = expr,
+// METRIC = 'name' [, TOP_N = n]) [WITH (FORCE_ANN_ONLY)] [[AS] alias].
+func (p *Parser) parseVectorSearchTableReference() (*ast.VectorSearchTableReference, error) {
+	p.nextToken() // consume VECTOR_SEARCH
+	p.nextToken() // consume (
+
+	ref := &ast.VectorSearchTableReference{}
+	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		argName := strings.ToUpper(p.curTok.Literal)
+		p.nextToken() // consume argument name
+		if p.curTok.Type != TokenEquals {
+			return nil, fmt.Errorf("expected = after %s in VECTOR_SEARCH, got %s", argName, p.curTok.Literal)
+		}
+		p.nextToken() // consume =
+
+		switch argName {
+		case "TABLE":
+			tbl, err := p.parseSingleTableReference()
+			if err != nil {
+				return nil, err
+			}
+			ref.Table = tbl
+		case "COLUMN":
+			expr, err := p.parseScalarExpression()
+			if err != nil {
+				return nil, err
+			}
+			col, ok := expr.(*ast.ColumnReferenceExpression)
+			if !ok {
+				return nil, fmt.Errorf("expected column reference for VECTOR_SEARCH COLUMN")
+			}
+			ref.Column = col
+		case "SIMILAR_TO":
+			expr, err := p.parseScalarExpression()
+			if err != nil {
+				return nil, err
+			}
+			ref.SimilarTo = expr
+		case "METRIC":
+			lit, err := p.parseStringLiteral()
+			if err != nil {
+				return nil, err
+			}
+			ref.Metric = lit
+		case "TOP_N":
+			expr, err := p.parseScalarExpression()
+			if err != nil {
+				return nil, err
+			}
+			ref.TopN = expr
+		default:
+			return nil, fmt.Errorf("unexpected VECTOR_SEARCH argument %s", argName)
+		}
+
+		if p.curTok.Type != TokenComma {
+			break
+		}
+		p.nextToken() // consume ,
+	}
+	if p.curTok.Type != TokenRParen {
+		return nil, fmt.Errorf("expected ) in VECTOR_SEARCH, got %s", p.curTok.Literal)
+	}
+	p.nextToken() // consume )
+
+	// WITH (FORCE_ANN_ONLY)
+	if p.curTok.Type == TokenWith && p.peekTok.Type == TokenLParen {
+		p.nextToken() // consume WITH
+		p.nextToken() // consume (
+		if strings.ToUpper(p.curTok.Literal) == "FORCE_ANN_ONLY" {
+			ref.ForceAnnOnly = true
+			p.nextToken()
+		}
+		if p.curTok.Type != TokenRParen {
+			return nil, fmt.Errorf("expected ) after FORCE_ANN_ONLY, got %s", p.curTok.Literal)
+		}
+		p.nextToken() // consume )
+	}
+
+	// [AS] alias
+	if p.curTok.Type == TokenAs {
+		p.nextToken() // consume AS
+		ref.Alias = p.parseIdentifier()
+	} else if p.curTok.Type == TokenIdent && !isTableReferenceFollowKeyword(p.curTok.Literal) {
+		ref.Alias = p.parseIdentifier()
+	}
+	return ref, nil
+}
+
+// isTableReferenceFollowKeyword reports whether an identifier token that
+// follows a table reference is a keyword rather than an alias.
+func isTableReferenceFollowKeyword(lit string) bool {
+	switch strings.ToUpper(lit) {
+	case "GO", "WINDOW", "APPLY", "FULL", "RIGHT", "OPTION", "FOR":
+		return true
 	}
 	return false
 }
