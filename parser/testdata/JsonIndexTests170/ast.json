@@ -1,0 +1,829 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 1428,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 29,
+      "FragmentLength": 1399,
+      "StartLine": 2,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 29,
+          "FragmentLength": 56,
+          "StartLine": 2,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 75,
+            "FragmentLength": 8,
+            "StartLine": 2,
+            "StartColumn": 47,
+            "Value": "JsonData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 47,
+            "FragmentLength": 13,
+            "StartLine": 2,
+            "StartColumn": 19,
+            "Value": "IX_JSON_Basic",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 64,
+            "FragmentLength": 9,
+            "StartLine": 2,
+            "StartColumn": 36,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 64,
+              "FragmentLength": 3,
+              "StartLine": 2,
+              "StartColumn": 36,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 68,
+              "FragmentLength": 5,
+              "StartLine": 2,
+              "StartColumn": 40,
+              "Value": "Users",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 131,
+          "FragmentLength": 76,
+          "StartLine": 5,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 182,
+            "FragmentLength": 8,
+            "StartLine": 5,
+            "StartColumn": 52,
+            "Value": "JsonData",
+            "QuoteType": "NotQuoted"
+          },
+          "ForJsonPaths": [
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 197,
+              "FragmentLength": 8,
+              "StartLine": 6,
+              "StartColumn": 6,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.name"
+            }
+          ],
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 149,
+            "FragmentLength": 18,
+            "StartLine": 5,
+            "StartColumn": 19,
+            "Value": "IX_JSON_SinglePath",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 171,
+            "FragmentLength": 9,
+            "StartLine": 5,
+            "StartColumn": 41,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 171,
+              "FragmentLength": 3,
+              "StartLine": 5,
+              "StartColumn": 41,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 175,
+              "FragmentLength": 5,
+              "StartLine": 5,
+              "StartColumn": 45,
+              "Value": "Users",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 256,
+          "FragmentLength": 99,
+          "StartLine": 9,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 310,
+            "FragmentLength": 8,
+            "StartLine": 9,
+            "StartColumn": 55,
+            "Value": "JsonData",
+            "QuoteType": "NotQuoted"
+          },
+          "ForJsonPaths": [
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 325,
+              "FragmentLength": 8,
+              "StartLine": 10,
+              "StartColumn": 6,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.name"
+            },
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 335,
+              "FragmentLength": 9,
+              "StartLine": 10,
+              "StartColumn": 16,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.email"
+            },
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 346,
+              "FragmentLength": 7,
+              "StartLine": 10,
+              "StartColumn": 27,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.age"
+            }
+          ],
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 274,
+            "FragmentLength": 21,
+            "StartLine": 9,
+            "StartColumn": 19,
+            "Value": "IX_JSON_MultiplePaths",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 299,
+            "FragmentLength": 9,
+            "StartLine": 9,
+            "StartColumn": 44,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 299,
+              "FragmentLength": 3,
+              "StartLine": 9,
+              "StartColumn": 44,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 303,
+              "FragmentLength": 5,
+              "StartLine": 9,
+              "StartColumn": 48,
+              "Value": "Users",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 389,
+          "FragmentLength": 99,
+          "StartLine": 13,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 441,
+            "FragmentLength": 8,
+            "StartLine": 13,
+            "StartColumn": 53,
+            "Value": "JsonData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 407,
+            "FragmentLength": 19,
+            "StartLine": 13,
+            "StartColumn": 19,
+            "Value": "IX_JSON_WithOptions",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 430,
+            "FragmentLength": 9,
+            "StartLine": 13,
+            "StartColumn": 42,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 430,
+              "FragmentLength": 3,
+              "StartLine": 13,
+              "StartColumn": 42,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 434,
+              "FragmentLength": 5,
+              "StartLine": 13,
+              "StartColumn": 46,
+              "Value": "Users",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexExpressionOption",
+              "StartOffset": 457,
+              "FragmentLength": 15,
+              "StartLine": 14,
+              "StartColumn": 7,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 470,
+                "FragmentLength": 2,
+                "StartLine": 14,
+                "StartColumn": 20,
+                "LiteralType": "Integer",
+                "Value": "90"
+              },
+              "OptionKind": "FillFactor"
+            },
+            {
+              "$type": "OnlineIndexOption",
+              "StartOffset": 474,
+              "FragmentLength": 12,
+              "StartLine": 14,
+              "StartColumn": 24,
+              "OptionState": "Off",
+              "OptionKind": "Online"
+            }
+          ]
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 537,
+          "FragmentLength": 143,
+          "StartLine": 17,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 586,
+            "FragmentLength": 8,
+            "StartLine": 17,
+            "StartColumn": 50,
+            "Value": "JsonData",
+            "QuoteType": "NotQuoted"
+          },
+          "ForJsonPaths": [
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 601,
+              "FragmentLength": 16,
+              "StartLine": 18,
+              "StartColumn": 6,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.profile.name"
+            },
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 619,
+              "FragmentLength": 17,
+              "StartLine": 18,
+              "StartColumn": 24,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.profile.email"
+            }
+          ],
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 555,
+            "FragmentLength": 16,
+            "StartLine": 17,
+            "StartColumn": 19,
+            "Value": "IX_JSON_Complete",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 575,
+            "FragmentLength": 9,
+            "StartLine": 17,
+            "StartColumn": 39,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 575,
+              "FragmentLength": 3,
+              "StartLine": 17,
+              "StartColumn": 39,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 579,
+              "FragmentLength": 5,
+              "StartLine": 17,
+              "StartColumn": 43,
+              "Value": "Users",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexExpressionOption",
+              "StartOffset": 644,
+              "FragmentLength": 10,
+              "StartLine": 19,
+              "StartColumn": 7,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 653,
+                "FragmentLength": 1,
+                "StartLine": 19,
+                "StartColumn": 16,
+                "LiteralType": "Integer",
+                "Value": "4"
+              },
+              "OptionKind": "MaxDop"
+            },
+            {
+              "$type": "DataCompressionOption",
+              "StartOffset": 656,
+              "FragmentLength": 22,
+              "StartLine": 19,
+              "StartColumn": 19,
+              "CompressionLevel": "Row",
+              "OptionKind": "DataCompression"
+            }
+          ]
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 722,
+          "FragmentLength": 93,
+          "StartLine": 22,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 776,
+            "FragmentLength": 10,
+            "StartLine": 22,
+            "StartColumn": 55,
+            "Value": "JsonColumn",
+            "QuoteType": "NotQuoted"
+          },
+          "ForJsonPaths": [
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 793,
+              "FragmentLength": 20,
+              "StartLine": 23,
+              "StartColumn": 6,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.properties.value"
+            }
+          ],
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 740,
+            "FragmentLength": 14,
+            "StartLine": 22,
+            "StartColumn": 19,
+            "Value": "IX_JSON_Schema",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 758,
+            "FragmentLength": 16,
+            "StartLine": 22,
+            "StartColumn": 37,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 758,
+              "FragmentLength": 8,
+              "StartLine": 22,
+              "StartColumn": 37,
+              "Value": "MySchema",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 767,
+              "FragmentLength": 7,
+              "StartLine": 22,
+              "StartColumn": 46,
+              "Value": "MyTable",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 855,
+          "FragmentLength": 91,
+          "StartLine": 26,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 907,
+            "FragmentLength": 11,
+            "StartLine": 26,
+            "StartColumn": 53,
+            "Value": "Json Data",
+            "QuoteType": "SquareBracket"
+          },
+          "ForJsonPaths": [
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 925,
+              "FragmentLength": 19,
+              "StartLine": 27,
+              "StartColumn": 6,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.data.attributes"
+            }
+          ],
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 873,
+            "FragmentLength": 15,
+            "StartLine": 26,
+            "StartColumn": 19,
+            "Value": "IX JSON Index",
+            "QuoteType": "SquareBracket"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 892,
+            "FragmentLength": 13,
+            "StartLine": 26,
+            "StartColumn": 38,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 892,
+              "FragmentLength": 5,
+              "StartLine": 26,
+              "StartColumn": 38,
+              "Value": "dbo",
+              "QuoteType": "SquareBracket"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 898,
+              "FragmentLength": 7,
+              "StartLine": 26,
+              "StartColumn": 44,
+              "Value": "Users",
+              "QuoteType": "SquareBracket"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 992,
+          "FragmentLength": 129,
+          "StartLine": 30,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 1044,
+            "FragmentLength": 7,
+            "StartLine": 30,
+            "StartColumn": 53,
+            "Value": "Content",
+            "QuoteType": "NotQuoted"
+          },
+          "ForJsonPaths": [
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 1058,
+              "FragmentLength": 18,
+              "StartLine": 31,
+              "StartColumn": 6,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.metadata.title"
+            },
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 1078,
+              "FragmentLength": 28,
+              "StartLine": 31,
+              "StartColumn": 26,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.content.sections[*].text"
+            },
+            {
+              "$type": "StringLiteral",
+              "StartOffset": 1108,
+              "FragmentLength": 11,
+              "StartLine": 31,
+              "StartColumn": 56,
+              "LiteralType": "String",
+              "IsNational": false,
+              "IsLargeObject": false,
+              "Value": "$.tags[*]"
+            }
+          ],
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1010,
+            "FragmentLength": 15,
+            "StartLine": 30,
+            "StartColumn": 19,
+            "Value": "IX_JSON_Complex",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1029,
+            "FragmentLength": 13,
+            "StartLine": 30,
+            "StartColumn": 38,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1029,
+              "FragmentLength": 3,
+              "StartLine": 30,
+              "StartColumn": 38,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1033,
+              "FragmentLength": 9,
+              "StartLine": 30,
+              "StartColumn": 42,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 1182,
+          "FragmentLength": 89,
+          "StartLine": 34,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 1222,
+            "FragmentLength": 8,
+            "StartLine": 34,
+            "StartColumn": 41,
+            "Value": "JsonData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1200,
+            "FragmentLength": 7,
+            "StartLine": 34,
+            "StartColumn": 19,
+            "Value": "IX_JSON",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1211,
+            "FragmentLength": 9,
+            "StartLine": 34,
+            "StartColumn": 30,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1211,
+              "FragmentLength": 3,
+              "StartLine": 34,
+              "StartColumn": 30,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1215,
+              "FragmentLength": 5,
+              "StartLine": 34,
+              "StartColumn": 34,
+              "Value": "Users",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexStateOption",
+              "StartOffset": 1239,
+              "FragmentLength": 30,
+              "StartLine": 35,
+              "StartColumn": 7,
+              "OptionState": "On",
+              "OptionKind": "OptimizeForArraySearch"
+            }
+          ]
+        },
+        {
+          "$type": "CreateJsonIndexStatement",
+          "StartOffset": 1335,
+          "FragmentLength": 93,
+          "StartLine": 38,
+          "StartColumn": 1,
+          "JsonColumn": {
+            "$type": "Identifier",
+            "StartOffset": 1375,
+            "FragmentLength": 8,
+            "StartLine": 38,
+            "StartColumn": 41,
+            "Value": "JsonData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1353,
+            "FragmentLength": 7,
+            "StartLine": 38,
+            "StartColumn": 19,
+            "Value": "IX_JSON",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1364,
+            "FragmentLength": 9,
+            "StartLine": 38,
+            "StartColumn": 30,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1364,
+              "FragmentLength": 3,
+              "StartLine": 38,
+              "StartColumn": 30,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1368,
+              "FragmentLength": 5,
+              "StartLine": 38,
+              "StartColumn": 34,
+              "Value": "Users",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexStateOption",
+              "StartOffset": 1392,
+              "FragmentLength": 14,
+              "StartLine": 39,
+              "StartColumn": 7,
+              "OptionState": "On",
+              "OptionKind": "PadIndex"
+            },
+            {
+              "$type": "IndexStateOption",
+              "StartOffset": 1408,
+              "FragmentLength": 18,
+              "StartLine": 39,
+              "StartColumn": 23,
+              "OptionState": "On",
+              "OptionKind": "DropExisting"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

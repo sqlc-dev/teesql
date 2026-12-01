@@ -1231,23 +1231,20 @@
                   "QuoteType": "NotQuoted"
                 },
                 "DataType": {
-                  "$type": "SqlDataTypeReference",
+                  "$type": "VectorDataTypeReference",
                   "StartOffset": 719,
                   "FragmentLength": 11,
                   "StartLine": 41,
                   "StartColumn": 8,
-                  "SqlDataTypeOption": "Vector",
-                  "Parameters": [
-                    {
-                      "$type": "IntegerLiteral",
-                      "StartOffset": 727,
-                      "FragmentLength": 2,
-                      "StartLine": 41,
-                      "StartColumn": 16,
-                      "LiteralType": "Integer",
-                      "Value": "10"
-                    }
-                  ],
+                  "Dimension": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 727,
+                    "FragmentLength": 2,
+                    "StartLine": 41,
+                    "StartColumn": 16,
+                    "LiteralType": "Integer",
+                    "Value": "10"
+                  },
                   "Name": {
                     "$type": "SchemaObjectName",
                     "StartOffset": 719,
@@ -2462,5 +2459,6 @@
         }
       ]
     }
-  ]
+  ],
+  "TrailingGoCount": 0
 }

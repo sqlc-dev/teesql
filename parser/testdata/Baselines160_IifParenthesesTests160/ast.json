@@ -1,0 +1,3169 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 1454,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 88,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 0,
+          "FragmentLength": 88,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 0,
+            "FragmentLength": 87,
+            "StartLine": 1,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 7,
+                "FragmentLength": 80,
+                "StartLine": 1,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ScalarSubquery",
+                  "StartOffset": 7,
+                  "FragmentLength": 80,
+                  "StartLine": 1,
+                  "StartColumn": 8,
+                  "QueryExpression": {
+                    "$type": "QuerySpecification",
+                    "StartOffset": 8,
+                    "FragmentLength": 78,
+                    "StartLine": 1,
+                    "StartColumn": 9,
+                    "UniqueRowFilter": "NotSpecified",
+                    "SelectElements": [
+                      {
+                        "$type": "SelectScalarExpression",
+                        "StartOffset": 15,
+                        "FragmentLength": 1,
+                        "StartLine": 1,
+                        "StartColumn": 16,
+                        "Expression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 15,
+                          "FragmentLength": 1,
+                          "StartLine": 1,
+                          "StartColumn": 16,
+                          "LiteralType": "Integer",
+                          "Value": "1"
+                        }
+                      }
+                    ],
+                    "WhereClause": {
+                      "$type": "WhereClause",
+                      "StartOffset": 26,
+                      "FragmentLength": 60,
+                      "StartLine": 2,
+                      "StartColumn": 9,
+                      "SearchCondition": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 32,
+                        "FragmentLength": 54,
+                        "StartLine": 2,
+                        "StartColumn": 15,
+                        "ComparisonType": "Equals",
+                        "FirstExpression": {
+                          "$type": "ParenthesisExpression",
+                          "StartOffset": 32,
+                          "FragmentLength": 50,
+                          "StartLine": 2,
+                          "StartColumn": 15,
+                          "Expression": {
+                            "$type": "IIfCall",
+                            "StartOffset": 33,
+                            "FragmentLength": 48,
+                            "StartLine": 2,
+                            "StartColumn": 16,
+                            "Predicate": {
+                              "$type": "BooleanBinaryExpression",
+                              "StartOffset": 38,
+                              "FragmentLength": 36,
+                              "StartLine": 2,
+                              "StartColumn": 21,
+                              "BinaryExpressionType": "And",
+                              "FirstExpression": {
+                                "$type": "BooleanComparisonExpression",
+                                "StartOffset": 38,
+                                "FragmentLength": 5,
+                                "StartLine": 2,
+                                "StartColumn": 21,
+                                "ComparisonType": "GreaterThan",
+                                "FirstExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 38,
+                                  "FragmentLength": 1,
+                                  "StartLine": 2,
+                                  "StartColumn": 21,
+                                  "LiteralType": "Integer",
+                                  "Value": "1"
+                                },
+                                "SecondExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 42,
+                                  "FragmentLength": 1,
+                                  "StartLine": 2,
+                                  "StartColumn": 25,
+                                  "LiteralType": "Integer",
+                                  "Value": "0"
+                                }
+                              },
+                              "SecondExpression": {
+                                "$type": "BooleanComparisonExpression",
+                                "StartOffset": 69,
+                                "FragmentLength": 5,
+                                "StartLine": 3,
+                                "StartColumn": 25,
+                                "ComparisonType": "GreaterThan",
+                                "FirstExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 69,
+                                  "FragmentLength": 1,
+                                  "StartLine": 3,
+                                  "StartColumn": 25,
+                                  "LiteralType": "Integer",
+                                  "Value": "2"
+                                },
+                                "SecondExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 73,
+                                  "FragmentLength": 1,
+                                  "StartLine": 3,
+                                  "StartColumn": 29,
+                                  "LiteralType": "Integer",
+                                  "Value": "1"
+                                }
+                              }
+                            },
+                            "ThenExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 76,
+                              "FragmentLength": 1,
+                              "StartLine": 3,
+                              "StartColumn": 32,
+                              "LiteralType": "Integer",
+                              "Value": "1"
+                            },
+                            "ElseExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 79,
+                              "FragmentLength": 1,
+                              "StartLine": 3,
+                              "StartColumn": 35,
+                              "LiteralType": "Integer",
+                              "Value": "0"
+                            }
+                          }
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 85,
+                          "FragmentLength": 1,
+                          "StartLine": 3,
+                          "StartColumn": 41,
+                          "LiteralType": "Integer",
+                          "Value": "1"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 98,
+      "FragmentLength": 40,
+      "StartLine": 7,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 98,
+          "FragmentLength": 40,
+          "StartLine": 7,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 98,
+            "FragmentLength": 39,
+            "StartLine": 7,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 105,
+                "FragmentLength": 1,
+                "StartLine": 7,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 105,
+                  "FragmentLength": 1,
+                  "StartLine": 7,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 108,
+              "FragmentLength": 29,
+              "StartLine": 8,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 114,
+                "FragmentLength": 23,
+                "StartLine": 8,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 114,
+                  "FragmentLength": 19,
+                  "StartLine": 8,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "IIfCall",
+                    "StartOffset": 115,
+                    "FragmentLength": 17,
+                    "StartLine": 8,
+                    "StartColumn": 8,
+                    "Predicate": {
+                      "$type": "BooleanComparisonExpression",
+                      "StartOffset": 120,
+                      "FragmentLength": 5,
+                      "StartLine": 8,
+                      "StartColumn": 13,
+                      "ComparisonType": "GreaterThan",
+                      "FirstExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 120,
+                        "FragmentLength": 1,
+                        "StartLine": 8,
+                        "StartColumn": 13,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      },
+                      "SecondExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 124,
+                        "FragmentLength": 1,
+                        "StartLine": 8,
+                        "StartColumn": 17,
+                        "LiteralType": "Integer",
+                        "Value": "0"
+                      }
+                    },
+                    "ThenExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 127,
+                      "FragmentLength": 1,
+                      "StartLine": 8,
+                      "StartColumn": 20,
+                      "LiteralType": "Integer",
+                      "Value": "1"
+                    },
+                    "ElseExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 130,
+                      "FragmentLength": 1,
+                      "StartLine": 8,
+                      "StartColumn": 23,
+                      "LiteralType": "Integer",
+                      "Value": "0"
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 136,
+                  "FragmentLength": 1,
+                  "StartLine": 8,
+                  "StartColumn": 29,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 148,
+      "FragmentLength": 85,
+      "StartLine": 12,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 148,
+          "FragmentLength": 85,
+          "StartLine": 12,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 148,
+            "FragmentLength": 84,
+            "StartLine": 12,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 155,
+                "FragmentLength": 1,
+                "StartLine": 12,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 155,
+                  "FragmentLength": 1,
+                  "StartLine": 12,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 158,
+              "FragmentLength": 74,
+              "StartLine": 13,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 164,
+                "FragmentLength": 68,
+                "StartLine": 13,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 164,
+                  "FragmentLength": 64,
+                  "StartLine": 13,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "IIfCall",
+                    "StartOffset": 165,
+                    "FragmentLength": 62,
+                    "StartLine": 13,
+                    "StartColumn": 8,
+                    "Predicate": {
+                      "$type": "BooleanBinaryExpression",
+                      "StartOffset": 170,
+                      "FragmentLength": 50,
+                      "StartLine": 13,
+                      "StartColumn": 13,
+                      "BinaryExpressionType": "Or",
+                      "FirstExpression": {
+                        "$type": "BooleanBinaryExpression",
+                        "StartOffset": 170,
+                        "FragmentLength": 28,
+                        "StartLine": 13,
+                        "StartColumn": 13,
+                        "BinaryExpressionType": "And",
+                        "FirstExpression": {
+                          "$type": "BooleanComparisonExpression",
+                          "StartOffset": 170,
+                          "FragmentLength": 5,
+                          "StartLine": 13,
+                          "StartColumn": 13,
+                          "ComparisonType": "GreaterThan",
+                          "FirstExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 170,
+                            "FragmentLength": 1,
+                            "StartLine": 13,
+                            "StartColumn": 13,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          },
+                          "SecondExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 174,
+                            "FragmentLength": 1,
+                            "StartLine": 13,
+                            "StartColumn": 17,
+                            "LiteralType": "Integer",
+                            "Value": "0"
+                          }
+                        },
+                        "SecondExpression": {
+                          "$type": "BooleanComparisonExpression",
+                          "StartOffset": 193,
+                          "FragmentLength": 5,
+                          "StartLine": 14,
+                          "StartColumn": 17,
+                          "ComparisonType": "GreaterThan",
+                          "FirstExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 193,
+                            "FragmentLength": 1,
+                            "StartLine": 14,
+                            "StartColumn": 17,
+                            "LiteralType": "Integer",
+                            "Value": "2"
+                          },
+                          "SecondExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 197,
+                            "FragmentLength": 1,
+                            "StartLine": 14,
+                            "StartColumn": 21,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          }
+                        }
+                      },
+                      "SecondExpression": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 215,
+                        "FragmentLength": 5,
+                        "StartLine": 15,
+                        "StartColumn": 16,
+                        "ComparisonType": "LessThan",
+                        "FirstExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 215,
+                          "FragmentLength": 1,
+                          "StartLine": 15,
+                          "StartColumn": 16,
+                          "LiteralType": "Integer",
+                          "Value": "3"
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 219,
+                          "FragmentLength": 1,
+                          "StartLine": 15,
+                          "StartColumn": 20,
+                          "LiteralType": "Integer",
+                          "Value": "4"
+                        }
+                      }
+                    },
+                    "ThenExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 222,
+                      "FragmentLength": 1,
+                      "StartLine": 15,
+                      "StartColumn": 23,
+                      "LiteralType": "Integer",
+                      "Value": "1"
+                    },
+                    "ElseExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 225,
+                      "FragmentLength": 1,
+                      "StartLine": 15,
+                      "StartColumn": 26,
+                      "LiteralType": "Integer",
+                      "Value": "0"
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 231,
+                  "FragmentLength": 1,
+                  "StartLine": 15,
+                  "StartColumn": 32,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 243,
+      "FragmentLength": 89,
+      "StartLine": 19,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 243,
+          "FragmentLength": 89,
+          "StartLine": 19,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 243,
+            "FragmentLength": 88,
+            "StartLine": 19,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 250,
+                "FragmentLength": 1,
+                "StartLine": 19,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 250,
+                  "FragmentLength": 1,
+                  "StartLine": 19,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 253,
+              "FragmentLength": 78,
+              "StartLine": 20,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 259,
+                "FragmentLength": 72,
+                "StartLine": 20,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 259,
+                  "FragmentLength": 68,
+                  "StartLine": 20,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "IIfCall",
+                    "StartOffset": 260,
+                    "FragmentLength": 66,
+                    "StartLine": 20,
+                    "StartColumn": 8,
+                    "Predicate": {
+                      "$type": "BooleanBinaryExpression",
+                      "StartOffset": 265,
+                      "FragmentLength": 54,
+                      "StartLine": 20,
+                      "StartColumn": 13,
+                      "BinaryExpressionType": "And",
+                      "FirstExpression": {
+                        "$type": "BooleanBinaryExpression",
+                        "StartOffset": 265,
+                        "FragmentLength": 30,
+                        "StartLine": 20,
+                        "StartColumn": 13,
+                        "BinaryExpressionType": "And",
+                        "FirstExpression": {
+                          "$type": "BooleanComparisonExpression",
+                          "StartOffset": 265,
+                          "FragmentLength": 6,
+                          "StartLine": 20,
+                          "StartColumn": 13,
+                          "ComparisonType": "GreaterThanOrEqualTo",
+                          "FirstExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 265,
+                            "FragmentLength": 1,
+                            "StartLine": 20,
+                            "StartColumn": 13,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          },
+                          "SecondExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 270,
+                            "FragmentLength": 1,
+                            "StartLine": 20,
+                            "StartColumn": 18,
+                            "LiteralType": "Integer",
+                            "Value": "0"
+                          }
+                        },
+                        "SecondExpression": {
+                          "$type": "BooleanComparisonExpression",
+                          "StartOffset": 289,
+                          "FragmentLength": 6,
+                          "StartLine": 21,
+                          "StartColumn": 17,
+                          "ComparisonType": "LessThanOrEqualTo",
+                          "FirstExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 289,
+                            "FragmentLength": 1,
+                            "StartLine": 21,
+                            "StartColumn": 17,
+                            "LiteralType": "Integer",
+                            "Value": "2"
+                          },
+                          "SecondExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 294,
+                            "FragmentLength": 1,
+                            "StartLine": 21,
+                            "StartColumn": 22,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          }
+                        }
+                      },
+                      "SecondExpression": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 313,
+                        "FragmentLength": 6,
+                        "StartLine": 22,
+                        "StartColumn": 17,
+                        "ComparisonType": "NotEqualToBrackets",
+                        "FirstExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 313,
+                          "FragmentLength": 1,
+                          "StartLine": 22,
+                          "StartColumn": 17,
+                          "LiteralType": "Integer",
+                          "Value": "3"
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 318,
+                          "FragmentLength": 1,
+                          "StartLine": 22,
+                          "StartColumn": 22,
+                          "LiteralType": "Integer",
+                          "Value": "4"
+                        }
+                      }
+                    },
+                    "ThenExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 321,
+                      "FragmentLength": 1,
+                      "StartLine": 22,
+                      "StartColumn": 25,
+                      "LiteralType": "Integer",
+                      "Value": "1"
+                    },
+                    "ElseExpression": {
+                      "$type": "IntegerLiteral",
+                      "StartOffset": 324,
+                      "FragmentLength": 1,
+                      "StartLine": 22,
+                      "StartColumn": 28,
+                      "LiteralType": "Integer",
+                      "Value": "0"
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 330,
+                  "FragmentLength": 1,
+                  "StartLine": 22,
+                  "StartColumn": 34,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 342,
+      "FragmentLength": 67,
+      "StartLine": 26,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 342,
+          "FragmentLength": 67,
+          "StartLine": 26,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 342,
+            "FragmentLength": 66,
+            "StartLine": 26,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 349,
+                "FragmentLength": 1,
+                "StartLine": 26,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 349,
+                  "FragmentLength": 1,
+                  "StartLine": 26,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 352,
+              "FragmentLength": 56,
+              "StartLine": 27,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 358,
+                "FragmentLength": 50,
+                "StartLine": 27,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 358,
+                  "FragmentLength": 42,
+                  "StartLine": 27,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "IIfCall",
+                    "StartOffset": 359,
+                    "FragmentLength": 40,
+                    "StartLine": 27,
+                    "StartColumn": 8,
+                    "Predicate": {
+                      "$type": "BooleanComparisonExpression",
+                      "StartOffset": 364,
+                      "FragmentLength": 21,
+                      "StartLine": 27,
+                      "StartColumn": 13,
+                      "ComparisonType": "GreaterThan",
+                      "FirstExpression": {
+                        "$type": "IIfCall",
+                        "StartOffset": 364,
+                        "FragmentLength": 17,
+                        "StartLine": 27,
+                        "StartColumn": 13,
+                        "Predicate": {
+                          "$type": "BooleanComparisonExpression",
+                          "StartOffset": 369,
+                          "FragmentLength": 5,
+                          "StartLine": 27,
+                          "StartColumn": 18,
+                          "ComparisonType": "GreaterThan",
+                          "FirstExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 369,
+                            "FragmentLength": 1,
+                            "StartLine": 27,
+                            "StartColumn": 18,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          },
+                          "SecondExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 373,
+                            "FragmentLength": 1,
+                            "StartLine": 27,
+                            "StartColumn": 22,
+                            "LiteralType": "Integer",
+                            "Value": "0"
+                          }
+                        },
+                        "ThenExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 376,
+                          "FragmentLength": 1,
+                          "StartLine": 27,
+                          "StartColumn": 25,
+                          "LiteralType": "Integer",
+                          "Value": "1"
+                        },
+                        "ElseExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 379,
+                          "FragmentLength": 1,
+                          "StartLine": 27,
+                          "StartColumn": 28,
+                          "LiteralType": "Integer",
+                          "Value": "0"
+                        }
+                      },
+                      "SecondExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 384,
+                        "FragmentLength": 1,
+                        "StartLine": 27,
+                        "StartColumn": 33,
+                        "LiteralType": "Integer",
+                        "Value": "0"
+                      }
+                    },
+                    "ThenExpression": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 387,
+                      "FragmentLength": 5,
+                      "StartLine": 27,
+                      "StartColumn": 36,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "yes"
+                    },
+                    "ElseExpression": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 394,
+                      "FragmentLength": 4,
+                      "StartLine": 27,
+                      "StartColumn": 43,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "no"
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "StringLiteral",
+                  "StartOffset": 403,
+                  "FragmentLength": 5,
+                  "StartLine": 27,
+                  "StartColumn": 52,
+                  "LiteralType": "String",
+                  "IsNational": false,
+                  "IsLargeObject": false,
+                  "Value": "yes"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 419,
+      "FragmentLength": 41,
+      "StartLine": 31,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 419,
+          "FragmentLength": 41,
+          "StartLine": 31,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 419,
+            "FragmentLength": 40,
+            "StartLine": 31,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 426,
+                "FragmentLength": 33,
+                "StartLine": 31,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "BinaryExpression",
+                  "StartOffset": 426,
+                  "FragmentLength": 23,
+                  "StartLine": 31,
+                  "StartColumn": 8,
+                  "BinaryExpressionType": "Add",
+                  "FirstExpression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 426,
+                    "FragmentLength": 19,
+                    "StartLine": 31,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "IIfCall",
+                      "StartOffset": 427,
+                      "FragmentLength": 17,
+                      "StartLine": 31,
+                      "StartColumn": 9,
+                      "Predicate": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 432,
+                        "FragmentLength": 5,
+                        "StartLine": 31,
+                        "StartColumn": 14,
+                        "ComparisonType": "GreaterThan",
+                        "FirstExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 432,
+                          "FragmentLength": 1,
+                          "StartLine": 31,
+                          "StartColumn": 14,
+                          "LiteralType": "Integer",
+                          "Value": "1"
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 436,
+                          "FragmentLength": 1,
+                          "StartLine": 31,
+                          "StartColumn": 18,
+                          "LiteralType": "Integer",
+                          "Value": "0"
+                        }
+                      },
+                      "ThenExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 439,
+                        "FragmentLength": 1,
+                        "StartLine": 31,
+                        "StartColumn": 21,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      },
+                      "ElseExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 442,
+                        "FragmentLength": 1,
+                        "StartLine": 31,
+                        "StartColumn": 24,
+                        "LiteralType": "Integer",
+                        "Value": "0"
+                      }
+                    }
+                  },
+                  "SecondExpression": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 448,
+                    "FragmentLength": 1,
+                    "StartLine": 31,
+                    "StartColumn": 30,
+                    "LiteralType": "Integer",
+                    "Value": "1"
+                  }
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 453,
+                  "FragmentLength": 6,
+                  "StartLine": 31,
+                  "StartColumn": 35,
+                  "Value": "result",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 453,
+                    "FragmentLength": 6,
+                    "StartLine": 31,
+                    "StartColumn": 35,
+                    "Value": "result",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 470,
+      "FragmentLength": 75,
+      "StartLine": 35,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 470,
+          "FragmentLength": 75,
+          "StartLine": 35,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 470,
+            "FragmentLength": 74,
+            "StartLine": 35,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 477,
+                "FragmentLength": 1,
+                "StartLine": 35,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 477,
+                  "FragmentLength": 1,
+                  "StartLine": 35,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 480,
+              "FragmentLength": 64,
+              "StartLine": 36,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanBinaryExpression",
+                "StartOffset": 486,
+                "FragmentLength": 58,
+                "StartLine": 36,
+                "StartColumn": 7,
+                "BinaryExpressionType": "And",
+                "FirstExpression": {
+                  "$type": "BooleanComparisonExpression",
+                  "StartOffset": 486,
+                  "FragmentLength": 23,
+                  "StartLine": 36,
+                  "StartColumn": 7,
+                  "ComparisonType": "Equals",
+                  "FirstExpression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 486,
+                    "FragmentLength": 19,
+                    "StartLine": 36,
+                    "StartColumn": 7,
+                    "Expression": {
+                      "$type": "IIfCall",
+                      "StartOffset": 487,
+                      "FragmentLength": 17,
+                      "StartLine": 36,
+                      "StartColumn": 8,
+                      "Predicate": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 492,
+                        "FragmentLength": 5,
+                        "StartLine": 36,
+                        "StartColumn": 13,
+                        "ComparisonType": "GreaterThan",
+                        "FirstExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 492,
+                          "FragmentLength": 1,
+                          "StartLine": 36,
+                          "StartColumn": 13,
+                          "LiteralType": "Integer",
+                          "Value": "1"
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 496,
+                          "FragmentLength": 1,
+                          "StartLine": 36,
+                          "StartColumn": 17,
+                          "LiteralType": "Integer",
+                          "Value": "0"
+                        }
+                      },
+                      "ThenExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 499,
+                        "FragmentLength": 1,
+                        "StartLine": 36,
+                        "StartColumn": 20,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      },
+                      "ElseExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 502,
+                        "FragmentLength": 1,
+                        "StartLine": 36,
+                        "StartColumn": 23,
+                        "LiteralType": "Integer",
+                        "Value": "0"
+                      }
+                    }
+                  },
+                  "SecondExpression": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 508,
+                    "FragmentLength": 1,
+                    "StartLine": 36,
+                    "StartColumn": 29,
+                    "LiteralType": "Integer",
+                    "Value": "1"
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "BooleanComparisonExpression",
+                  "StartOffset": 521,
+                  "FragmentLength": 23,
+                  "StartLine": 37,
+                  "StartColumn": 11,
+                  "ComparisonType": "Equals",
+                  "FirstExpression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 521,
+                    "FragmentLength": 19,
+                    "StartLine": 37,
+                    "StartColumn": 11,
+                    "Expression": {
+                      "$type": "IIfCall",
+                      "StartOffset": 522,
+                      "FragmentLength": 17,
+                      "StartLine": 37,
+                      "StartColumn": 12,
+                      "Predicate": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 527,
+                        "FragmentLength": 5,
+                        "StartLine": 37,
+                        "StartColumn": 17,
+                        "ComparisonType": "GreaterThan",
+                        "FirstExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 527,
+                          "FragmentLength": 1,
+                          "StartLine": 37,
+                          "StartColumn": 17,
+                          "LiteralType": "Integer",
+                          "Value": "2"
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 531,
+                          "FragmentLength": 1,
+                          "StartLine": 37,
+                          "StartColumn": 21,
+                          "LiteralType": "Integer",
+                          "Value": "1"
+                        }
+                      },
+                      "ThenExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 534,
+                        "FragmentLength": 1,
+                        "StartLine": 37,
+                        "StartColumn": 24,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      },
+                      "ElseExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 537,
+                        "FragmentLength": 1,
+                        "StartLine": 37,
+                        "StartColumn": 27,
+                        "LiteralType": "Integer",
+                        "Value": "0"
+                      }
+                    }
+                  },
+                  "SecondExpression": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 543,
+                    "FragmentLength": 1,
+                    "StartLine": 37,
+                    "StartColumn": 33,
+                    "LiteralType": "Integer",
+                    "Value": "1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 555,
+      "FragmentLength": 60,
+      "StartLine": 41,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 555,
+          "FragmentLength": 60,
+          "StartLine": 41,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 555,
+            "FragmentLength": 59,
+            "StartLine": 41,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 562,
+                "FragmentLength": 1,
+                "StartLine": 41,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 562,
+                  "FragmentLength": 1,
+                  "StartLine": 41,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 565,
+              "FragmentLength": 49,
+              "StartLine": 42,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 571,
+                "FragmentLength": 43,
+                "StartLine": 42,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "IIfCall",
+                  "StartOffset": 571,
+                  "FragmentLength": 39,
+                  "StartLine": 42,
+                  "StartColumn": 7,
+                  "Predicate": {
+                    "$type": "BooleanBinaryExpression",
+                    "StartOffset": 576,
+                    "FragmentLength": 27,
+                    "StartLine": 42,
+                    "StartColumn": 12,
+                    "BinaryExpressionType": "And",
+                    "FirstExpression": {
+                      "$type": "BooleanComparisonExpression",
+                      "StartOffset": 576,
+                      "FragmentLength": 5,
+                      "StartLine": 42,
+                      "StartColumn": 12,
+                      "ComparisonType": "GreaterThan",
+                      "FirstExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 576,
+                        "FragmentLength": 1,
+                        "StartLine": 42,
+                        "StartColumn": 12,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      },
+                      "SecondExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 580,
+                        "FragmentLength": 1,
+                        "StartLine": 42,
+                        "StartColumn": 16,
+                        "LiteralType": "Integer",
+                        "Value": "0"
+                      }
+                    },
+                    "SecondExpression": {
+                      "$type": "BooleanComparisonExpression",
+                      "StartOffset": 598,
+                      "FragmentLength": 5,
+                      "StartLine": 43,
+                      "StartColumn": 16,
+                      "ComparisonType": "GreaterThan",
+                      "FirstExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 598,
+                        "FragmentLength": 1,
+                        "StartLine": 43,
+                        "StartColumn": 16,
+                        "LiteralType": "Integer",
+                        "Value": "2"
+                      },
+                      "SecondExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 602,
+                        "FragmentLength": 1,
+                        "StartLine": 43,
+                        "StartColumn": 20,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      }
+                    }
+                  },
+                  "ThenExpression": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 605,
+                    "FragmentLength": 1,
+                    "StartLine": 43,
+                    "StartColumn": 23,
+                    "LiteralType": "Integer",
+                    "Value": "1"
+                  },
+                  "ElseExpression": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 608,
+                    "FragmentLength": 1,
+                    "StartLine": 43,
+                    "StartColumn": 26,
+                    "LiteralType": "Integer",
+                    "Value": "0"
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 613,
+                  "FragmentLength": 1,
+                  "StartLine": 43,
+                  "StartColumn": 31,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 625,
+      "FragmentLength": 72,
+      "StartLine": 47,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 625,
+          "FragmentLength": 72,
+          "StartLine": 47,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 625,
+            "FragmentLength": 71,
+            "StartLine": 47,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 632,
+                "FragmentLength": 1,
+                "StartLine": 47,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 632,
+                  "FragmentLength": 1,
+                  "StartLine": 47,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 635,
+              "FragmentLength": 61,
+              "StartLine": 48,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 641,
+                "FragmentLength": 55,
+                "StartLine": 48,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 641,
+                  "FragmentLength": 51,
+                  "StartLine": 48,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 642,
+                    "FragmentLength": 49,
+                    "StartLine": 48,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "ParenthesisExpression",
+                      "StartOffset": 643,
+                      "FragmentLength": 47,
+                      "StartLine": 48,
+                      "StartColumn": 9,
+                      "Expression": {
+                        "$type": "ParenthesisExpression",
+                        "StartOffset": 644,
+                        "FragmentLength": 45,
+                        "StartLine": 48,
+                        "StartColumn": 10,
+                        "Expression": {
+                          "$type": "IIfCall",
+                          "StartOffset": 645,
+                          "FragmentLength": 43,
+                          "StartLine": 48,
+                          "StartColumn": 11,
+                          "Predicate": {
+                            "$type": "BooleanBinaryExpression",
+                            "StartOffset": 650,
+                            "FragmentLength": 31,
+                            "StartLine": 48,
+                            "StartColumn": 16,
+                            "BinaryExpressionType": "And",
+                            "FirstExpression": {
+                              "$type": "BooleanComparisonExpression",
+                              "StartOffset": 650,
+                              "FragmentLength": 5,
+                              "StartLine": 48,
+                              "StartColumn": 16,
+                              "ComparisonType": "GreaterThan",
+                              "FirstExpression": {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 650,
+                                "FragmentLength": 1,
+                                "StartLine": 48,
+                                "StartColumn": 16,
+                                "LiteralType": "Integer",
+                                "Value": "1"
+                              },
+                              "SecondExpression": {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 654,
+                                "FragmentLength": 1,
+                                "StartLine": 48,
+                                "StartColumn": 20,
+                                "LiteralType": "Integer",
+                                "Value": "0"
+                              }
+                            },
+                            "SecondExpression": {
+                              "$type": "BooleanComparisonExpression",
+                              "StartOffset": 676,
+                              "FragmentLength": 5,
+                              "StartLine": 49,
+                              "StartColumn": 20,
+                              "ComparisonType": "GreaterThan",
+                              "FirstExpression": {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 676,
+                                "FragmentLength": 1,
+                                "StartLine": 49,
+                                "StartColumn": 20,
+                                "LiteralType": "Integer",
+                                "Value": "2"
+                              },
+                              "SecondExpression": {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 680,
+                                "FragmentLength": 1,
+                                "StartLine": 49,
+                                "StartColumn": 24,
+                                "LiteralType": "Integer",
+                                "Value": "1"
+                              }
+                            }
+                          },
+                          "ThenExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 683,
+                            "FragmentLength": 1,
+                            "StartLine": 49,
+                            "StartColumn": 27,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          },
+                          "ElseExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 686,
+                            "FragmentLength": 1,
+                            "StartLine": 49,
+                            "StartColumn": 30,
+                            "LiteralType": "Integer",
+                            "Value": "0"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 695,
+                  "FragmentLength": 1,
+                  "StartLine": 49,
+                  "StartColumn": 39,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 707,
+      "FragmentLength": 101,
+      "StartLine": 53,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 707,
+          "FragmentLength": 101,
+          "StartLine": 53,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 707,
+            "FragmentLength": 100,
+            "StartLine": 53,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 714,
+                "FragmentLength": 1,
+                "StartLine": 53,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 714,
+                  "FragmentLength": 1,
+                  "StartLine": 53,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 717,
+              "FragmentLength": 90,
+              "StartLine": 54,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 723,
+                "FragmentLength": 84,
+                "StartLine": 54,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 723,
+                  "FragmentLength": 80,
+                  "StartLine": 54,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 724,
+                    "FragmentLength": 78,
+                    "StartLine": 54,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "ParenthesisExpression",
+                      "StartOffset": 725,
+                      "FragmentLength": 76,
+                      "StartLine": 54,
+                      "StartColumn": 9,
+                      "Expression": {
+                        "$type": "ParenthesisExpression",
+                        "StartOffset": 726,
+                        "FragmentLength": 74,
+                        "StartLine": 54,
+                        "StartColumn": 10,
+                        "Expression": {
+                          "$type": "ParenthesisExpression",
+                          "StartOffset": 727,
+                          "FragmentLength": 72,
+                          "StartLine": 54,
+                          "StartColumn": 11,
+                          "Expression": {
+                            "$type": "IIfCall",
+                            "StartOffset": 728,
+                            "FragmentLength": 70,
+                            "StartLine": 54,
+                            "StartColumn": 12,
+                            "Predicate": {
+                              "$type": "BooleanBinaryExpression",
+                              "StartOffset": 733,
+                              "FragmentLength": 58,
+                              "StartLine": 54,
+                              "StartColumn": 17,
+                              "BinaryExpressionType": "Or",
+                              "FirstExpression": {
+                                "$type": "BooleanBinaryExpression",
+                                "StartOffset": 733,
+                                "FragmentLength": 32,
+                                "StartLine": 54,
+                                "StartColumn": 17,
+                                "BinaryExpressionType": "And",
+                                "FirstExpression": {
+                                  "$type": "BooleanComparisonExpression",
+                                  "StartOffset": 733,
+                                  "FragmentLength": 5,
+                                  "StartLine": 54,
+                                  "StartColumn": 17,
+                                  "ComparisonType": "GreaterThan",
+                                  "FirstExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 733,
+                                    "FragmentLength": 1,
+                                    "StartLine": 54,
+                                    "StartColumn": 17,
+                                    "LiteralType": "Integer",
+                                    "Value": "1"
+                                  },
+                                  "SecondExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 737,
+                                    "FragmentLength": 1,
+                                    "StartLine": 54,
+                                    "StartColumn": 21,
+                                    "LiteralType": "Integer",
+                                    "Value": "0"
+                                  }
+                                },
+                                "SecondExpression": {
+                                  "$type": "BooleanComparisonExpression",
+                                  "StartOffset": 760,
+                                  "FragmentLength": 5,
+                                  "StartLine": 55,
+                                  "StartColumn": 21,
+                                  "ComparisonType": "GreaterThan",
+                                  "FirstExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 760,
+                                    "FragmentLength": 1,
+                                    "StartLine": 55,
+                                    "StartColumn": 21,
+                                    "LiteralType": "Integer",
+                                    "Value": "2"
+                                  },
+                                  "SecondExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 764,
+                                    "FragmentLength": 1,
+                                    "StartLine": 55,
+                                    "StartColumn": 25,
+                                    "LiteralType": "Integer",
+                                    "Value": "1"
+                                  }
+                                }
+                              },
+                              "SecondExpression": {
+                                "$type": "BooleanComparisonExpression",
+                                "StartOffset": 786,
+                                "FragmentLength": 5,
+                                "StartLine": 56,
+                                "StartColumn": 20,
+                                "ComparisonType": "LessThan",
+                                "FirstExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 786,
+                                  "FragmentLength": 1,
+                                  "StartLine": 56,
+                                  "StartColumn": 20,
+                                  "LiteralType": "Integer",
+                                  "Value": "3"
+                                },
+                                "SecondExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 790,
+                                  "FragmentLength": 1,
+                                  "StartLine": 56,
+                                  "StartColumn": 24,
+                                  "LiteralType": "Integer",
+                                  "Value": "4"
+                                }
+                              }
+                            },
+                            "ThenExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 793,
+                              "FragmentLength": 1,
+                              "StartLine": 56,
+                              "StartColumn": 27,
+                              "LiteralType": "Integer",
+                              "Value": "1"
+                            },
+                            "ElseExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 796,
+                              "FragmentLength": 1,
+                              "StartLine": 56,
+                              "StartColumn": 30,
+                              "LiteralType": "Integer",
+                              "Value": "0"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 806,
+                  "FragmentLength": 1,
+                  "StartLine": 56,
+                  "StartColumn": 40,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 818,
+      "FragmentLength": 82,
+      "StartLine": 60,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 818,
+          "FragmentLength": 82,
+          "StartLine": 60,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 818,
+            "FragmentLength": 81,
+            "StartLine": 60,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 825,
+                "FragmentLength": 1,
+                "StartLine": 60,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 825,
+                  "FragmentLength": 1,
+                  "StartLine": 60,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 828,
+              "FragmentLength": 71,
+              "StartLine": 61,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanParenthesisExpression",
+                "StartOffset": 834,
+                "FragmentLength": 65,
+                "StartLine": 61,
+                "StartColumn": 7,
+                "Expression": {
+                  "$type": "BooleanBinaryExpression",
+                  "StartOffset": 835,
+                  "FragmentLength": 63,
+                  "StartLine": 61,
+                  "StartColumn": 8,
+                  "BinaryExpressionType": "And",
+                  "FirstExpression": {
+                    "$type": "BooleanParenthesisExpression",
+                    "StartOffset": 835,
+                    "FragmentLength": 25,
+                    "StartLine": 61,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "BooleanComparisonExpression",
+                      "StartOffset": 836,
+                      "FragmentLength": 23,
+                      "StartLine": 61,
+                      "StartColumn": 9,
+                      "ComparisonType": "Equals",
+                      "FirstExpression": {
+                        "$type": "ParenthesisExpression",
+                        "StartOffset": 836,
+                        "FragmentLength": 19,
+                        "StartLine": 61,
+                        "StartColumn": 9,
+                        "Expression": {
+                          "$type": "IIfCall",
+                          "StartOffset": 837,
+                          "FragmentLength": 17,
+                          "StartLine": 61,
+                          "StartColumn": 10,
+                          "Predicate": {
+                            "$type": "BooleanComparisonExpression",
+                            "StartOffset": 842,
+                            "FragmentLength": 5,
+                            "StartLine": 61,
+                            "StartColumn": 15,
+                            "ComparisonType": "GreaterThan",
+                            "FirstExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 842,
+                              "FragmentLength": 1,
+                              "StartLine": 61,
+                              "StartColumn": 15,
+                              "LiteralType": "Integer",
+                              "Value": "1"
+                            },
+                            "SecondExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 846,
+                              "FragmentLength": 1,
+                              "StartLine": 61,
+                              "StartColumn": 19,
+                              "LiteralType": "Integer",
+                              "Value": "0"
+                            }
+                          },
+                          "ThenExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 849,
+                            "FragmentLength": 1,
+                            "StartLine": 61,
+                            "StartColumn": 22,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          },
+                          "ElseExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 852,
+                            "FragmentLength": 1,
+                            "StartLine": 61,
+                            "StartColumn": 25,
+                            "LiteralType": "Integer",
+                            "Value": "0"
+                          }
+                        }
+                      },
+                      "SecondExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 858,
+                        "FragmentLength": 1,
+                        "StartLine": 61,
+                        "StartColumn": 31,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      }
+                    }
+                  },
+                  "SecondExpression": {
+                    "$type": "BooleanParenthesisExpression",
+                    "StartOffset": 873,
+                    "FragmentLength": 25,
+                    "StartLine": 62,
+                    "StartColumn": 12,
+                    "Expression": {
+                      "$type": "BooleanComparisonExpression",
+                      "StartOffset": 874,
+                      "FragmentLength": 23,
+                      "StartLine": 62,
+                      "StartColumn": 13,
+                      "ComparisonType": "Equals",
+                      "FirstExpression": {
+                        "$type": "ParenthesisExpression",
+                        "StartOffset": 874,
+                        "FragmentLength": 19,
+                        "StartLine": 62,
+                        "StartColumn": 13,
+                        "Expression": {
+                          "$type": "IIfCall",
+                          "StartOffset": 875,
+                          "FragmentLength": 17,
+                          "StartLine": 62,
+                          "StartColumn": 14,
+                          "Predicate": {
+                            "$type": "BooleanComparisonExpression",
+                            "StartOffset": 880,
+                            "FragmentLength": 5,
+                            "StartLine": 62,
+                            "StartColumn": 19,
+                            "ComparisonType": "GreaterThan",
+                            "FirstExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 880,
+                              "FragmentLength": 1,
+                              "StartLine": 62,
+                              "StartColumn": 19,
+                              "LiteralType": "Integer",
+                              "Value": "2"
+                            },
+                            "SecondExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 884,
+                              "FragmentLength": 1,
+                              "StartLine": 62,
+                              "StartColumn": 23,
+                              "LiteralType": "Integer",
+                              "Value": "1"
+                            }
+                          },
+                          "ThenExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 887,
+                            "FragmentLength": 1,
+                            "StartLine": 62,
+                            "StartColumn": 26,
+                            "LiteralType": "Integer",
+                            "Value": "1"
+                          },
+                          "ElseExpression": {
+                            "$type": "IntegerLiteral",
+                            "StartOffset": 890,
+                            "FragmentLength": 1,
+                            "StartLine": 62,
+                            "StartColumn": 29,
+                            "LiteralType": "Integer",
+                            "Value": "0"
+                          }
+                        }
+                      },
+                      "SecondExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 896,
+                        "FragmentLength": 1,
+                        "StartLine": 62,
+                        "StartColumn": 35,
+                        "LiteralType": "Integer",
+                        "Value": "1"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 910,
+      "FragmentLength": 76,
+      "StartLine": 66,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 910,
+          "FragmentLength": 76,
+          "StartLine": 66,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 910,
+            "FragmentLength": 75,
+            "StartLine": 66,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 917,
+                "FragmentLength": 68,
+                "StartLine": 66,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "BinaryExpression",
+                  "StartOffset": 917,
+                  "FragmentLength": 58,
+                  "StartLine": 66,
+                  "StartColumn": 8,
+                  "BinaryExpressionType": "Add",
+                  "FirstExpression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 917,
+                    "FragmentLength": 54,
+                    "StartLine": 66,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "ParenthesisExpression",
+                      "StartOffset": 918,
+                      "FragmentLength": 52,
+                      "StartLine": 66,
+                      "StartColumn": 9,
+                      "Expression": {
+                        "$type": "ParenthesisExpression",
+                        "StartOffset": 919,
+                        "FragmentLength": 50,
+                        "StartLine": 66,
+                        "StartColumn": 10,
+                        "Expression": {
+                          "$type": "ParenthesisExpression",
+                          "StartOffset": 920,
+                          "FragmentLength": 48,
+                          "StartLine": 66,
+                          "StartColumn": 11,
+                          "Expression": {
+                            "$type": "IIfCall",
+                            "StartOffset": 921,
+                            "FragmentLength": 46,
+                            "StartLine": 66,
+                            "StartColumn": 12,
+                            "Predicate": {
+                              "$type": "BooleanBinaryExpression",
+                              "StartOffset": 926,
+                              "FragmentLength": 32,
+                              "StartLine": 66,
+                              "StartColumn": 17,
+                              "BinaryExpressionType": "And",
+                              "FirstExpression": {
+                                "$type": "BooleanComparisonExpression",
+                                "StartOffset": 926,
+                                "FragmentLength": 5,
+                                "StartLine": 66,
+                                "StartColumn": 17,
+                                "ComparisonType": "GreaterThan",
+                                "FirstExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 926,
+                                  "FragmentLength": 1,
+                                  "StartLine": 66,
+                                  "StartColumn": 17,
+                                  "LiteralType": "Integer",
+                                  "Value": "1"
+                                },
+                                "SecondExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 930,
+                                  "FragmentLength": 1,
+                                  "StartLine": 66,
+                                  "StartColumn": 21,
+                                  "LiteralType": "Integer",
+                                  "Value": "0"
+                                }
+                              },
+                              "SecondExpression": {
+                                "$type": "BooleanComparisonExpression",
+                                "StartOffset": 953,
+                                "FragmentLength": 5,
+                                "StartLine": 67,
+                                "StartColumn": 21,
+                                "ComparisonType": "GreaterThan",
+                                "FirstExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 953,
+                                  "FragmentLength": 1,
+                                  "StartLine": 67,
+                                  "StartColumn": 21,
+                                  "LiteralType": "Integer",
+                                  "Value": "2"
+                                },
+                                "SecondExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 957,
+                                  "FragmentLength": 1,
+                                  "StartLine": 67,
+                                  "StartColumn": 25,
+                                  "LiteralType": "Integer",
+                                  "Value": "1"
+                                }
+                              }
+                            },
+                            "ThenExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 960,
+                              "FragmentLength": 2,
+                              "StartLine": 67,
+                              "StartColumn": 28,
+                              "LiteralType": "Integer",
+                              "Value": "10"
+                            },
+                            "ElseExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 964,
+                              "FragmentLength": 2,
+                              "StartLine": 67,
+                              "StartColumn": 32,
+                              "LiteralType": "Integer",
+                              "Value": "20"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SecondExpression": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 974,
+                    "FragmentLength": 1,
+                    "StartLine": 67,
+                    "StartColumn": 42,
+                    "LiteralType": "Integer",
+                    "Value": "5"
+                  }
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 979,
+                  "FragmentLength": 6,
+                  "StartLine": 67,
+                  "StartColumn": 47,
+                  "Value": "result",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 979,
+                    "FragmentLength": 6,
+                    "StartLine": 67,
+                    "StartColumn": 47,
+                    "Value": "result",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 996,
+      "FragmentLength": 71,
+      "StartLine": 71,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 996,
+          "FragmentLength": 71,
+          "StartLine": 71,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 996,
+            "FragmentLength": 70,
+            "StartLine": 71,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1003,
+                "FragmentLength": 1,
+                "StartLine": 71,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 1003,
+                  "FragmentLength": 1,
+                  "StartLine": 71,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 1006,
+              "FragmentLength": 60,
+              "StartLine": 72,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 1012,
+                "FragmentLength": 54,
+                "StartLine": 72,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 1012,
+                  "FragmentLength": 46,
+                  "StartLine": 72,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 1013,
+                    "FragmentLength": 44,
+                    "StartLine": 72,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "IIfCall",
+                      "StartOffset": 1014,
+                      "FragmentLength": 42,
+                      "StartLine": 72,
+                      "StartColumn": 9,
+                      "Predicate": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 1019,
+                        "FragmentLength": 23,
+                        "StartLine": 72,
+                        "StartColumn": 14,
+                        "ComparisonType": "GreaterThan",
+                        "FirstExpression": {
+                          "$type": "ParenthesisExpression",
+                          "StartOffset": 1019,
+                          "FragmentLength": 19,
+                          "StartLine": 72,
+                          "StartColumn": 14,
+                          "Expression": {
+                            "$type": "IIfCall",
+                            "StartOffset": 1020,
+                            "FragmentLength": 17,
+                            "StartLine": 72,
+                            "StartColumn": 15,
+                            "Predicate": {
+                              "$type": "BooleanComparisonExpression",
+                              "StartOffset": 1025,
+                              "FragmentLength": 5,
+                              "StartLine": 72,
+                              "StartColumn": 20,
+                              "ComparisonType": "GreaterThan",
+                              "FirstExpression": {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 1025,
+                                "FragmentLength": 1,
+                                "StartLine": 72,
+                                "StartColumn": 20,
+                                "LiteralType": "Integer",
+                                "Value": "1"
+                              },
+                              "SecondExpression": {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 1029,
+                                "FragmentLength": 1,
+                                "StartLine": 72,
+                                "StartColumn": 24,
+                                "LiteralType": "Integer",
+                                "Value": "0"
+                              }
+                            },
+                            "ThenExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1032,
+                              "FragmentLength": 1,
+                              "StartLine": 72,
+                              "StartColumn": 27,
+                              "LiteralType": "Integer",
+                              "Value": "1"
+                            },
+                            "ElseExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1035,
+                              "FragmentLength": 1,
+                              "StartLine": 72,
+                              "StartColumn": 30,
+                              "LiteralType": "Integer",
+                              "Value": "0"
+                            }
+                          }
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 1041,
+                          "FragmentLength": 1,
+                          "StartLine": 72,
+                          "StartColumn": 36,
+                          "LiteralType": "Integer",
+                          "Value": "0"
+                        }
+                      },
+                      "ThenExpression": {
+                        "$type": "StringLiteral",
+                        "StartOffset": 1044,
+                        "FragmentLength": 5,
+                        "StartLine": 72,
+                        "StartColumn": 39,
+                        "LiteralType": "String",
+                        "IsNational": false,
+                        "IsLargeObject": false,
+                        "Value": "yes"
+                      },
+                      "ElseExpression": {
+                        "$type": "StringLiteral",
+                        "StartOffset": 1051,
+                        "FragmentLength": 4,
+                        "StartLine": 72,
+                        "StartColumn": 46,
+                        "LiteralType": "String",
+                        "IsNational": false,
+                        "IsLargeObject": false,
+                        "Value": "no"
+                      }
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "StringLiteral",
+                  "StartOffset": 1061,
+                  "FragmentLength": 5,
+                  "StartLine": 72,
+                  "StartColumn": 56,
+                  "LiteralType": "String",
+                  "IsNational": false,
+                  "IsLargeObject": false,
+                  "Value": "yes"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 1077,
+      "FragmentLength": 96,
+      "StartLine": 76,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 1077,
+          "FragmentLength": 96,
+          "StartLine": 76,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 1077,
+            "FragmentLength": 95,
+            "StartLine": 76,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1084,
+                "FragmentLength": 1,
+                "StartLine": 76,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 1084,
+                  "FragmentLength": 1,
+                  "StartLine": 76,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 1087,
+              "FragmentLength": 85,
+              "StartLine": 77,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 1093,
+                "FragmentLength": 79,
+                "StartLine": 77,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 1093,
+                  "FragmentLength": 73,
+                  "StartLine": 77,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "IIfCall",
+                    "StartOffset": 1094,
+                    "FragmentLength": 71,
+                    "StartLine": 77,
+                    "StartColumn": 8,
+                    "Predicate": {
+                      "$type": "BooleanComparisonExpression",
+                      "StartOffset": 1099,
+                      "FragmentLength": 55,
+                      "StartLine": 77,
+                      "StartColumn": 13,
+                      "ComparisonType": "GreaterThan",
+                      "FirstExpression": {
+                        "$type": "ParenthesisExpression",
+                        "StartOffset": 1099,
+                        "FragmentLength": 51,
+                        "StartLine": 77,
+                        "StartColumn": 13,
+                        "Expression": {
+                          "$type": "ParenthesisExpression",
+                          "StartOffset": 1100,
+                          "FragmentLength": 49,
+                          "StartLine": 77,
+                          "StartColumn": 14,
+                          "Expression": {
+                            "$type": "IIfCall",
+                            "StartOffset": 1101,
+                            "FragmentLength": 47,
+                            "StartLine": 77,
+                            "StartColumn": 15,
+                            "Predicate": {
+                              "$type": "BooleanBinaryExpression",
+                              "StartOffset": 1106,
+                              "FragmentLength": 35,
+                              "StartLine": 77,
+                              "StartColumn": 20,
+                              "BinaryExpressionType": "And",
+                              "FirstExpression": {
+                                "$type": "BooleanComparisonExpression",
+                                "StartOffset": 1106,
+                                "FragmentLength": 5,
+                                "StartLine": 77,
+                                "StartColumn": 20,
+                                "ComparisonType": "GreaterThan",
+                                "FirstExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 1106,
+                                  "FragmentLength": 1,
+                                  "StartLine": 77,
+                                  "StartColumn": 20,
+                                  "LiteralType": "Integer",
+                                  "Value": "1"
+                                },
+                                "SecondExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 1110,
+                                  "FragmentLength": 1,
+                                  "StartLine": 77,
+                                  "StartColumn": 24,
+                                  "LiteralType": "Integer",
+                                  "Value": "0"
+                                }
+                              },
+                              "SecondExpression": {
+                                "$type": "BooleanComparisonExpression",
+                                "StartOffset": 1136,
+                                "FragmentLength": 5,
+                                "StartLine": 78,
+                                "StartColumn": 24,
+                                "ComparisonType": "GreaterThan",
+                                "FirstExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 1136,
+                                  "FragmentLength": 1,
+                                  "StartLine": 78,
+                                  "StartColumn": 24,
+                                  "LiteralType": "Integer",
+                                  "Value": "2"
+                                },
+                                "SecondExpression": {
+                                  "$type": "IntegerLiteral",
+                                  "StartOffset": 1140,
+                                  "FragmentLength": 1,
+                                  "StartLine": 78,
+                                  "StartColumn": 28,
+                                  "LiteralType": "Integer",
+                                  "Value": "1"
+                                }
+                              }
+                            },
+                            "ThenExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1143,
+                              "FragmentLength": 1,
+                              "StartLine": 78,
+                              "StartColumn": 31,
+                              "LiteralType": "Integer",
+                              "Value": "1"
+                            },
+                            "ElseExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1146,
+                              "FragmentLength": 1,
+                              "StartLine": 78,
+                              "StartColumn": 34,
+                              "LiteralType": "Integer",
+                              "Value": "0"
+                            }
+                          }
+                        }
+                      },
+                      "SecondExpression": {
+                        "$type": "IntegerLiteral",
+                        "StartOffset": 1153,
+                        "FragmentLength": 1,
+                        "StartLine": 78,
+                        "StartColumn": 41,
+                        "LiteralType": "Integer",
+                        "Value": "0"
+                      }
+                    },
+                    "ThenExpression": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 1156,
+                      "FragmentLength": 3,
+                      "StartLine": 78,
+                      "StartColumn": 44,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "a"
+                    },
+                    "ElseExpression": {
+                      "$type": "StringLiteral",
+                      "StartOffset": 1161,
+                      "FragmentLength": 3,
+                      "StartLine": 78,
+                      "StartColumn": 49,
+                      "LiteralType": "String",
+                      "IsNational": false,
+                      "IsLargeObject": false,
+                      "Value": "b"
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "StringLiteral",
+                  "StartOffset": 1169,
+                  "FragmentLength": 3,
+                  "StartLine": 78,
+                  "StartColumn": 57,
+                  "LiteralType": "String",
+                  "IsNational": false,
+                  "IsLargeObject": false,
+                  "Value": "a"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 1183,
+      "FragmentLength": 84,
+      "StartLine": 82,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 1183,
+          "FragmentLength": 84,
+          "StartLine": 82,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 1183,
+            "FragmentLength": 83,
+            "StartLine": 82,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1190,
+                "FragmentLength": 1,
+                "StartLine": 82,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 1190,
+                  "FragmentLength": 1,
+                  "StartLine": 82,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 1193,
+              "FragmentLength": 73,
+              "StartLine": 83,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 1199,
+                "FragmentLength": 67,
+                "StartLine": 83,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 1199,
+                  "FragmentLength": 61,
+                  "StartLine": 83,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 1200,
+                    "FragmentLength": 59,
+                    "StartLine": 83,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "IIfCall",
+                      "StartOffset": 1201,
+                      "FragmentLength": 57,
+                      "StartLine": 83,
+                      "StartColumn": 9,
+                      "Predicate": {
+                        "$type": "BooleanComparisonExpression",
+                        "StartOffset": 1206,
+                        "FragmentLength": 41,
+                        "StartLine": 83,
+                        "StartColumn": 14,
+                        "ComparisonType": "GreaterThan",
+                        "FirstExpression": {
+                          "$type": "ParenthesisExpression",
+                          "StartOffset": 1206,
+                          "FragmentLength": 37,
+                          "StartLine": 83,
+                          "StartColumn": 14,
+                          "Expression": {
+                            "$type": "IIfCall",
+                            "StartOffset": 1207,
+                            "FragmentLength": 35,
+                            "StartLine": 83,
+                            "StartColumn": 15,
+                            "Predicate": {
+                              "$type": "BooleanComparisonExpression",
+                              "StartOffset": 1212,
+                              "FragmentLength": 23,
+                              "StartLine": 83,
+                              "StartColumn": 20,
+                              "ComparisonType": "GreaterThan",
+                              "FirstExpression": {
+                                "$type": "ParenthesisExpression",
+                                "StartOffset": 1212,
+                                "FragmentLength": 19,
+                                "StartLine": 83,
+                                "StartColumn": 20,
+                                "Expression": {
+                                  "$type": "IIfCall",
+                                  "StartOffset": 1213,
+                                  "FragmentLength": 17,
+                                  "StartLine": 83,
+                                  "StartColumn": 21,
+                                  "Predicate": {
+                                    "$type": "BooleanComparisonExpression",
+                                    "StartOffset": 1218,
+                                    "FragmentLength": 5,
+                                    "StartLine": 83,
+                                    "StartColumn": 26,
+                                    "ComparisonType": "GreaterThan",
+                                    "FirstExpression": {
+                                      "$type": "IntegerLiteral",
+                                      "StartOffset": 1218,
+                                      "FragmentLength": 1,
+                                      "StartLine": 83,
+                                      "StartColumn": 26,
+                                      "LiteralType": "Integer",
+                                      "Value": "1"
+                                    },
+                                    "SecondExpression": {
+                                      "$type": "IntegerLiteral",
+                                      "StartOffset": 1222,
+                                      "FragmentLength": 1,
+                                      "StartLine": 83,
+                                      "StartColumn": 30,
+                                      "LiteralType": "Integer",
+                                      "Value": "0"
+                                    }
+                                  },
+                                  "ThenExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 1225,
+                                    "FragmentLength": 1,
+                                    "StartLine": 83,
+                                    "StartColumn": 33,
+                                    "LiteralType": "Integer",
+                                    "Value": "1"
+                                  },
+                                  "ElseExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 1228,
+                                    "FragmentLength": 1,
+                                    "StartLine": 83,
+                                    "StartColumn": 36,
+                                    "LiteralType": "Integer",
+                                    "Value": "0"
+                                  }
+                                }
+                              },
+                              "SecondExpression": {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 1234,
+                                "FragmentLength": 1,
+                                "StartLine": 83,
+                                "StartColumn": 42,
+                                "LiteralType": "Integer",
+                                "Value": "0"
+                              }
+                            },
+                            "ThenExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1237,
+                              "FragmentLength": 1,
+                              "StartLine": 83,
+                              "StartColumn": 45,
+                              "LiteralType": "Integer",
+                              "Value": "2"
+                            },
+                            "ElseExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1240,
+                              "FragmentLength": 1,
+                              "StartLine": 83,
+                              "StartColumn": 48,
+                              "LiteralType": "Integer",
+                              "Value": "3"
+                            }
+                          }
+                        },
+                        "SecondExpression": {
+                          "$type": "IntegerLiteral",
+                          "StartOffset": 1246,
+                          "FragmentLength": 1,
+                          "StartLine": 83,
+                          "StartColumn": 54,
+                          "LiteralType": "Integer",
+                          "Value": "1"
+                        }
+                      },
+                      "ThenExpression": {
+                        "$type": "StringLiteral",
+                        "StartOffset": 1249,
+                        "FragmentLength": 3,
+                        "StartLine": 83,
+                        "StartColumn": 57,
+                        "LiteralType": "String",
+                        "IsNational": false,
+                        "IsLargeObject": false,
+                        "Value": "x"
+                      },
+                      "ElseExpression": {
+                        "$type": "StringLiteral",
+                        "StartOffset": 1254,
+                        "FragmentLength": 3,
+                        "StartLine": 83,
+                        "StartColumn": 62,
+                        "LiteralType": "String",
+                        "IsNational": false,
+                        "IsLargeObject": false,
+                        "Value": "y"
+                      }
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "StringLiteral",
+                  "StartOffset": 1263,
+                  "FragmentLength": 3,
+                  "StartLine": 83,
+                  "StartColumn": 71,
+                  "LiteralType": "String",
+                  "IsNational": false,
+                  "IsLargeObject": false,
+                  "Value": "x"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 1277,
+      "FragmentLength": 136,
+      "StartLine": 87,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 1277,
+          "FragmentLength": 136,
+          "StartLine": 87,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 1277,
+            "FragmentLength": 135,
+            "StartLine": 87,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1284,
+                "FragmentLength": 1,
+                "StartLine": 87,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 1284,
+                  "FragmentLength": 1,
+                  "StartLine": 87,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                }
+              }
+            ],
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 1287,
+              "FragmentLength": 125,
+              "StartLine": 88,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 1293,
+                "FragmentLength": 119,
+                "StartLine": 88,
+                "StartColumn": 7,
+                "ComparisonType": "Equals",
+                "FirstExpression": {
+                  "$type": "ParenthesisExpression",
+                  "StartOffset": 1293,
+                  "FragmentLength": 110,
+                  "StartLine": 88,
+                  "StartColumn": 7,
+                  "Expression": {
+                    "$type": "ParenthesisExpression",
+                    "StartOffset": 1294,
+                    "FragmentLength": 108,
+                    "StartLine": 88,
+                    "StartColumn": 8,
+                    "Expression": {
+                      "$type": "ParenthesisExpression",
+                      "StartOffset": 1295,
+                      "FragmentLength": 106,
+                      "StartLine": 88,
+                      "StartColumn": 9,
+                      "Expression": {
+                        "$type": "IIfCall",
+                        "StartOffset": 1296,
+                        "FragmentLength": 104,
+                        "StartLine": 88,
+                        "StartColumn": 10,
+                        "Predicate": {
+                          "$type": "BooleanBinaryExpression",
+                          "StartOffset": 1301,
+                          "FragmentLength": 82,
+                          "StartLine": 88,
+                          "StartColumn": 15,
+                          "BinaryExpressionType": "And",
+                          "FirstExpression": {
+                            "$type": "BooleanComparisonExpression",
+                            "StartOffset": 1301,
+                            "FragmentLength": 57,
+                            "StartLine": 88,
+                            "StartColumn": 15,
+                            "ComparisonType": "Equals",
+                            "FirstExpression": {
+                              "$type": "ParenthesisExpression",
+                              "StartOffset": 1301,
+                              "FragmentLength": 53,
+                              "StartLine": 88,
+                              "StartColumn": 15,
+                              "Expression": {
+                                "$type": "ParenthesisExpression",
+                                "StartOffset": 1302,
+                                "FragmentLength": 51,
+                                "StartLine": 88,
+                                "StartColumn": 16,
+                                "Expression": {
+                                  "$type": "IIfCall",
+                                  "StartOffset": 1303,
+                                  "FragmentLength": 49,
+                                  "StartLine": 88,
+                                  "StartColumn": 17,
+                                  "Predicate": {
+                                    "$type": "BooleanBinaryExpression",
+                                    "StartOffset": 1308,
+                                    "FragmentLength": 37,
+                                    "StartLine": 88,
+                                    "StartColumn": 22,
+                                    "BinaryExpressionType": "And",
+                                    "FirstExpression": {
+                                      "$type": "BooleanComparisonExpression",
+                                      "StartOffset": 1308,
+                                      "FragmentLength": 5,
+                                      "StartLine": 88,
+                                      "StartColumn": 22,
+                                      "ComparisonType": "GreaterThan",
+                                      "FirstExpression": {
+                                        "$type": "IntegerLiteral",
+                                        "StartOffset": 1308,
+                                        "FragmentLength": 1,
+                                        "StartLine": 88,
+                                        "StartColumn": 22,
+                                        "LiteralType": "Integer",
+                                        "Value": "1"
+                                      },
+                                      "SecondExpression": {
+                                        "$type": "IntegerLiteral",
+                                        "StartOffset": 1312,
+                                        "FragmentLength": 1,
+                                        "StartLine": 88,
+                                        "StartColumn": 26,
+                                        "LiteralType": "Integer",
+                                        "Value": "0"
+                                      }
+                                    },
+                                    "SecondExpression": {
+                                      "$type": "BooleanComparisonExpression",
+                                      "StartOffset": 1340,
+                                      "FragmentLength": 5,
+                                      "StartLine": 89,
+                                      "StartColumn": 26,
+                                      "ComparisonType": "GreaterThan",
+                                      "FirstExpression": {
+                                        "$type": "IntegerLiteral",
+                                        "StartOffset": 1340,
+                                        "FragmentLength": 1,
+                                        "StartLine": 89,
+                                        "StartColumn": 26,
+                                        "LiteralType": "Integer",
+                                        "Value": "2"
+                                      },
+                                      "SecondExpression": {
+                                        "$type": "IntegerLiteral",
+                                        "StartOffset": 1344,
+                                        "FragmentLength": 1,
+                                        "StartLine": 89,
+                                        "StartColumn": 30,
+                                        "LiteralType": "Integer",
+                                        "Value": "1"
+                                      }
+                                    }
+                                  },
+                                  "ThenExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 1347,
+                                    "FragmentLength": 1,
+                                    "StartLine": 89,
+                                    "StartColumn": 33,
+                                    "LiteralType": "Integer",
+                                    "Value": "1"
+                                  },
+                                  "ElseExpression": {
+                                    "$type": "IntegerLiteral",
+                                    "StartOffset": 1350,
+                                    "FragmentLength": 1,
+                                    "StartLine": 89,
+                                    "StartColumn": 36,
+                                    "LiteralType": "Integer",
+                                    "Value": "0"
+                                  }
+                                }
+                              }
+                            },
+                            "SecondExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1357,
+                              "FragmentLength": 1,
+                              "StartLine": 89,
+                              "StartColumn": 43,
+                              "LiteralType": "Integer",
+                              "Value": "1"
+                            }
+                          },
+                          "SecondExpression": {
+                            "$type": "BooleanComparisonExpression",
+                            "StartOffset": 1378,
+                            "FragmentLength": 5,
+                            "StartLine": 90,
+                            "StartColumn": 19,
+                            "ComparisonType": "LessThan",
+                            "FirstExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1378,
+                              "FragmentLength": 1,
+                              "StartLine": 90,
+                              "StartColumn": 19,
+                              "LiteralType": "Integer",
+                              "Value": "3"
+                            },
+                            "SecondExpression": {
+                              "$type": "IntegerLiteral",
+                              "StartOffset": 1382,
+                              "FragmentLength": 1,
+                              "StartLine": 90,
+                              "StartColumn": 23,
+                              "LiteralType": "Integer",
+                              "Value": "5"
+                            }
+                          }
+                        },
+                        "ThenExpression": {
+                          "$type": "StringLiteral",
+                          "StartOffset": 1385,
+                          "FragmentLength": 6,
+                          "StartLine": 90,
+                          "StartColumn": 26,
+                          "LiteralType": "String",
+                          "IsNational": false,
+                          "IsLargeObject": false,
+                          "Value": "pass"
+                        },
+                        "ElseExpression": {
+                          "$type": "StringLiteral",
+                          "StartOffset": 1393,
+                          "FragmentLength": 6,
+                          "StartLine": 90,
+                          "StartColumn": 34,
+                          "LiteralType": "String",
+                          "IsNational": false,
+                          "IsLargeObject": false,
+                          "Value": "fail"
+                        }
+                      }
+                    }
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "StringLiteral",
+                  "StartOffset": 1406,
+                  "FragmentLength": 6,
+                  "StartLine": 90,
+                  "StartColumn": 47,
+                  "LiteralType": "String",
+                  "IsNational": false,
+                  "IsLargeObject": false,
+                  "Value": "pass"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 1423,
+      "FragmentLength": 25,
+      "StartLine": 94,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 1423,
+          "FragmentLength": 25,
+          "StartLine": 94,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 1423,
+            "FragmentLength": 24,
+            "StartLine": 94,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 1430,
+                "FragmentLength": 8,
+                "StartLine": 94,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 1430,
+                  "FragmentLength": 1,
+                  "StartLine": 94,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 1435,
+                  "FragmentLength": 3,
+                  "StartLine": 94,
+                  "StartColumn": 13,
+                  "Value": "IIF",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 1435,
+                    "FragmentLength": 3,
+                    "StartLine": 94,
+                    "StartColumn": 13,
+                    "Value": "IIF",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 1440,
+              "FragmentLength": 7,
+              "StartLine": 95,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 1445,
+                  "FragmentLength": 2,
+                  "StartLine": 95,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 1445,
+                    "FragmentLength": 2,
+                    "StartLine": 95,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 1445,
+                      "FragmentLength": 2,
+                      "StartLine": 95,
+                      "StartColumn": 6,
+                      "Value": "T1",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

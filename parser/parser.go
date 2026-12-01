@@ -364,12 +364,16 @@ func (p *Parser) parseScript() (*ast.Script, error) {
 
 	// Parse all batches (separated by GO)
 	for p.curTok.Type != TokenEOF {
-		batch, err := p.parseBatch()
+		batch, sawGo, err := p.parseBatch()
 		if err != nil {
 			return nil, err
 		}
 		if batch != nil && len(batch.Statements) > 0 {
 			script.Batches = append(script.Batches, batch)
+			script.TrailingGoCount = 0
+		}
+		if sawGo {
+			script.TrailingGoCount++
 		}
 	}
 
@@ -380,19 +384,22 @@ func (p *Parser) parseScript() (*ast.Script, error) {
 	return script, nil
 }
 
-func (p *Parser) parseBatch() (*ast.Batch, error) {
-	batch := &ast.Batch{}
+// parseBatch parses statements up to the next GO separator or EOF. sawGo
+// reports whether the batch was terminated by a GO separator.
+func (p *Parser) parseBatch() (batch *ast.Batch, sawGo bool, err error) {
+	batch = &ast.Batch{}
 
 	for p.curTok.Type != TokenEOF {
 		// Stop at GO statements (batch separators)
 		if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "GO" {
 			p.nextToken()
+			sawGo = true
 			break
 		}
 
 		stmt, err := p.parseStatement()
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		if stmt != nil {
 			batch.Statements = append(batch.Statements, stmt)
@@ -410,7 +417,7 @@ func (p *Parser) parseBatch() (*ast.Batch, error) {
 		}
 	}
 
-	return batch, nil
+	return batch, sawGo, nil
 }
 
 func (p *Parser) parseStatement() (ast.Statement, error) {

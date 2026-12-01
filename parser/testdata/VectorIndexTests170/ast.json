@@ -1,0 +1,939 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 1565,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 31,
+      "FragmentLength": 1534,
+      "StartLine": 2,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 31,
+          "FragmentLength": 66,
+          "StartLine": 2,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 85,
+            "FragmentLength": 10,
+            "StartLine": 2,
+            "StartColumn": 55,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 51,
+            "FragmentLength": 15,
+            "StartLine": 2,
+            "StartColumn": 21,
+            "Value": "IX_Vector_Basic",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 70,
+            "FragmentLength": 13,
+            "StartLine": 2,
+            "StartColumn": 40,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 70,
+              "FragmentLength": 3,
+              "StartLine": 2,
+              "StartColumn": 40,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 74,
+              "FragmentLength": 9,
+              "StartLine": 2,
+              "StartColumn": 44,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 134,
+          "FragmentLength": 92,
+          "StartLine": 5,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 189,
+            "FragmentLength": 10,
+            "StartLine": 5,
+            "StartColumn": 56,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 154,
+            "FragmentLength": 16,
+            "StartLine": 5,
+            "StartColumn": 21,
+            "Value": "IX_Vector_Cosine",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 174,
+            "FragmentLength": 13,
+            "StartLine": 5,
+            "StartColumn": 41,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 174,
+              "FragmentLength": 3,
+              "StartLine": 5,
+              "StartColumn": 41,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 178,
+              "FragmentLength": 9,
+              "StartLine": 5,
+              "StartColumn": 45,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 207,
+              "FragmentLength": 6,
+              "StartLine": 6,
+              "StartColumn": 7,
+              "MetricType": "Cosine",
+              "OptionKind": "VectorMetric"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 228,
+          "FragmentLength": 86,
+          "StartLine": 8,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 280,
+            "FragmentLength": 10,
+            "StartLine": 8,
+            "StartColumn": 53,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 248,
+            "FragmentLength": 13,
+            "StartLine": 8,
+            "StartColumn": 21,
+            "Value": "IX_Vector_Dot",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 265,
+            "FragmentLength": 13,
+            "StartLine": 8,
+            "StartColumn": 38,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 265,
+              "FragmentLength": 3,
+              "StartLine": 8,
+              "StartColumn": 38,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 269,
+              "FragmentLength": 9,
+              "StartLine": 8,
+              "StartColumn": 42,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 298,
+              "FragmentLength": 6,
+              "StartLine": 9,
+              "StartColumn": 7,
+              "MetricType": "Dot",
+              "OptionKind": "VectorMetric"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 316,
+          "FragmentLength": 98,
+          "StartLine": 11,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 374,
+            "FragmentLength": 10,
+            "StartLine": 11,
+            "StartColumn": 59,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 336,
+            "FragmentLength": 19,
+            "StartLine": 11,
+            "StartColumn": 21,
+            "Value": "IX_Vector_Euclidean",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 359,
+            "FragmentLength": 13,
+            "StartLine": 11,
+            "StartColumn": 44,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 359,
+              "FragmentLength": 3,
+              "StartLine": 11,
+              "StartColumn": 44,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 363,
+              "FragmentLength": 9,
+              "StartLine": 11,
+              "StartColumn": 48,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 392,
+              "FragmentLength": 6,
+              "StartLine": 12,
+              "StartColumn": 7,
+              "MetricType": "Euclidean",
+              "OptionKind": "VectorMetric"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 449,
+          "FragmentLength": 92,
+          "StartLine": 15,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 505,
+            "FragmentLength": 10,
+            "StartLine": 15,
+            "StartColumn": 57,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 469,
+            "FragmentLength": 17,
+            "StartLine": 15,
+            "StartColumn": 21,
+            "Value": "IX_Vector_DiskANN",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 490,
+            "FragmentLength": 13,
+            "StartLine": 15,
+            "StartColumn": 42,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 490,
+              "FragmentLength": 3,
+              "StartLine": 15,
+              "StartColumn": 42,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 494,
+              "FragmentLength": 9,
+              "StartLine": 15,
+              "StartColumn": 46,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorTypeIndexOption",
+              "StartOffset": 523,
+              "FragmentLength": 4,
+              "StartLine": 16,
+              "StartColumn": 7,
+              "VectorType": "DiskANN",
+              "OptionKind": "VectorType"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 593,
+          "FragmentLength": 112,
+          "StartLine": 19,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 650,
+            "FragmentLength": 10,
+            "StartLine": 19,
+            "StartColumn": 58,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 613,
+            "FragmentLength": 18,
+            "StartLine": 19,
+            "StartColumn": 21,
+            "Value": "IX_Vector_Complete",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 635,
+            "FragmentLength": 13,
+            "StartLine": 19,
+            "StartColumn": 43,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 635,
+              "FragmentLength": 3,
+              "StartLine": 19,
+              "StartColumn": 43,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 639,
+              "FragmentLength": 9,
+              "StartLine": 19,
+              "StartColumn": 47,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 668,
+              "FragmentLength": 6,
+              "StartLine": 20,
+              "StartColumn": 7,
+              "MetricType": "Cosine",
+              "OptionKind": "VectorMetric"
+            },
+            {
+              "$type": "VectorTypeIndexOption",
+              "StartOffset": 687,
+              "FragmentLength": 4,
+              "StartLine": 20,
+              "StartColumn": 26,
+              "VectorType": "DiskANN",
+              "OptionKind": "VectorType"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 742,
+          "FragmentLength": 85,
+          "StartLine": 23,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 797,
+            "FragmentLength": 10,
+            "StartLine": 23,
+            "StartColumn": 56,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 762,
+            "FragmentLength": 16,
+            "StartLine": 23,
+            "StartColumn": 21,
+            "Value": "IX_Vector_MaxDop",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 782,
+            "FragmentLength": 13,
+            "StartLine": 23,
+            "StartColumn": 41,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 782,
+              "FragmentLength": 3,
+              "StartLine": 23,
+              "StartColumn": 41,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 786,
+              "FragmentLength": 9,
+              "StartLine": 23,
+              "StartColumn": 45,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "IndexExpressionOption",
+              "StartOffset": 815,
+              "FragmentLength": 10,
+              "StartLine": 24,
+              "StartColumn": 7,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 824,
+                "FragmentLength": 1,
+                "StartLine": 24,
+                "StartColumn": 16,
+                "LiteralType": "Integer",
+                "Value": "4"
+              },
+              "OptionKind": "MaxDop"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 867,
+          "FragmentLength": 123,
+          "StartLine": 27,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 926,
+            "FragmentLength": 10,
+            "StartLine": 27,
+            "StartColumn": 60,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 887,
+            "FragmentLength": 20,
+            "StartLine": 27,
+            "StartColumn": 21,
+            "Value": "IX_Vector_AllOptions",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 911,
+            "FragmentLength": 13,
+            "StartLine": 27,
+            "StartColumn": 45,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 911,
+              "FragmentLength": 3,
+              "StartLine": 27,
+              "StartColumn": 45,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 915,
+              "FragmentLength": 9,
+              "StartLine": 27,
+              "StartColumn": 49,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 944,
+              "FragmentLength": 6,
+              "StartLine": 28,
+              "StartColumn": 7,
+              "MetricType": "Dot",
+              "OptionKind": "VectorMetric"
+            },
+            {
+              "$type": "VectorTypeIndexOption",
+              "StartOffset": 960,
+              "FragmentLength": 4,
+              "StartLine": 28,
+              "StartColumn": 23,
+              "VectorType": "DiskANN",
+              "OptionKind": "VectorType"
+            },
+            {
+              "$type": "IndexExpressionOption",
+              "StartOffset": 978,
+              "FragmentLength": 10,
+              "StartLine": 28,
+              "StartColumn": 41,
+              "Expression": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 987,
+                "FragmentLength": 1,
+                "StartLine": 28,
+                "StartColumn": 50,
+                "LiteralType": "Integer",
+                "Value": "8"
+              },
+              "OptionKind": "MaxDop"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 1034,
+          "FragmentLength": 100,
+          "StartLine": 31,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 1092,
+            "FragmentLength": 12,
+            "StartLine": 31,
+            "StartColumn": 59,
+            "Value": "VectorColumn",
+            "QuoteType": "NotQuoted"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1054,
+            "FragmentLength": 16,
+            "StartLine": 31,
+            "StartColumn": 21,
+            "Value": "IX_Vector_Schema",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1074,
+            "FragmentLength": 16,
+            "StartLine": 31,
+            "StartColumn": 41,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1074,
+              "FragmentLength": 8,
+              "StartLine": 31,
+              "StartColumn": 41,
+              "Value": "MySchema",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1083,
+              "FragmentLength": 7,
+              "StartLine": 31,
+              "StartColumn": 50,
+              "Value": "MyTable",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 1112,
+              "FragmentLength": 6,
+              "StartLine": 32,
+              "StartColumn": 7,
+              "MetricType": "Euclidean",
+              "OptionKind": "VectorMetric"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 1176,
+          "FragmentLength": 100,
+          "StartLine": 35,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 1236,
+            "FragmentLength": 13,
+            "StartLine": 35,
+            "StartColumn": 61,
+            "Value": "Vector Data",
+            "QuoteType": "SquareBracket"
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1196,
+            "FragmentLength": 17,
+            "StartLine": 35,
+            "StartColumn": 21,
+            "Value": "IX Vector Index",
+            "QuoteType": "SquareBracket"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1217,
+            "FragmentLength": 17,
+            "StartLine": 35,
+            "StartColumn": 42,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1217,
+              "FragmentLength": 5,
+              "StartLine": 35,
+              "StartColumn": 42,
+              "Value": "dbo",
+              "QuoteType": "SquareBracket"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1223,
+              "FragmentLength": 11,
+              "StartLine": 35,
+              "StartColumn": 48,
+              "Value": "Documents",
+              "QuoteType": "SquareBracket"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 1257,
+              "FragmentLength": 6,
+              "StartLine": 36,
+              "StartColumn": 7,
+              "MetricType": "Cosine",
+              "OptionKind": "VectorMetric"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 1309,
+          "FragmentLength": 108,
+          "StartLine": 39,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 1367,
+            "FragmentLength": 10,
+            "StartLine": 39,
+            "StartColumn": 59,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "OnFileGroupOrPartitionScheme": {
+            "$type": "FileGroupOrPartitionScheme",
+            "StartOffset": 1407,
+            "FragmentLength": 9,
+            "StartLine": 41,
+            "StartColumn": 4,
+            "Name": {
+              "$type": "IdentifierOrValueExpression",
+              "StartOffset": 1407,
+              "FragmentLength": 9,
+              "StartLine": 41,
+              "StartColumn": 4,
+              "Value": "PRIMARY",
+              "Identifier": {
+                "$type": "Identifier",
+                "StartOffset": 1407,
+                "FragmentLength": 9,
+                "StartLine": 41,
+                "StartColumn": 4,
+                "Value": "PRIMARY",
+                "QuoteType": "SquareBracket"
+              }
+            }
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1329,
+            "FragmentLength": 19,
+            "StartLine": 39,
+            "StartColumn": 21,
+            "Value": "IX_Vector_Filegroup",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1352,
+            "FragmentLength": 13,
+            "StartLine": 39,
+            "StartColumn": 44,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1352,
+              "FragmentLength": 3,
+              "StartLine": 39,
+              "StartColumn": 44,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1356,
+              "FragmentLength": 9,
+              "StartLine": 39,
+              "StartColumn": 48,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 1385,
+              "FragmentLength": 6,
+              "StartLine": 40,
+              "StartColumn": 7,
+              "MetricType": "Cosine",
+              "OptionKind": "VectorMetric"
+            }
+          ]
+        },
+        {
+          "$type": "CreateVectorIndexStatement",
+          "StartOffset": 1460,
+          "FragmentLength": 105,
+          "StartLine": 44,
+          "StartColumn": 1,
+          "VectorColumn": {
+            "$type": "Identifier",
+            "StartOffset": 1518,
+            "FragmentLength": 10,
+            "StartLine": 44,
+            "StartColumn": 59,
+            "Value": "VectorData",
+            "QuoteType": "NotQuoted"
+          },
+          "OnFileGroupOrPartitionScheme": {
+            "$type": "FileGroupOrPartitionScheme",
+            "StartOffset": 1555,
+            "FragmentLength": 9,
+            "StartLine": 46,
+            "StartColumn": 4,
+            "Name": {
+              "$type": "IdentifierOrValueExpression",
+              "StartOffset": 1555,
+              "FragmentLength": 9,
+              "StartLine": 46,
+              "StartColumn": 4,
+              "Value": "default",
+              "Identifier": {
+                "$type": "Identifier",
+                "StartOffset": 1555,
+                "FragmentLength": 9,
+                "StartLine": 46,
+                "StartColumn": 4,
+                "Value": "default",
+                "QuoteType": "DoubleQuote"
+              }
+            }
+          },
+          "Name": {
+            "$type": "Identifier",
+            "StartOffset": 1480,
+            "FragmentLength": 19,
+            "StartLine": 44,
+            "StartColumn": 21,
+            "Value": "IX_Vector_DefaultFG",
+            "QuoteType": "NotQuoted"
+          },
+          "OnName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 1503,
+            "FragmentLength": 13,
+            "StartLine": 44,
+            "StartColumn": 44,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1503,
+              "FragmentLength": 3,
+              "StartLine": 44,
+              "StartColumn": 44,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 1507,
+              "FragmentLength": 9,
+              "StartLine": 44,
+              "StartColumn": 48,
+              "Value": "Documents",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "IndexOptions": [
+            {
+              "$type": "VectorMetricIndexOption",
+              "StartOffset": 1536,
+              "FragmentLength": 6,
+              "StartLine": 45,
+              "StartColumn": 7,
+              "MetricType": "Dot",
+              "OptionKind": "VectorMetric"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

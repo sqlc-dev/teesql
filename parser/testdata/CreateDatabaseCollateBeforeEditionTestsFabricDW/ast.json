@@ -1,0 +1,234 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 347,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 81,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateDatabaseStatement",
+          "StartOffset": 0,
+          "FragmentLength": 81,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "DatabaseName": {
+            "$type": "Identifier",
+            "StartOffset": 16,
+            "FragmentLength": 5,
+            "StartLine": 1,
+            "StartColumn": 17,
+            "Value": "db1",
+            "QuoteType": "SquareBracket"
+          },
+          "Options": [
+            {
+              "$type": "LiteralDatabaseOption",
+              "StartOffset": 60,
+              "FragmentLength": 20,
+              "StartLine": 1,
+              "StartColumn": 61,
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 70,
+                "FragmentLength": 10,
+                "StartLine": 1,
+                "StartColumn": 71,
+                "LiteralType": "String",
+                "IsNational": false,
+                "IsLargeObject": false,
+                "Value": "Standard"
+              },
+              "OptionKind": "Edition"
+            }
+          ],
+          "AttachMode": "None",
+          "Collation": {
+            "$type": "Identifier",
+            "StartOffset": 30,
+            "FragmentLength": 28,
+            "StartLine": 1,
+            "StartColumn": 31,
+            "Value": "SQL_Latin1_General_CP1_CI_AS",
+            "QuoteType": "NotQuoted"
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 85,
+      "FragmentLength": 146,
+      "StartLine": 3,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateDatabaseStatement",
+          "StartOffset": 85,
+          "FragmentLength": 146,
+          "StartLine": 3,
+          "StartColumn": 1,
+          "DatabaseName": {
+            "$type": "Identifier",
+            "StartOffset": 101,
+            "FragmentLength": 4,
+            "StartLine": 3,
+            "StartColumn": 17,
+            "Value": "hito",
+            "QuoteType": "NotQuoted"
+          },
+          "Options": [
+            {
+              "$type": "MaxSizeDatabaseOption",
+              "StartOffset": 153,
+              "FragmentLength": 16,
+              "StartLine": 3,
+              "StartColumn": 69,
+              "MaxSize": {
+                "$type": "IntegerLiteral",
+                "StartOffset": 163,
+                "FragmentLength": 3,
+                "StartLine": 3,
+                "StartColumn": 79,
+                "LiteralType": "Integer",
+                "Value": "500"
+              },
+              "Units": "MB",
+              "OptionKind": "MaxSize"
+            },
+            {
+              "$type": "LiteralDatabaseOption",
+              "StartOffset": 171,
+              "FragmentLength": 26,
+              "StartLine": 3,
+              "StartColumn": 87,
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 181,
+                "FragmentLength": 16,
+                "StartLine": 3,
+                "StartColumn": 97,
+                "LiteralType": "String",
+                "IsNational": false,
+                "IsLargeObject": false,
+                "Value": "GeneralPurpose"
+              },
+              "OptionKind": "Edition"
+            },
+            {
+              "$type": "LiteralDatabaseOption",
+              "StartOffset": 199,
+              "FragmentLength": 31,
+              "StartLine": 3,
+              "StartColumn": 115,
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 219,
+                "FragmentLength": 11,
+                "StartLine": 3,
+                "StartColumn": 135,
+                "LiteralType": "String",
+                "IsNational": false,
+                "IsLargeObject": false,
+                "Value": "GP_Gen5_8"
+              },
+              "OptionKind": "ServiceObjective"
+            }
+          ],
+          "AttachMode": "None",
+          "Collation": {
+            "$type": "Identifier",
+            "StartOffset": 114,
+            "FragmentLength": 37,
+            "StartLine": 3,
+            "StartColumn": 30,
+            "Value": "Japanese_Bushu_Kakusu_100_CS_AS_KS_WS",
+            "QuoteType": "NotQuoted"
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 235,
+      "FragmentLength": 108,
+      "StartLine": 5,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateDatabaseStatement",
+          "StartOffset": 235,
+          "FragmentLength": 108,
+          "StartLine": 5,
+          "StartColumn": 1,
+          "DatabaseName": {
+            "$type": "Identifier",
+            "StartOffset": 251,
+            "FragmentLength": 2,
+            "StartLine": 5,
+            "StartColumn": 17,
+            "Value": "d1",
+            "QuoteType": "NotQuoted"
+          },
+          "Options": [
+            {
+              "$type": "LiteralDatabaseOption",
+              "StartOffset": 255,
+              "FragmentLength": 20,
+              "StartLine": 5,
+              "StartColumn": 21,
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 265,
+                "FragmentLength": 10,
+                "StartLine": 5,
+                "StartColumn": 31,
+                "LiteralType": "String",
+                "IsNational": false,
+                "IsLargeObject": false,
+                "Value": "business"
+              },
+              "OptionKind": "Edition"
+            },
+            {
+              "$type": "LiteralDatabaseOption",
+              "StartOffset": 277,
+              "FragmentLength": 28,
+              "StartLine": 5,
+              "StartColumn": 43,
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 297,
+                "FragmentLength": 8,
+                "StartLine": 5,
+                "StartColumn": 63,
+                "LiteralType": "String",
+                "IsNational": false,
+                "IsLargeObject": false,
+                "Value": "shared"
+              },
+              "OptionKind": "ServiceObjective"
+            }
+          ],
+          "AttachMode": "None",
+          "Collation": {
+            "$type": "Identifier",
+            "StartOffset": 315,
+            "FragmentLength": 28,
+            "StartLine": 5,
+            "StartColumn": 81,
+            "Value": "SQL_Latin1_General_CP1_CI_AS",
+            "QuoteType": "NotQuoted"
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 1
+}

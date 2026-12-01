@@ -1,0 +1,564 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 469,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 93,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateProcedureStatement",
+          "StartOffset": 0,
+          "FragmentLength": 93,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "ProcedureReference": {
+            "$type": "ProcedureReference",
+            "StartOffset": 17,
+            "FragmentLength": 18,
+            "StartLine": 1,
+            "StartColumn": 18,
+            "Name": {
+              "$type": "SchemaObjectName",
+              "StartOffset": 17,
+              "FragmentLength": 18,
+              "StartLine": 1,
+              "StartColumn": 18,
+              "BaseIdentifier": {
+                "$type": "Identifier",
+                "StartOffset": 17,
+                "FragmentLength": 18,
+                "StartLine": 1,
+                "StartColumn": 18,
+                "Value": "CloneEmployeeLocal",
+                "QuoteType": "NotQuoted"
+              },
+              "Count": 1,
+              "Identifiers": [
+                {
+                  "$ref": "Identifier"
+                }
+              ]
+            }
+          },
+          "IsForReplication": false,
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 39,
+            "FragmentLength": 54,
+            "StartLine": 3,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "CreateTableStatement",
+                "StartOffset": 39,
+                "FragmentLength": 54,
+                "StartLine": 3,
+                "StartColumn": 1,
+                "SchemaObjectName": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 52,
+                  "FragmentLength": 12,
+                  "StartLine": 3,
+                  "StartColumn": 14,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 52,
+                    "FragmentLength": 3,
+                    "StartLine": 3,
+                    "StartColumn": 14,
+                    "Value": "dbo",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 56,
+                    "FragmentLength": 8,
+                    "StartLine": 3,
+                    "StartColumn": 18,
+                    "Value": "Employee",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                },
+                "AsEdge": false,
+                "AsFileTable": false,
+                "AsNode": false,
+                "CloneSource": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 77,
+                  "FragmentLength": 15,
+                  "StartLine": 3,
+                  "StartColumn": 39,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 77,
+                    "FragmentLength": 3,
+                    "StartLine": 3,
+                    "StartColumn": 39,
+                    "Value": "dbo",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 81,
+                    "FragmentLength": 11,
+                    "StartLine": 3,
+                    "StartColumn": 43,
+                    "Value": "EmployeeUSA",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 99,
+      "FragmentLength": 97,
+      "StartLine": 7,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateProcedureStatement",
+          "StartOffset": 99,
+          "FragmentLength": 97,
+          "StartLine": 7,
+          "StartColumn": 1,
+          "ProcedureReference": {
+            "$type": "ProcedureReference",
+            "StartOffset": 116,
+            "FragmentLength": 21,
+            "StartLine": 7,
+            "StartColumn": 18,
+            "Name": {
+              "$type": "SchemaObjectName",
+              "StartOffset": 116,
+              "FragmentLength": 21,
+              "StartLine": 7,
+              "StartColumn": 18,
+              "BaseIdentifier": {
+                "$type": "Identifier",
+                "StartOffset": 116,
+                "FragmentLength": 21,
+                "StartLine": 7,
+                "StartColumn": 18,
+                "Value": "CloneEmployeeFromDbo1",
+                "QuoteType": "NotQuoted"
+              },
+              "Count": 1,
+              "Identifiers": [
+                {
+                  "$ref": "Identifier"
+                }
+              ]
+            }
+          },
+          "IsForReplication": false,
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 141,
+            "FragmentLength": 55,
+            "StartLine": 9,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "CreateTableStatement",
+                "StartOffset": 141,
+                "FragmentLength": 55,
+                "StartLine": 9,
+                "StartColumn": 1,
+                "SchemaObjectName": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 154,
+                  "FragmentLength": 12,
+                  "StartLine": 9,
+                  "StartColumn": 14,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 154,
+                    "FragmentLength": 3,
+                    "StartLine": 9,
+                    "StartColumn": 14,
+                    "Value": "dbo",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 158,
+                    "FragmentLength": 8,
+                    "StartLine": 9,
+                    "StartColumn": 18,
+                    "Value": "Employee",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                },
+                "AsEdge": false,
+                "AsFileTable": false,
+                "AsNode": false,
+                "CloneSource": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 179,
+                  "FragmentLength": 16,
+                  "StartLine": 9,
+                  "StartColumn": 39,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 179,
+                    "FragmentLength": 4,
+                    "StartLine": 9,
+                    "StartColumn": 39,
+                    "Value": "dbo1",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 184,
+                    "FragmentLength": 11,
+                    "StartLine": 9,
+                    "StartColumn": 44,
+                    "Value": "EmployeeUSA",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 202,
+      "FragmentLength": 128,
+      "StartLine": 13,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateProcedureStatement",
+          "StartOffset": 202,
+          "FragmentLength": 128,
+          "StartLine": 13,
+          "StartColumn": 1,
+          "ProcedureReference": {
+            "$type": "ProcedureReference",
+            "StartOffset": 219,
+            "FragmentLength": 24,
+            "StartLine": 13,
+            "StartColumn": 18,
+            "Name": {
+              "$type": "SchemaObjectName",
+              "StartOffset": 219,
+              "FragmentLength": 24,
+              "StartLine": 13,
+              "StartColumn": 18,
+              "BaseIdentifier": {
+                "$type": "Identifier",
+                "StartOffset": 219,
+                "FragmentLength": 24,
+                "StartLine": 13,
+                "StartColumn": 18,
+                "Value": "CloneEmployeeAtTimestamp",
+                "QuoteType": "NotQuoted"
+              },
+              "Count": 1,
+              "Identifiers": [
+                {
+                  "$ref": "Identifier"
+                }
+              ]
+            }
+          },
+          "IsForReplication": false,
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 247,
+            "FragmentLength": 83,
+            "StartLine": 15,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "CreateTableStatement",
+                "StartOffset": 247,
+                "FragmentLength": 83,
+                "StartLine": 15,
+                "StartColumn": 1,
+                "SchemaObjectName": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 260,
+                  "FragmentLength": 12,
+                  "StartLine": 15,
+                  "StartColumn": 14,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 260,
+                    "FragmentLength": 3,
+                    "StartLine": 15,
+                    "StartColumn": 14,
+                    "Value": "dbo",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 264,
+                    "FragmentLength": 8,
+                    "StartLine": 15,
+                    "StartColumn": 18,
+                    "Value": "Employee",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                },
+                "AsEdge": false,
+                "AsFileTable": false,
+                "AsNode": false,
+                "CloneSource": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 285,
+                  "FragmentLength": 15,
+                  "StartLine": 15,
+                  "StartColumn": 39,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 285,
+                    "FragmentLength": 3,
+                    "StartLine": 15,
+                    "StartColumn": 39,
+                    "Value": "dbo",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 289,
+                    "FragmentLength": 11,
+                    "StartLine": 15,
+                    "StartColumn": 43,
+                    "Value": "EmployeeUSA",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                },
+                "ClonePointInTime": {
+                  "$type": "StringLiteral",
+                  "StartOffset": 304,
+                  "FragmentLength": 25,
+                  "StartLine": 15,
+                  "StartColumn": 58,
+                  "LiteralType": "String",
+                  "IsNational": false,
+                  "IsLargeObject": false,
+                  "Value": "2023-05-23T14:24:10.325"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 336,
+      "FragmentLength": 133,
+      "StartLine": 19,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateProcedureStatement",
+          "StartOffset": 336,
+          "FragmentLength": 133,
+          "StartLine": 19,
+          "StartColumn": 1,
+          "ProcedureReference": {
+            "$type": "ProcedureReference",
+            "StartOffset": 353,
+            "FragmentLength": 32,
+            "StartLine": 19,
+            "StartColumn": 18,
+            "Name": {
+              "$type": "SchemaObjectName",
+              "StartOffset": 353,
+              "FragmentLength": 32,
+              "StartLine": 19,
+              "StartColumn": 18,
+              "BaseIdentifier": {
+                "$type": "Identifier",
+                "StartOffset": 353,
+                "FragmentLength": 32,
+                "StartLine": 19,
+                "StartColumn": 18,
+                "Value": "CloneEmployeeFromDbo1AtTimestamp",
+                "QuoteType": "NotQuoted"
+              },
+              "Count": 1,
+              "Identifiers": [
+                {
+                  "$ref": "Identifier"
+                }
+              ]
+            }
+          },
+          "IsForReplication": false,
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 389,
+            "FragmentLength": 80,
+            "StartLine": 21,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "CreateTableStatement",
+                "StartOffset": 389,
+                "FragmentLength": 80,
+                "StartLine": 21,
+                "StartColumn": 1,
+                "SchemaObjectName": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 402,
+                  "FragmentLength": 12,
+                  "StartLine": 21,
+                  "StartColumn": 14,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 402,
+                    "FragmentLength": 3,
+                    "StartLine": 21,
+                    "StartColumn": 14,
+                    "Value": "dbo",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 406,
+                    "FragmentLength": 8,
+                    "StartLine": 21,
+                    "StartColumn": 18,
+                    "Value": "Employee",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                },
+                "AsEdge": false,
+                "AsFileTable": false,
+                "AsNode": false,
+                "CloneSource": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 427,
+                  "FragmentLength": 16,
+                  "StartLine": 21,
+                  "StartColumn": 39,
+                  "SchemaIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 427,
+                    "FragmentLength": 4,
+                    "StartLine": 21,
+                    "StartColumn": 39,
+                    "Value": "dbo1",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 432,
+                    "FragmentLength": 11,
+                    "StartLine": 21,
+                    "StartColumn": 44,
+                    "Value": "EmployeeUSA",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 2,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    },
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                },
+                "ClonePointInTime": {
+                  "$type": "StringLiteral",
+                  "StartOffset": 447,
+                  "FragmentLength": 21,
+                  "StartLine": 21,
+                  "StartColumn": 59,
+                  "LiteralType": "String",
+                  "IsNational": false,
+                  "IsLargeObject": false,
+                  "Value": "2023-05-23T14:24:10"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

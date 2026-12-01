@@ -1,0 +1,714 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 490,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 489,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 0,
+          "FragmentLength": 173,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 0,
+            "FragmentLength": 118,
+            "StartLine": 1,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 7,
+                "FragmentLength": 12,
+                "StartLine": 1,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 7,
+                  "FragmentLength": 12,
+                  "StartLine": 1,
+                  "StartColumn": 8,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 7,
+                    "FragmentLength": 12,
+                    "StartLine": 1,
+                    "StartColumn": 8,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 7,
+                        "FragmentLength": 12,
+                        "StartLine": 1,
+                        "StartColumn": 8,
+                        "Value": "OrderDateKey",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 21,
+                "FragmentLength": 30,
+                "StartLine": 1,
+                "StartColumn": 22,
+                "Expression": {
+                  "$type": "FunctionCall",
+                  "StartOffset": 21,
+                  "FragmentLength": 16,
+                  "StartLine": 1,
+                  "StartColumn": 22,
+                  "FunctionName": {
+                    "$type": "Identifier",
+                    "StartOffset": 21,
+                    "FragmentLength": 3,
+                    "StartLine": 1,
+                    "StartColumn": 22,
+                    "Value": "SUM",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Parameters": [
+                    {
+                      "$type": "ColumnReferenceExpression",
+                      "StartOffset": 25,
+                      "FragmentLength": 11,
+                      "StartLine": 1,
+                      "StartColumn": 26,
+                      "ColumnType": "Regular",
+                      "MultiPartIdentifier": {
+                        "$type": "MultiPartIdentifier",
+                        "StartOffset": 25,
+                        "FragmentLength": 11,
+                        "StartLine": 1,
+                        "StartColumn": 26,
+                        "Count": 1,
+                        "Identifiers": [
+                          {
+                            "$type": "Identifier",
+                            "StartOffset": 25,
+                            "FragmentLength": 11,
+                            "StartLine": 1,
+                            "StartColumn": 26,
+                            "Value": "SalesAmount",
+                            "QuoteType": "NotQuoted"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "UniqueRowFilter": "NotSpecified",
+                  "WithArrayWrapper": false
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 41,
+                  "FragmentLength": 10,
+                  "StartLine": 1,
+                  "StartColumn": 42,
+                  "Value": "TotalSales",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 41,
+                    "FragmentLength": 10,
+                    "StartLine": 1,
+                    "StartColumn": 42,
+                    "Value": "TotalSales",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 52,
+              "FragmentLength": 22,
+              "StartLine": 2,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 57,
+                  "FragmentLength": 17,
+                  "StartLine": 2,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 57,
+                    "FragmentLength": 17,
+                    "StartLine": 2,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 57,
+                      "FragmentLength": 17,
+                      "StartLine": 2,
+                      "StartColumn": 6,
+                      "Value": "FactInternetSales",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            },
+            "GroupByClause": {
+              "$type": "GroupByClause",
+              "StartOffset": 75,
+              "FragmentLength": 21,
+              "StartLine": 3,
+              "StartColumn": 1,
+              "GroupByOption": "None",
+              "All": false,
+              "GroupingSpecifications": [
+                {
+                  "$type": "ExpressionGroupingSpecification",
+                  "StartOffset": 84,
+                  "FragmentLength": 12,
+                  "StartLine": 3,
+                  "StartColumn": 10,
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 84,
+                    "FragmentLength": 12,
+                    "StartLine": 3,
+                    "StartColumn": 10,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 84,
+                      "FragmentLength": 12,
+                      "StartLine": 3,
+                      "StartColumn": 10,
+                      "Count": 1,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 84,
+                          "FragmentLength": 12,
+                          "StartLine": 3,
+                          "StartColumn": 10,
+                          "Value": "OrderDateKey",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  },
+                  "DistributedAggregation": false
+                }
+              ]
+            },
+            "OrderByClause": {
+              "$type": "OrderByClause",
+              "StartOffset": 97,
+              "FragmentLength": 21,
+              "StartLine": 4,
+              "StartColumn": 1,
+              "OrderByElements": [
+                {
+                  "$type": "ExpressionWithSortOrder",
+                  "StartOffset": 106,
+                  "FragmentLength": 12,
+                  "StartLine": 4,
+                  "StartColumn": 10,
+                  "SortOrder": "NotSpecified",
+                  "Expression": {
+                    "$type": "ColumnReferenceExpression",
+                    "StartOffset": 106,
+                    "FragmentLength": 12,
+                    "StartLine": 4,
+                    "StartColumn": 10,
+                    "ColumnType": "Regular",
+                    "MultiPartIdentifier": {
+                      "$type": "MultiPartIdentifier",
+                      "StartOffset": 106,
+                      "FragmentLength": 12,
+                      "StartLine": 4,
+                      "StartColumn": 10,
+                      "Count": 1,
+                      "Identifiers": [
+                        {
+                          "$type": "Identifier",
+                          "StartOffset": 106,
+                          "FragmentLength": 12,
+                          "StartLine": 4,
+                          "StartColumn": 10,
+                          "Value": "OrderDateKey",
+                          "QuoteType": "NotQuoted"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "All": false,
+              "AllSortOrder": "NotSpecified"
+            }
+          },
+          "OptimizerHints": [
+            {
+              "$type": "LiteralOptimizerHint",
+              "StartOffset": 127,
+              "FragmentLength": 44,
+              "StartLine": 5,
+              "StartColumn": 9,
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 147,
+                "FragmentLength": 24,
+                "StartLine": 5,
+                "StartColumn": 29,
+                "LiteralType": "String",
+                "IsNational": false,
+                "IsLargeObject": false,
+                "Value": "2024-03-13T19:39:35.28"
+              },
+              "HintKind": "ForTimestampAsOf"
+            }
+          ]
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 175,
+          "FragmentLength": 88,
+          "StartLine": 7,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 175,
+            "FragmentLength": 55,
+            "StartLine": 7,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 182,
+                "FragmentLength": 12,
+                "StartLine": 7,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 182,
+                  "FragmentLength": 12,
+                  "StartLine": 7,
+                  "StartColumn": 8,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 182,
+                    "FragmentLength": 12,
+                    "StartLine": 7,
+                    "StartColumn": 8,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 182,
+                        "FragmentLength": 12,
+                        "StartLine": 7,
+                        "StartColumn": 8,
+                        "Value": "OrderDateKey",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 196,
+                "FragmentLength": 11,
+                "StartLine": 7,
+                "StartColumn": 22,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 196,
+                  "FragmentLength": 11,
+                  "StartLine": 7,
+                  "StartColumn": 22,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 196,
+                    "FragmentLength": 11,
+                    "StartLine": 7,
+                    "StartColumn": 22,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 196,
+                        "FragmentLength": 11,
+                        "StartLine": 7,
+                        "StartColumn": 22,
+                        "Value": "SalesAmount",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 208,
+              "FragmentLength": 22,
+              "StartLine": 8,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 213,
+                  "FragmentLength": 17,
+                  "StartLine": 8,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 213,
+                    "FragmentLength": 17,
+                    "StartLine": 8,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 213,
+                      "FragmentLength": 17,
+                      "StartLine": 8,
+                      "StartColumn": 6,
+                      "Value": "FactInternetSales",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          },
+          "OptimizerHints": [
+            {
+              "$type": "OptimizerHint",
+              "StartOffset": 239,
+              "FragmentLength": 5,
+              "StartLine": 9,
+              "StartColumn": 9,
+              "HintKind": "ForceSingleNodePlan"
+            }
+          ]
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 265,
+          "FragmentLength": 88,
+          "StartLine": 11,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 265,
+            "FragmentLength": 55,
+            "StartLine": 11,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 272,
+                "FragmentLength": 12,
+                "StartLine": 11,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 272,
+                  "FragmentLength": 12,
+                  "StartLine": 11,
+                  "StartColumn": 8,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 272,
+                    "FragmentLength": 12,
+                    "StartLine": 11,
+                    "StartColumn": 8,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 272,
+                        "FragmentLength": 12,
+                        "StartLine": 11,
+                        "StartColumn": 8,
+                        "Value": "OrderDateKey",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 286,
+                "FragmentLength": 11,
+                "StartLine": 11,
+                "StartColumn": 22,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 286,
+                  "FragmentLength": 11,
+                  "StartLine": 11,
+                  "StartColumn": 22,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 286,
+                    "FragmentLength": 11,
+                    "StartLine": 11,
+                    "StartColumn": 22,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 286,
+                        "FragmentLength": 11,
+                        "StartLine": 11,
+                        "StartColumn": 22,
+                        "Value": "SalesAmount",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 298,
+              "FragmentLength": 22,
+              "StartLine": 12,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 303,
+                  "FragmentLength": 17,
+                  "StartLine": 12,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 303,
+                    "FragmentLength": 17,
+                    "StartLine": 12,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 303,
+                      "FragmentLength": 17,
+                      "StartLine": 12,
+                      "StartColumn": 6,
+                      "Value": "FactInternetSales",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          },
+          "OptimizerHints": [
+            {
+              "$type": "OptimizerHint",
+              "StartOffset": 329,
+              "FragmentLength": 5,
+              "StartLine": 13,
+              "StartColumn": 9,
+              "HintKind": "ForceDistributedPlan"
+            }
+          ]
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 355,
+          "FragmentLength": 134,
+          "StartLine": 15,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 355,
+            "FragmentLength": 55,
+            "StartLine": 15,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 362,
+                "FragmentLength": 12,
+                "StartLine": 15,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 362,
+                  "FragmentLength": 12,
+                  "StartLine": 15,
+                  "StartColumn": 8,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 362,
+                    "FragmentLength": 12,
+                    "StartLine": 15,
+                    "StartColumn": 8,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 362,
+                        "FragmentLength": 12,
+                        "StartLine": 15,
+                        "StartColumn": 8,
+                        "Value": "OrderDateKey",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 376,
+                "FragmentLength": 11,
+                "StartLine": 15,
+                "StartColumn": 22,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 376,
+                  "FragmentLength": 11,
+                  "StartLine": 15,
+                  "StartColumn": 22,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 376,
+                    "FragmentLength": 11,
+                    "StartLine": 15,
+                    "StartColumn": 22,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 376,
+                        "FragmentLength": 11,
+                        "StartLine": 15,
+                        "StartColumn": 22,
+                        "Value": "SalesAmount",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 388,
+              "FragmentLength": 22,
+              "StartLine": 16,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 393,
+                  "FragmentLength": 17,
+                  "StartLine": 16,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 393,
+                    "FragmentLength": 17,
+                    "StartLine": 16,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 393,
+                      "FragmentLength": 17,
+                      "StartLine": 16,
+                      "StartColumn": 6,
+                      "Value": "FactInternetSales",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            }
+          },
+          "OptimizerHints": [
+            {
+              "$type": "OptimizerHint",
+              "StartOffset": 419,
+              "FragmentLength": 5,
+              "StartLine": 17,
+              "StartColumn": 9,
+              "HintKind": "ForceDistributedPlan"
+            },
+            {
+              "$type": "LiteralOptimizerHint",
+              "StartOffset": 443,
+              "FragmentLength": 44,
+              "StartLine": 17,
+              "StartColumn": 33,
+              "Value": {
+                "$type": "StringLiteral",
+                "StartOffset": 463,
+                "FragmentLength": 24,
+                "StartLine": 17,
+                "StartColumn": 53,
+                "LiteralType": "String",
+                "IsNational": false,
+                "IsLargeObject": false,
+                "Value": "2024-03-13T19:39:35.28"
+              },
+              "HintKind": "ForTimestampAsOf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

@@ -173,31 +173,14 @@
                   },
                   "Parameters": [
                     {
-                      "$type": "ColumnReferenceExpression",
+                      "$type": "IdentifierLiteral",
                       "StartOffset": 107,
                       "FragmentLength": 4,
                       "StartLine": 3,
                       "StartColumn": 17,
-                      "ColumnType": "Regular",
-                      "MultiPartIdentifier": {
-                        "$type": "MultiPartIdentifier",
-                        "StartOffset": 107,
-                        "FragmentLength": 4,
-                        "StartLine": 3,
-                        "StartColumn": 17,
-                        "Count": 1,
-                        "Identifiers": [
-                          {
-                            "$type": "Identifier",
-                            "StartOffset": 107,
-                            "FragmentLength": 4,
-                            "StartLine": 3,
-                            "StartColumn": 17,
-                            "Value": "hour",
-                            "QuoteType": "NotQuoted"
-                          }
-                        ]
-                      }
+                      "LiteralType": "Identifier",
+                      "QuoteType": "NotQuoted",
+                      "Value": "hour"
                     },
                     {
                       "$type": "AtTimeZoneCall",
@@ -1608,5 +1591,6 @@
         }
       ]
     }
-  ]
+  ],
+  "TrailingGoCount": 1
 }

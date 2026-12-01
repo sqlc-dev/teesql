@@ -115,10 +115,17 @@ func TestParse(t *testing.T) {
 			// Some golden files predate positional information and cannot be
 			// regenerated with TsqlAstParser (their SQL is rejected by the
 			// official parser). When the expected root node carries no
-			// StartOffset, compare without position fields.
+			// StartOffset, compare without position fields. These goldens
+			// also predate TSqlScript.TrailingGoCount (added in ScriptDom
+			// 180), so drop it from the root when the golden lacks it.
 			if root, ok := expectedObj.(map[string]any); ok {
 				if _, hasPos := root["StartOffset"]; !hasPos {
 					stripPositions(gotObj)
+				}
+				if _, hasGo := root["TrailingGoCount"]; !hasGo {
+					if got, ok := gotObj.(map[string]any); ok {
+						delete(got, "TrailingGoCount")
+					}
 				}
 			}
 

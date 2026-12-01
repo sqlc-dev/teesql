@@ -2537,6 +2537,10 @@ func (p *Parser) parseFunctionCallFromIdentifiers(identifiers []*ast.Identifier)
 	}
 	p.nextToken()
 
+	if fc.CallTarget == nil {
+		normalizeDatePartFunctionFirstParameter(fc)
+	}
+
 	// Span the call from its first identifier through the closing paren so
 	// wrappers built by parsePostExpressionAccess see the full extent.
 	if len(identifiers) > 0 {
@@ -3198,7 +3202,7 @@ func (p *Parser) parseSingleTableReference() (ast.TableReference, error) {
 		// Use GlobalFunctionTableReference for specific built-in global functions
 		if son.Count == 1 && son.BaseIdentifier != nil {
 			upper := strings.ToUpper(son.BaseIdentifier.Value)
-			if upper == "STRING_SPLIT" || upper == "GENERATE_SERIES" {
+			if upper == "STRING_SPLIT" || upper == "GENERATE_SERIES" || upper == "REGEXP_MATCHES" || upper == "REGEXP_SPLIT_TO_TABLE" {
 				return spanned(p, &ast.GlobalFunctionTableReference{
 					Name:       son.BaseIdentifier,
 					Parameters: params,
@@ -9667,4 +9671,35 @@ func (p *Parser) parseOpenQueryTableReference() (*ast.OpenQueryTableReference, e
 	}
 
 	return spanned(p, result, astStart), nil
+}
+
+// normalizeDatePartFunctionFirstParameter mirrors ScriptDom's
+// NormalizeDatePartFunctionFirstParameter: for built-in date functions whose
+// first argument is a datepart keyword (DATEADD(day, ...), DATEPART(hour,
+// ...), ...), a single-part column reference in that position becomes an
+// IdentifierLiteral.
+func normalizeDatePartFunctionFirstParameter(fc *ast.FunctionCall) {
+	if fc.FunctionName == nil || len(fc.Parameters) == 0 {
+		return
+	}
+	switch strings.ToUpper(fc.FunctionName.Value) {
+	case "DATEADD", "DATE_BUCKET", "DATEDIFF", "DATEDIFF_BIG", "DATENAME", "DATEPART", "DATETRUNC":
+	default:
+		return
+	}
+	col, ok := fc.Parameters[0].(*ast.ColumnReferenceExpression)
+	if !ok || col.MultiPartIdentifier == nil || len(col.MultiPartIdentifier.Identifiers) != 1 {
+		return
+	}
+	id := col.MultiPartIdentifier.Identifiers[0]
+	if id == nil {
+		return
+	}
+	lit := &ast.IdentifierLiteral{
+		LiteralType: "Identifier",
+		QuoteType:   id.QuoteType,
+		Value:       id.Value,
+	}
+	lit.Fragment = col.Fragment
+	fc.Parameters[0] = lit
 }

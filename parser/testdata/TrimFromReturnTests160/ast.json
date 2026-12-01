@@ -1,0 +1,947 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 532,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 133,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateFunctionStatement",
+          "StartOffset": 0,
+          "FragmentLength": 133,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 16,
+            "FragmentLength": 20,
+            "StartLine": 1,
+            "StartColumn": 17,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 16,
+              "FragmentLength": 3,
+              "StartLine": 1,
+              "StartColumn": 17,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 20,
+              "FragmentLength": 16,
+              "StartLine": 1,
+              "StartColumn": 21,
+              "Value": "TrimUnicodeSpace",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "ReturnType": {
+            "$type": "ScalarFunctionReturnType",
+            "StartOffset": 65,
+            "FragmentLength": 13,
+            "StartLine": 2,
+            "StartColumn": 9,
+            "DataType": {
+              "$type": "SqlDataTypeReference",
+              "StartOffset": 65,
+              "FragmentLength": 13,
+              "StartLine": 2,
+              "StartColumn": 9,
+              "SqlDataTypeOption": "NVarChar",
+              "Parameters": [
+                {
+                  "$type": "MaxLiteral",
+                  "StartOffset": 74,
+                  "FragmentLength": 3,
+                  "StartLine": 2,
+                  "StartColumn": 18,
+                  "LiteralType": "Max",
+                  "Value": "MAX"
+                }
+              ],
+              "Name": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 65,
+                "FragmentLength": 8,
+                "StartLine": 2,
+                "StartColumn": 9,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 65,
+                  "FragmentLength": 8,
+                  "StartLine": 2,
+                  "StartColumn": 9,
+                  "Value": "NVARCHAR",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              }
+            }
+          },
+          "Parameters": [
+            {
+              "$type": "ProcedureParameter",
+              "StartOffset": 37,
+              "FragmentLength": 18,
+              "StartLine": 1,
+              "StartColumn": 38,
+              "IsVarying": false,
+              "Modifier": "None",
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 37,
+                "FragmentLength": 4,
+                "StartLine": 1,
+                "StartColumn": 38,
+                "Value": "@str",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "SqlDataTypeReference",
+                "StartOffset": 42,
+                "FragmentLength": 13,
+                "StartLine": 1,
+                "StartColumn": 43,
+                "SqlDataTypeOption": "NVarChar",
+                "Parameters": [
+                  {
+                    "$type": "MaxLiteral",
+                    "StartOffset": 51,
+                    "FragmentLength": 3,
+                    "StartLine": 1,
+                    "StartColumn": 52,
+                    "LiteralType": "Max",
+                    "Value": "MAX"
+                  }
+                ],
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 42,
+                  "FragmentLength": 8,
+                  "StartLine": 1,
+                  "StartColumn": 43,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 42,
+                    "FragmentLength": 8,
+                    "StartLine": 1,
+                    "StartColumn": 43,
+                    "Value": "NVARCHAR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 82,
+            "FragmentLength": 50,
+            "StartLine": 4,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "BeginEndBlockStatement",
+                "StartOffset": 82,
+                "FragmentLength": 50,
+                "StartLine": 4,
+                "StartColumn": 1,
+                "StatementList": {
+                  "$type": "StatementList",
+                  "Statements": [
+                    {
+                      "$type": "ReturnStatement",
+                      "StartOffset": 92,
+                      "FragmentLength": 36,
+                      "StartLine": 5,
+                      "StartColumn": 5,
+                      "Expression": {
+                        "$type": "FunctionCall",
+                        "StartOffset": 99,
+                        "FragmentLength": 28,
+                        "StartLine": 5,
+                        "StartColumn": 12,
+                        "FunctionName": {
+                          "$type": "Identifier",
+                          "StartOffset": 99,
+                          "FragmentLength": 4,
+                          "StartLine": 5,
+                          "StartColumn": 12,
+                          "Value": "TRIM",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Parameters": [
+                          {
+                            "$type": "FunctionCall",
+                            "StartOffset": 104,
+                            "FragmentLength": 12,
+                            "StartLine": 5,
+                            "StartColumn": 17,
+                            "FunctionName": {
+                              "$type": "Identifier",
+                              "StartOffset": 104,
+                              "FragmentLength": 5,
+                              "StartLine": 5,
+                              "StartColumn": 17,
+                              "Value": "NCHAR",
+                              "QuoteType": "NotQuoted"
+                            },
+                            "Parameters": [
+                              {
+                                "$type": "IntegerLiteral",
+                                "StartOffset": 110,
+                                "FragmentLength": 5,
+                                "StartLine": 5,
+                                "StartColumn": 23,
+                                "LiteralType": "Integer",
+                                "Value": "12288"
+                              }
+                            ],
+                            "UniqueRowFilter": "NotSpecified",
+                            "WithArrayWrapper": false
+                          },
+                          {
+                            "$type": "VariableReference",
+                            "StartOffset": 122,
+                            "FragmentLength": 4,
+                            "StartLine": 5,
+                            "StartColumn": 35,
+                            "Name": "@str"
+                          }
+                        ],
+                        "UniqueRowFilter": "NotSpecified",
+                        "WithArrayWrapper": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 138,
+      "FragmentLength": 128,
+      "StartLine": 9,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateFunctionStatement",
+          "StartOffset": 138,
+          "FragmentLength": 128,
+          "StartLine": 9,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 154,
+            "FragmentLength": 16,
+            "StartLine": 9,
+            "StartColumn": 17,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 154,
+              "FragmentLength": 3,
+              "StartLine": 9,
+              "StartColumn": 17,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 158,
+              "FragmentLength": 12,
+              "StartLine": 9,
+              "StartColumn": 21,
+              "Value": "TrimLeadingX",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "ReturnType": {
+            "$type": "ScalarFunctionReturnType",
+            "StartOffset": 199,
+            "FragmentLength": 13,
+            "StartLine": 10,
+            "StartColumn": 9,
+            "DataType": {
+              "$type": "SqlDataTypeReference",
+              "StartOffset": 199,
+              "FragmentLength": 13,
+              "StartLine": 10,
+              "StartColumn": 9,
+              "SqlDataTypeOption": "NVarChar",
+              "Parameters": [
+                {
+                  "$type": "MaxLiteral",
+                  "StartOffset": 208,
+                  "FragmentLength": 3,
+                  "StartLine": 10,
+                  "StartColumn": 18,
+                  "LiteralType": "Max",
+                  "Value": "MAX"
+                }
+              ],
+              "Name": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 199,
+                "FragmentLength": 8,
+                "StartLine": 10,
+                "StartColumn": 9,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 199,
+                  "FragmentLength": 8,
+                  "StartLine": 10,
+                  "StartColumn": 9,
+                  "Value": "NVARCHAR",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              }
+            }
+          },
+          "Parameters": [
+            {
+              "$type": "ProcedureParameter",
+              "StartOffset": 171,
+              "FragmentLength": 18,
+              "StartLine": 9,
+              "StartColumn": 34,
+              "IsVarying": false,
+              "Modifier": "None",
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 171,
+                "FragmentLength": 4,
+                "StartLine": 9,
+                "StartColumn": 34,
+                "Value": "@str",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "SqlDataTypeReference",
+                "StartOffset": 176,
+                "FragmentLength": 13,
+                "StartLine": 9,
+                "StartColumn": 39,
+                "SqlDataTypeOption": "NVarChar",
+                "Parameters": [
+                  {
+                    "$type": "MaxLiteral",
+                    "StartOffset": 185,
+                    "FragmentLength": 3,
+                    "StartLine": 9,
+                    "StartColumn": 48,
+                    "LiteralType": "Max",
+                    "Value": "MAX"
+                  }
+                ],
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 176,
+                  "FragmentLength": 8,
+                  "StartLine": 9,
+                  "StartColumn": 39,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 176,
+                    "FragmentLength": 8,
+                    "StartLine": 9,
+                    "StartColumn": 39,
+                    "Value": "NVARCHAR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 216,
+            "FragmentLength": 49,
+            "StartLine": 12,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "BeginEndBlockStatement",
+                "StartOffset": 216,
+                "FragmentLength": 49,
+                "StartLine": 12,
+                "StartColumn": 1,
+                "StatementList": {
+                  "$type": "StatementList",
+                  "Statements": [
+                    {
+                      "$type": "ReturnStatement",
+                      "StartOffset": 226,
+                      "FragmentLength": 35,
+                      "StartLine": 13,
+                      "StartColumn": 5,
+                      "Expression": {
+                        "$type": "FunctionCall",
+                        "StartOffset": 233,
+                        "FragmentLength": 27,
+                        "StartLine": 13,
+                        "StartColumn": 12,
+                        "FunctionName": {
+                          "$type": "Identifier",
+                          "StartOffset": 233,
+                          "FragmentLength": 4,
+                          "StartLine": 13,
+                          "StartColumn": 12,
+                          "Value": "TRIM",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Parameters": [
+                          {
+                            "$type": "StringLiteral",
+                            "StartOffset": 246,
+                            "FragmentLength": 3,
+                            "StartLine": 13,
+                            "StartColumn": 25,
+                            "LiteralType": "String",
+                            "IsNational": false,
+                            "IsLargeObject": false,
+                            "Value": "x"
+                          },
+                          {
+                            "$type": "VariableReference",
+                            "StartOffset": 255,
+                            "FragmentLength": 4,
+                            "StartLine": 13,
+                            "StartColumn": 34,
+                            "Name": "@str"
+                          }
+                        ],
+                        "UniqueRowFilter": "NotSpecified",
+                        "TrimOptions": {
+                          "$type": "Identifier",
+                          "Value": "LEADING",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "WithArrayWrapper": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 271,
+      "FragmentLength": 130,
+      "StartLine": 17,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateFunctionStatement",
+          "StartOffset": 271,
+          "FragmentLength": 130,
+          "StartLine": 17,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 287,
+            "FragmentLength": 17,
+            "StartLine": 17,
+            "StartColumn": 17,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 287,
+              "FragmentLength": 3,
+              "StartLine": 17,
+              "StartColumn": 17,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 291,
+              "FragmentLength": 13,
+              "StartLine": 17,
+              "StartColumn": 21,
+              "Value": "TrimTrailingX",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "ReturnType": {
+            "$type": "ScalarFunctionReturnType",
+            "StartOffset": 333,
+            "FragmentLength": 13,
+            "StartLine": 18,
+            "StartColumn": 9,
+            "DataType": {
+              "$type": "SqlDataTypeReference",
+              "StartOffset": 333,
+              "FragmentLength": 13,
+              "StartLine": 18,
+              "StartColumn": 9,
+              "SqlDataTypeOption": "NVarChar",
+              "Parameters": [
+                {
+                  "$type": "MaxLiteral",
+                  "StartOffset": 342,
+                  "FragmentLength": 3,
+                  "StartLine": 18,
+                  "StartColumn": 18,
+                  "LiteralType": "Max",
+                  "Value": "MAX"
+                }
+              ],
+              "Name": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 333,
+                "FragmentLength": 8,
+                "StartLine": 18,
+                "StartColumn": 9,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 333,
+                  "FragmentLength": 8,
+                  "StartLine": 18,
+                  "StartColumn": 9,
+                  "Value": "NVARCHAR",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              }
+            }
+          },
+          "Parameters": [
+            {
+              "$type": "ProcedureParameter",
+              "StartOffset": 305,
+              "FragmentLength": 18,
+              "StartLine": 17,
+              "StartColumn": 35,
+              "IsVarying": false,
+              "Modifier": "None",
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 305,
+                "FragmentLength": 4,
+                "StartLine": 17,
+                "StartColumn": 35,
+                "Value": "@str",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "SqlDataTypeReference",
+                "StartOffset": 310,
+                "FragmentLength": 13,
+                "StartLine": 17,
+                "StartColumn": 40,
+                "SqlDataTypeOption": "NVarChar",
+                "Parameters": [
+                  {
+                    "$type": "MaxLiteral",
+                    "StartOffset": 319,
+                    "FragmentLength": 3,
+                    "StartLine": 17,
+                    "StartColumn": 49,
+                    "LiteralType": "Max",
+                    "Value": "MAX"
+                  }
+                ],
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 310,
+                  "FragmentLength": 8,
+                  "StartLine": 17,
+                  "StartColumn": 40,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 310,
+                    "FragmentLength": 8,
+                    "StartLine": 17,
+                    "StartColumn": 40,
+                    "Value": "NVARCHAR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 350,
+            "FragmentLength": 50,
+            "StartLine": 20,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "BeginEndBlockStatement",
+                "StartOffset": 350,
+                "FragmentLength": 50,
+                "StartLine": 20,
+                "StartColumn": 1,
+                "StatementList": {
+                  "$type": "StatementList",
+                  "Statements": [
+                    {
+                      "$type": "ReturnStatement",
+                      "StartOffset": 360,
+                      "FragmentLength": 36,
+                      "StartLine": 21,
+                      "StartColumn": 5,
+                      "Expression": {
+                        "$type": "FunctionCall",
+                        "StartOffset": 367,
+                        "FragmentLength": 28,
+                        "StartLine": 21,
+                        "StartColumn": 12,
+                        "FunctionName": {
+                          "$type": "Identifier",
+                          "StartOffset": 367,
+                          "FragmentLength": 4,
+                          "StartLine": 21,
+                          "StartColumn": 12,
+                          "Value": "TRIM",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Parameters": [
+                          {
+                            "$type": "StringLiteral",
+                            "StartOffset": 381,
+                            "FragmentLength": 3,
+                            "StartLine": 21,
+                            "StartColumn": 26,
+                            "LiteralType": "String",
+                            "IsNational": false,
+                            "IsLargeObject": false,
+                            "Value": "x"
+                          },
+                          {
+                            "$type": "VariableReference",
+                            "StartOffset": 390,
+                            "FragmentLength": 4,
+                            "StartLine": 21,
+                            "StartColumn": 35,
+                            "Name": "@str"
+                          }
+                        ],
+                        "UniqueRowFilter": "NotSpecified",
+                        "TrimOptions": {
+                          "$type": "Identifier",
+                          "Value": "TRAILING",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "WithArrayWrapper": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 406,
+      "FragmentLength": 122,
+      "StartLine": 25,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateFunctionStatement",
+          "StartOffset": 406,
+          "FragmentLength": 122,
+          "StartLine": 25,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 422,
+            "FragmentLength": 13,
+            "StartLine": 25,
+            "StartColumn": 17,
+            "SchemaIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 422,
+              "FragmentLength": 3,
+              "StartLine": 25,
+              "StartColumn": 17,
+              "Value": "dbo",
+              "QuoteType": "NotQuoted"
+            },
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 426,
+              "FragmentLength": 9,
+              "StartLine": 25,
+              "StartColumn": 21,
+              "Value": "TrimBothX",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 2,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              },
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "ReturnType": {
+            "$type": "ScalarFunctionReturnType",
+            "StartOffset": 464,
+            "FragmentLength": 13,
+            "StartLine": 26,
+            "StartColumn": 9,
+            "DataType": {
+              "$type": "SqlDataTypeReference",
+              "StartOffset": 464,
+              "FragmentLength": 13,
+              "StartLine": 26,
+              "StartColumn": 9,
+              "SqlDataTypeOption": "NVarChar",
+              "Parameters": [
+                {
+                  "$type": "MaxLiteral",
+                  "StartOffset": 473,
+                  "FragmentLength": 3,
+                  "StartLine": 26,
+                  "StartColumn": 18,
+                  "LiteralType": "Max",
+                  "Value": "MAX"
+                }
+              ],
+              "Name": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 464,
+                "FragmentLength": 8,
+                "StartLine": 26,
+                "StartColumn": 9,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 464,
+                  "FragmentLength": 8,
+                  "StartLine": 26,
+                  "StartColumn": 9,
+                  "Value": "NVARCHAR",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              }
+            }
+          },
+          "Parameters": [
+            {
+              "$type": "ProcedureParameter",
+              "StartOffset": 436,
+              "FragmentLength": 18,
+              "StartLine": 25,
+              "StartColumn": 31,
+              "IsVarying": false,
+              "Modifier": "None",
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 436,
+                "FragmentLength": 4,
+                "StartLine": 25,
+                "StartColumn": 31,
+                "Value": "@str",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "SqlDataTypeReference",
+                "StartOffset": 441,
+                "FragmentLength": 13,
+                "StartLine": 25,
+                "StartColumn": 36,
+                "SqlDataTypeOption": "NVarChar",
+                "Parameters": [
+                  {
+                    "$type": "MaxLiteral",
+                    "StartOffset": 450,
+                    "FragmentLength": 3,
+                    "StartLine": 25,
+                    "StartColumn": 45,
+                    "LiteralType": "Max",
+                    "Value": "MAX"
+                  }
+                ],
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 441,
+                  "FragmentLength": 8,
+                  "StartLine": 25,
+                  "StartColumn": 36,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 441,
+                    "FragmentLength": 8,
+                    "StartLine": 25,
+                    "StartColumn": 36,
+                    "Value": "NVARCHAR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 481,
+            "FragmentLength": 46,
+            "StartLine": 28,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "BeginEndBlockStatement",
+                "StartOffset": 481,
+                "FragmentLength": 46,
+                "StartLine": 28,
+                "StartColumn": 1,
+                "StatementList": {
+                  "$type": "StatementList",
+                  "Statements": [
+                    {
+                      "$type": "ReturnStatement",
+                      "StartOffset": 491,
+                      "FragmentLength": 32,
+                      "StartLine": 29,
+                      "StartColumn": 5,
+                      "Expression": {
+                        "$type": "FunctionCall",
+                        "StartOffset": 498,
+                        "FragmentLength": 24,
+                        "StartLine": 29,
+                        "StartColumn": 12,
+                        "FunctionName": {
+                          "$type": "Identifier",
+                          "StartOffset": 498,
+                          "FragmentLength": 4,
+                          "StartLine": 29,
+                          "StartColumn": 12,
+                          "Value": "TRIM",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "Parameters": [
+                          {
+                            "$type": "StringLiteral",
+                            "StartOffset": 508,
+                            "FragmentLength": 3,
+                            "StartLine": 29,
+                            "StartColumn": 22,
+                            "LiteralType": "String",
+                            "IsNational": false,
+                            "IsLargeObject": false,
+                            "Value": "x"
+                          },
+                          {
+                            "$type": "VariableReference",
+                            "StartOffset": 517,
+                            "FragmentLength": 4,
+                            "StartLine": 29,
+                            "StartColumn": 31,
+                            "Name": "@str"
+                          }
+                        ],
+                        "UniqueRowFilter": "NotSpecified",
+                        "TrimOptions": {
+                          "$type": "Identifier",
+                          "Value": "BOTH",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "WithArrayWrapper": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 1
+}

@@ -1,0 +1,77 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 221,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 81,
+      "FragmentLength": 139,
+      "StartLine": 4,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "AlterDatabaseSetStatement",
+          "StartOffset": 81,
+          "FragmentLength": 58,
+          "StartLine": 4,
+          "StartColumn": 1,
+          "Options": [
+            {
+              "$type": "OnOffDatabaseOption",
+              "StartOffset": 136,
+              "FragmentLength": 2,
+              "StartLine": 5,
+              "StartColumn": 38,
+              "OptionState": "On",
+              "OptionKind": "AutomaticIndexCompaction"
+            }
+          ],
+          "WithManualCutover": false,
+          "DatabaseName": {
+            "$type": "Identifier",
+            "StartOffset": 96,
+            "FragmentLength": 2,
+            "StartLine": 4,
+            "StartColumn": 16,
+            "Value": "db",
+            "QuoteType": "NotQuoted"
+          },
+          "UseCurrent": false
+        },
+        {
+          "$type": "AlterDatabaseSetStatement",
+          "StartOffset": 161,
+          "FragmentLength": 59,
+          "StartLine": 8,
+          "StartColumn": 1,
+          "Options": [
+            {
+              "$type": "OnOffDatabaseOption",
+              "StartOffset": 216,
+              "FragmentLength": 3,
+              "StartLine": 9,
+              "StartColumn": 38,
+              "OptionState": "Off",
+              "OptionKind": "AutomaticIndexCompaction"
+            }
+          ],
+          "WithManualCutover": false,
+          "DatabaseName": {
+            "$type": "Identifier",
+            "StartOffset": 176,
+            "FragmentLength": 2,
+            "StartLine": 8,
+            "StartColumn": 16,
+            "Value": "db",
+            "QuoteType": "NotQuoted"
+          },
+          "UseCurrent": false
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

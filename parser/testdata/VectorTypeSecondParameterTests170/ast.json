@@ -1,0 +1,541 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 244,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 244,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "CreateTableStatement",
+          "StartOffset": 0,
+          "FragmentLength": 38,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "SchemaObjectName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 13,
+            "FragmentLength": 3,
+            "StartLine": 1,
+            "StartColumn": 14,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 13,
+              "FragmentLength": 3,
+              "StartLine": 1,
+              "StartColumn": 14,
+              "Value": "tbl",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "AsEdge": false,
+          "AsFileTable": false,
+          "AsNode": false,
+          "Definition": {
+            "$type": "TableDefinition",
+            "StartOffset": 18,
+            "FragmentLength": 19,
+            "StartLine": 1,
+            "StartColumn": 19,
+            "ColumnDefinitions": [
+              {
+                "$type": "ColumnDefinition",
+                "StartOffset": 18,
+                "FragmentLength": 19,
+                "StartLine": 1,
+                "StartColumn": 19,
+                "IsPersisted": false,
+                "IsRowGuidCol": false,
+                "IsHidden": false,
+                "IsMasked": false,
+                "ColumnIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 18,
+                  "FragmentLength": 9,
+                  "StartLine": 1,
+                  "StartColumn": 19,
+                  "Value": "embedding",
+                  "QuoteType": "NotQuoted"
+                },
+                "DataType": {
+                  "$type": "VectorDataTypeReference",
+                  "StartOffset": 28,
+                  "FragmentLength": 9,
+                  "StartLine": 1,
+                  "StartColumn": 29,
+                  "Dimension": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 35,
+                    "FragmentLength": 1,
+                    "StartLine": 1,
+                    "StartColumn": 36,
+                    "LiteralType": "Integer",
+                    "Value": "1"
+                  },
+                  "Name": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 28,
+                    "FragmentLength": 6,
+                    "StartLine": 1,
+                    "StartColumn": 29,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 28,
+                      "FragmentLength": 6,
+                      "StartLine": 1,
+                      "StartColumn": 29,
+                      "Value": "VECTOR",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateTableStatement",
+          "StartOffset": 40,
+          "FragmentLength": 47,
+          "StartLine": 3,
+          "StartColumn": 1,
+          "SchemaObjectName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 53,
+            "FragmentLength": 3,
+            "StartLine": 3,
+            "StartColumn": 14,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 53,
+              "FragmentLength": 3,
+              "StartLine": 3,
+              "StartColumn": 14,
+              "Value": "tbl",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "AsEdge": false,
+          "AsFileTable": false,
+          "AsNode": false,
+          "Definition": {
+            "$type": "TableDefinition",
+            "StartOffset": 58,
+            "FragmentLength": 28,
+            "StartLine": 3,
+            "StartColumn": 19,
+            "ColumnDefinitions": [
+              {
+                "$type": "ColumnDefinition",
+                "StartOffset": 58,
+                "FragmentLength": 28,
+                "StartLine": 3,
+                "StartColumn": 19,
+                "IsPersisted": false,
+                "IsRowGuidCol": false,
+                "IsHidden": false,
+                "IsMasked": false,
+                "ColumnIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 58,
+                  "FragmentLength": 9,
+                  "StartLine": 3,
+                  "StartColumn": 19,
+                  "Value": "embedding",
+                  "QuoteType": "NotQuoted"
+                },
+                "DataType": {
+                  "$type": "VectorDataTypeReference",
+                  "StartOffset": 68,
+                  "FragmentLength": 18,
+                  "StartLine": 3,
+                  "StartColumn": 29,
+                  "Dimension": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 75,
+                    "FragmentLength": 1,
+                    "StartLine": 3,
+                    "StartColumn": 36,
+                    "LiteralType": "Integer",
+                    "Value": "1"
+                  },
+                  "BaseType": {
+                    "$type": "Identifier",
+                    "StartOffset": 78,
+                    "FragmentLength": 7,
+                    "StartLine": 3,
+                    "StartColumn": 39,
+                    "Value": "float32",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Name": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 68,
+                    "FragmentLength": 6,
+                    "StartLine": 3,
+                    "StartColumn": 29,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 68,
+                      "FragmentLength": 6,
+                      "StartLine": 3,
+                      "StartColumn": 29,
+                      "Value": "VECTOR",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "CreateTableStatement",
+          "StartOffset": 89,
+          "FragmentLength": 47,
+          "StartLine": 5,
+          "StartColumn": 1,
+          "SchemaObjectName": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 102,
+            "FragmentLength": 3,
+            "StartLine": 5,
+            "StartColumn": 14,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 102,
+              "FragmentLength": 3,
+              "StartLine": 5,
+              "StartColumn": 14,
+              "Value": "tbl",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "AsEdge": false,
+          "AsFileTable": false,
+          "AsNode": false,
+          "Definition": {
+            "$type": "TableDefinition",
+            "StartOffset": 107,
+            "FragmentLength": 28,
+            "StartLine": 5,
+            "StartColumn": 19,
+            "ColumnDefinitions": [
+              {
+                "$type": "ColumnDefinition",
+                "StartOffset": 107,
+                "FragmentLength": 28,
+                "StartLine": 5,
+                "StartColumn": 19,
+                "IsPersisted": false,
+                "IsRowGuidCol": false,
+                "IsHidden": false,
+                "IsMasked": false,
+                "ColumnIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 107,
+                  "FragmentLength": 9,
+                  "StartLine": 5,
+                  "StartColumn": 19,
+                  "Value": "embedding",
+                  "QuoteType": "NotQuoted"
+                },
+                "DataType": {
+                  "$type": "VectorDataTypeReference",
+                  "StartOffset": 117,
+                  "FragmentLength": 18,
+                  "StartLine": 5,
+                  "StartColumn": 29,
+                  "Dimension": {
+                    "$type": "IntegerLiteral",
+                    "StartOffset": 124,
+                    "FragmentLength": 1,
+                    "StartLine": 5,
+                    "StartColumn": 36,
+                    "LiteralType": "Integer",
+                    "Value": "1"
+                  },
+                  "BaseType": {
+                    "$type": "Identifier",
+                    "StartOffset": 127,
+                    "FragmentLength": 7,
+                    "StartLine": 5,
+                    "StartColumn": 39,
+                    "Value": "FLOAT16",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Name": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 117,
+                    "FragmentLength": 6,
+                    "StartLine": 5,
+                    "StartColumn": 29,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 117,
+                      "FragmentLength": 6,
+                      "StartLine": 5,
+                      "StartColumn": 29,
+                      "Value": "VECTOR",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "DeclareVariableStatement",
+          "StartOffset": 138,
+          "FragmentLength": 28,
+          "StartLine": 7,
+          "StartColumn": 1,
+          "Declarations": [
+            {
+              "$type": "DeclareVariableElement",
+              "StartOffset": 146,
+              "FragmentLength": 20,
+              "StartLine": 7,
+              "StartColumn": 9,
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 146,
+                "FragmentLength": 10,
+                "StartLine": 7,
+                "StartColumn": 9,
+                "Value": "@embedding",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "VectorDataTypeReference",
+                "StartOffset": 157,
+                "FragmentLength": 9,
+                "StartLine": 7,
+                "StartColumn": 20,
+                "Dimension": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 164,
+                  "FragmentLength": 1,
+                  "StartLine": 7,
+                  "StartColumn": 27,
+                  "LiteralType": "Integer",
+                  "Value": "2"
+                },
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 157,
+                  "FragmentLength": 6,
+                  "StartLine": 7,
+                  "StartColumn": 20,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 157,
+                    "FragmentLength": 6,
+                    "StartLine": 7,
+                    "StartColumn": 20,
+                    "Value": "VECTOR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "DeclareVariableStatement",
+          "StartOffset": 168,
+          "FragmentLength": 37,
+          "StartLine": 9,
+          "StartColumn": 1,
+          "Declarations": [
+            {
+              "$type": "DeclareVariableElement",
+              "StartOffset": 176,
+              "FragmentLength": 29,
+              "StartLine": 9,
+              "StartColumn": 9,
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 176,
+                "FragmentLength": 10,
+                "StartLine": 9,
+                "StartColumn": 9,
+                "Value": "@embedding",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "VectorDataTypeReference",
+                "StartOffset": 187,
+                "FragmentLength": 18,
+                "StartLine": 9,
+                "StartColumn": 20,
+                "Dimension": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 194,
+                  "FragmentLength": 1,
+                  "StartLine": 9,
+                  "StartColumn": 27,
+                  "LiteralType": "Integer",
+                  "Value": "2"
+                },
+                "BaseType": {
+                  "$type": "Identifier",
+                  "StartOffset": 197,
+                  "FragmentLength": 7,
+                  "StartLine": 9,
+                  "StartColumn": 30,
+                  "Value": "FLOAT32",
+                  "QuoteType": "NotQuoted"
+                },
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 187,
+                  "FragmentLength": 6,
+                  "StartLine": 9,
+                  "StartColumn": 20,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 187,
+                    "FragmentLength": 6,
+                    "StartLine": 9,
+                    "StartColumn": 20,
+                    "Value": "VECTOR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "DeclareVariableStatement",
+          "StartOffset": 207,
+          "FragmentLength": 37,
+          "StartLine": 11,
+          "StartColumn": 1,
+          "Declarations": [
+            {
+              "$type": "DeclareVariableElement",
+              "StartOffset": 215,
+              "FragmentLength": 29,
+              "StartLine": 11,
+              "StartColumn": 9,
+              "VariableName": {
+                "$type": "Identifier",
+                "StartOffset": 215,
+                "FragmentLength": 10,
+                "StartLine": 11,
+                "StartColumn": 9,
+                "Value": "@embedding",
+                "QuoteType": "NotQuoted"
+              },
+              "DataType": {
+                "$type": "VectorDataTypeReference",
+                "StartOffset": 226,
+                "FragmentLength": 18,
+                "StartLine": 11,
+                "StartColumn": 20,
+                "Dimension": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 233,
+                  "FragmentLength": 1,
+                  "StartLine": 11,
+                  "StartColumn": 27,
+                  "LiteralType": "Integer",
+                  "Value": "2"
+                },
+                "BaseType": {
+                  "$type": "Identifier",
+                  "StartOffset": 236,
+                  "FragmentLength": 7,
+                  "StartLine": 11,
+                  "StartColumn": 30,
+                  "Value": "float16",
+                  "QuoteType": "NotQuoted"
+                },
+                "Name": {
+                  "$type": "SchemaObjectName",
+                  "StartOffset": 226,
+                  "FragmentLength": 6,
+                  "StartLine": 11,
+                  "StartColumn": 20,
+                  "BaseIdentifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 226,
+                    "FragmentLength": 6,
+                    "StartLine": 11,
+                    "StartColumn": 20,
+                    "Value": "VECTOR",
+                    "QuoteType": "NotQuoted"
+                  },
+                  "Count": 1,
+                  "Identifiers": [
+                    {
+                      "$ref": "Identifier"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 0
+}

@@ -62,7 +62,7 @@ func (p *Parser) parseDeclareVariableStatement() (ast.Statement, error) {
 	}
 
 	// Parse data type
-	dataType, err := p.parseDataType()
+	dataType, err := p.parseDataTypeReference()
 	if err != nil {
 		return nil, err
 	}
@@ -908,7 +908,7 @@ func (p *Parser) parseDeclareVariableElement() (*ast.DeclareVariableElement, err
 	}
 
 	// Parse data type
-	dataType, err := p.parseDataType()
+	dataType, err := p.parseDataTypeReference()
 	if err != nil {
 		return nil, err
 	}
@@ -1039,6 +1039,30 @@ func (p *Parser) parseDataTypeReference() (ast.DataTypeReference, error) {
 		}
 
 		return spanned(p, xmlRef, astStart), nil
+	}
+
+	// VECTOR(dimension [, base_type]) - returns VectorDataTypeReference
+	if strings.ToUpper(typeName) == "VECTOR" && !isNational && p.curTok.Type == TokenLParen {
+		vecRef := &ast.VectorDataTypeReference{Name: baseName}
+		p.nextToken() // consume (
+		dim, err := p.parseScalarExpression()
+		if err != nil {
+			return nil, err
+		}
+		lit, ok := dim.(*ast.IntegerLiteral)
+		if !ok {
+			return nil, fmt.Errorf("expected integer dimension for VECTOR type")
+		}
+		vecRef.Dimension = lit
+		if p.curTok.Type == TokenComma {
+			p.nextToken() // consume ,
+			vecRef.BaseType = p.parseIdentifier()
+		}
+		if p.curTok.Type != TokenRParen {
+			return nil, fmt.Errorf("expected ) after VECTOR parameters, got %s", p.curTok.Literal)
+		}
+		p.nextToken() // consume )
+		return spanned(p, vecRef, astStart), nil
 	}
 
 	// Check if this is a known SQL data type

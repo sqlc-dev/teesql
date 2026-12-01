@@ -1,0 +1,173 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 135,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 33,
+      "FragmentLength": 98,
+      "StartLine": 2,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "AlterFunctionStatement",
+          "StartOffset": 33,
+          "FragmentLength": 98,
+          "StartLine": 2,
+          "StartColumn": 1,
+          "Name": {
+            "$type": "SchemaObjectName",
+            "StartOffset": 48,
+            "FragmentLength": 6,
+            "StartLine": 2,
+            "StartColumn": 16,
+            "BaseIdentifier": {
+              "$type": "Identifier",
+              "StartOffset": 48,
+              "FragmentLength": 6,
+              "StartLine": 2,
+              "StartColumn": 16,
+              "Value": "FnName",
+              "QuoteType": "NotQuoted"
+            },
+            "Count": 1,
+            "Identifiers": [
+              {
+                "$ref": "Identifier"
+              }
+            ]
+          },
+          "ReturnType": {
+            "$type": "ScalarFunctionReturnType",
+            "StartOffset": 65,
+            "FragmentLength": 13,
+            "StartLine": 3,
+            "StartColumn": 9,
+            "DataType": {
+              "$type": "SqlDataTypeReference",
+              "StartOffset": 65,
+              "FragmentLength": 13,
+              "StartLine": 3,
+              "StartColumn": 9,
+              "SqlDataTypeOption": "NVarChar",
+              "Parameters": [
+                {
+                  "$type": "MaxLiteral",
+                  "StartOffset": 74,
+                  "FragmentLength": 3,
+                  "StartLine": 3,
+                  "StartColumn": 18,
+                  "LiteralType": "Max",
+                  "Value": "MAX"
+                }
+              ],
+              "Name": {
+                "$type": "SchemaObjectName",
+                "StartOffset": 65,
+                "FragmentLength": 8,
+                "StartLine": 3,
+                "StartColumn": 9,
+                "BaseIdentifier": {
+                  "$type": "Identifier",
+                  "StartOffset": 65,
+                  "FragmentLength": 8,
+                  "StartLine": 3,
+                  "StartColumn": 9,
+                  "Value": "NVARCHAR",
+                  "QuoteType": "NotQuoted"
+                },
+                "Count": 1,
+                "Identifiers": [
+                  {
+                    "$ref": "Identifier"
+                  }
+                ]
+              }
+            }
+          },
+          "StatementList": {
+            "$type": "StatementList",
+            "StartOffset": 82,
+            "FragmentLength": 48,
+            "StartLine": 5,
+            "StartColumn": 1,
+            "Statements": [
+              {
+                "$type": "BeginEndBlockStatement",
+                "StartOffset": 82,
+                "FragmentLength": 48,
+                "StartLine": 5,
+                "StartColumn": 1,
+                "StatementList": {
+                  "$type": "StatementList",
+                  "Statements": [
+                    {
+                      "$type": "ReturnStatement",
+                      "StartOffset": 92,
+                      "FragmentLength": 34,
+                      "StartLine": 6,
+                      "StartColumn": 5,
+                      "Expression": {
+                        "$type": "FunctionCall",
+                        "StartOffset": 99,
+                        "FragmentLength": 26,
+                        "StartLine": 6,
+                        "StartColumn": 12,
+                        "FunctionName": {
+                          "$type": "Identifier",
+                          "StartOffset": 99,
+                          "FragmentLength": 11,
+                          "StartLine": 6,
+                          "StartColumn": 12,
+                          "Value": "JSON_OBJECT",
+                          "QuoteType": "NotQuoted"
+                        },
+                        "UniqueRowFilter": "NotSpecified",
+                        "JsonParameters": [
+                          {
+                            "$type": "JsonKeyValue",
+                            "StartOffset": 111,
+                            "FragmentLength": 13,
+                            "StartLine": 6,
+                            "StartColumn": 24,
+                            "JsonKeyName": {
+                              "$type": "StringLiteral",
+                              "StartOffset": 111,
+                              "FragmentLength": 5,
+                              "StartLine": 6,
+                              "StartColumn": 24,
+                              "LiteralType": "String",
+                              "IsNational": false,
+                              "IsLargeObject": false,
+                              "Value": "key"
+                            },
+                            "JsonValue": {
+                              "$type": "StringLiteral",
+                              "StartOffset": 117,
+                              "FragmentLength": 7,
+                              "StartLine": 6,
+                              "StartColumn": 30,
+                              "LiteralType": "String",
+                              "IsNational": false,
+                              "IsLargeObject": false,
+                              "Value": "value"
+                            }
+                          }
+                        ],
+                        "WithArrayWrapper": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "TrailingGoCount": 1
+}
