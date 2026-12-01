@@ -847,7 +847,7 @@ func (p *Parser) isKeywordAsIdentifier() bool {
 		TokenTyp, TokenScoped:
 		return true
 	default:
-		return false
+		return isNonReservedKeyword(p.curTok.Type)
 	}
 }
 
@@ -1054,7 +1054,7 @@ func (p *Parser) parsePostfixExpression() (ast.ScalarExpression, error) {
 	for {
 		// Check for method/property access: expr.func() or expr.prop
 		// The next token after the dot must be an identifier (plain or bracketed)
-		if p.curTok.Type == TokenDot && (p.peekTok.Type == TokenIdent || (len(p.peekTok.Literal) > 0 && p.peekTok.Literal[0] == '[')) {
+		if p.curTok.Type == TokenDot && (p.peekTok.Type == TokenIdent || isNonReservedKeyword(p.peekTok.Type) || (len(p.peekTok.Literal) > 0 && p.peekTok.Literal[0] == '[')) {
 			p.nextToken() // consume dot
 
 			if !p.isIdentifierToken() {
@@ -1161,7 +1161,7 @@ func (p *Parser) parsePostfixExpression() (ast.ScalarExpression, error) {
 func (p *Parser) handlePostfixOperations(expr ast.ScalarExpression) (ast.ScalarExpression, error) {
 	for {
 		// Check for method/property access: expr.func() or expr.prop
-		if p.curTok.Type == TokenDot && (p.peekTok.Type == TokenIdent || (len(p.peekTok.Literal) > 0 && p.peekTok.Literal[0] == '[')) {
+		if p.curTok.Type == TokenDot && (p.peekTok.Type == TokenIdent || isNonReservedKeyword(p.peekTok.Type) || (len(p.peekTok.Literal) > 0 && p.peekTok.Literal[0] == '[')) {
 			p.nextToken() // consume dot
 
 			// Check for bracket-quoted identifier or regular identifier token
@@ -1535,6 +1535,11 @@ func (p *Parser) parsePrimaryExpression() (ast.ScalarExpression, error) {
 		spanV21, spanErr21 := p.parseColumnReferenceOrFunctionCall()
 		return spanned(p, spanV21, astStart), spanErr21
 	default:
+		if isNonReservedKeyword(p.curTok.Type) {
+			// Non-reserved keywords (MESSAGE, TYPE, QUERY, ...) are valid column names
+			spanV, spanErr := p.parseColumnReferenceOrFunctionCall()
+			return spanned(p, spanV, astStart), spanErr
+		}
 		return nil, fmt.Errorf("unexpected token in expression: %s", p.curTok.Literal)
 	}
 }
@@ -1981,7 +1986,7 @@ func (p *Parser) isIdentifierToken() bool {
 		TokenTime:
 		return true
 	default:
-		return false
+		return isNonReservedKeyword(p.curTok.Type)
 	}
 }
 

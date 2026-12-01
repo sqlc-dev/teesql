@@ -1,0 +1,242 @@
+{
+  "$type": "TSqlScript",
+  "StartOffset": 0,
+  "FragmentLength": 183,
+  "StartLine": 1,
+  "StartColumn": 1,
+  "Batches": [
+    {
+      "$type": "TSqlBatch",
+      "StartOffset": 0,
+      "FragmentLength": 182,
+      "StartLine": 1,
+      "StartColumn": 1,
+      "Statements": [
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 0,
+          "FragmentLength": 52,
+          "StartLine": 1,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 0,
+            "FragmentLength": 51,
+            "StartLine": 1,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 7,
+                "FragmentLength": 44,
+                "StartLine": 1,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "IntegerLiteral",
+                  "StartOffset": 7,
+                  "FragmentLength": 1,
+                  "StartLine": 1,
+                  "StartColumn": 8,
+                  "LiteralType": "Integer",
+                  "Value": "1"
+                },
+                "ColumnName": {
+                  "$type": "IdentifierOrValueExpression",
+                  "StartOffset": 48,
+                  "FragmentLength": 3,
+                  "StartLine": 1,
+                  "StartColumn": 49,
+                  "Value": "one",
+                  "Identifier": {
+                    "$type": "Identifier",
+                    "StartOffset": 48,
+                    "FragmentLength": 3,
+                    "StartLine": 1,
+                    "StartColumn": 49,
+                    "Value": "one",
+                    "QuoteType": "NotQuoted"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": "SelectStatement",
+          "StartOffset": 53,
+          "FragmentLength": 129,
+          "StartLine": 2,
+          "StartColumn": 1,
+          "QueryExpression": {
+            "$type": "QuerySpecification",
+            "StartOffset": 53,
+            "FragmentLength": 128,
+            "StartLine": 2,
+            "StartColumn": 1,
+            "UniqueRowFilter": "NotSpecified",
+            "SelectElements": [
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 60,
+                "FragmentLength": 2,
+                "StartLine": 2,
+                "StartColumn": 8,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 60,
+                  "FragmentLength": 2,
+                  "StartLine": 2,
+                  "StartColumn": 8,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 60,
+                    "FragmentLength": 2,
+                    "StartLine": 2,
+                    "StartColumn": 8,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 60,
+                        "FragmentLength": 2,
+                        "StartLine": 2,
+                        "StartColumn": 8,
+                        "Value": "id",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$type": "SelectScalarExpression",
+                "StartOffset": 79,
+                "FragmentLength": 4,
+                "StartLine": 2,
+                "StartColumn": 27,
+                "Expression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 79,
+                  "FragmentLength": 4,
+                  "StartLine": 2,
+                  "StartColumn": 27,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 79,
+                    "FragmentLength": 4,
+                    "StartLine": 2,
+                    "StartColumn": 27,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 79,
+                        "FragmentLength": 4,
+                        "StartLine": 2,
+                        "StartColumn": 27,
+                        "Value": "name",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "FromClause": {
+              "$type": "FromClause",
+              "StartOffset": 96,
+              "FragmentLength": 12,
+              "StartLine": 3,
+              "StartColumn": 1,
+              "TableReferences": [
+                {
+                  "$type": "NamedTableReference",
+                  "StartOffset": 101,
+                  "FragmentLength": 7,
+                  "StartLine": 3,
+                  "StartColumn": 6,
+                  "SchemaObject": {
+                    "$type": "SchemaObjectName",
+                    "StartOffset": 101,
+                    "FragmentLength": 7,
+                    "StartLine": 3,
+                    "StartColumn": 6,
+                    "BaseIdentifier": {
+                      "$type": "Identifier",
+                      "StartOffset": 101,
+                      "FragmentLength": 7,
+                      "StartLine": 3,
+                      "StartColumn": 6,
+                      "Value": "authors",
+                      "QuoteType": "NotQuoted"
+                    },
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$ref": "Identifier"
+                      }
+                    ]
+                  },
+                  "ForPath": false
+                }
+              ]
+            },
+            "WhereClause": {
+              "$type": "WhereClause",
+              "StartOffset": 163,
+              "FragmentLength": 18,
+              "StartLine": 4,
+              "StartColumn": 1,
+              "SearchCondition": {
+                "$type": "BooleanComparisonExpression",
+                "StartOffset": 169,
+                "FragmentLength": 12,
+                "StartLine": 4,
+                "StartColumn": 7,
+                "ComparisonType": "GreaterThan",
+                "FirstExpression": {
+                  "$type": "ColumnReferenceExpression",
+                  "StartOffset": 169,
+                  "FragmentLength": 2,
+                  "StartLine": 4,
+                  "StartColumn": 7,
+                  "ColumnType": "Regular",
+                  "MultiPartIdentifier": {
+                    "$type": "MultiPartIdentifier",
+                    "StartOffset": 169,
+                    "FragmentLength": 2,
+                    "StartLine": 4,
+                    "StartColumn": 7,
+                    "Count": 1,
+                    "Identifiers": [
+                      {
+                        "$type": "Identifier",
+                        "StartOffset": 169,
+                        "FragmentLength": 2,
+                        "StartLine": 4,
+                        "StartColumn": 7,
+                        "Value": "id",
+                        "QuoteType": "NotQuoted"
+                      }
+                    ]
+                  }
+                },
+                "SecondExpression": {
+                  "$type": "VariableReference",
+                  "StartOffset": 174,
+                  "FragmentLength": 7,
+                  "StartLine": 4,
+                  "StartColumn": 12,
+                  "Name": "@min_id"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6740,8 +6740,9 @@ func (p *Parser) parseMergeSourceTableReference() (ast.TableReference, error) {
 	// Check for parenthesized expression
 	if p.curTok.Type == TokenLParen {
 		// Check if this is a derived table (subquery) or a join
-		if p.peekTok.Type == TokenSelect {
-			// This is a derived table like (SELECT ...) AS alias
+		if p.peekTok.Type == TokenSelect || p.peekTok.Type == TokenValues {
+			// This is a derived table like (SELECT ...) AS alias, or an
+			// inline derived table like (VALUES (...)) AS alias (cols)
 			spanV2, spanErr2 := p.parseDerivedTableReference()
 			return spanned(p, spanV2, astStart), spanErr2
 		}

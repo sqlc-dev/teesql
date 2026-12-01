@@ -1251,7 +1251,7 @@ func (p *Parser) parseMultiPartIdentifierAsColumn() (*ast.ColumnReferenceExpress
 			continue
 		}
 
-		if p.curTok.Type != TokenIdent {
+		if p.curTok.Type != TokenIdent && !isNonReservedKeyword(p.curTok.Type) {
 			break
 		}
 
