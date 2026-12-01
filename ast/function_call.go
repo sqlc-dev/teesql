@@ -78,18 +78,20 @@ func (*JsonKeyValue) node() {}
 // FunctionCall represents a function call.
 type FunctionCall struct {
 	Fragment
-	CallTarget         CallTarget         `json:"CallTarget,omitempty"`
-	FunctionName       *Identifier        `json:"FunctionName,omitempty"`
-	Parameters         []ScalarExpression `json:"Parameters,omitempty"`
-	UniqueRowFilter    string             `json:"UniqueRowFilter,omitempty"`
-	WithinGroupClause  *WithinGroupClause `json:"WithinGroupClause,omitempty"`
-	OverClause         *OverClause        `json:"OverClause,omitempty"`
-	IgnoreRespectNulls []*Identifier      `json:"IgnoreRespectNulls,omitempty"`
-	WithArrayWrapper   bool               `json:"WithArrayWrapper,omitempty"`
-	TrimOptions        *Identifier        `json:"TrimOptions,omitempty"` // For TRIM(LEADING/TRAILING/BOTH chars FROM string)
-	Collation          *Identifier        `json:"Collation,omitempty"`
-	JsonParameters     []*JsonKeyValue    `json:"JsonParameters,omitempty"`     // For JSON_OBJECT function key:value pairs
-	AbsentOrNullOnNull []*Identifier      `json:"AbsentOrNullOnNull,omitempty"` // For JSON_OBJECT/JSON_ARRAY NULL ON NULL or ABSENT ON NULL
+	CallTarget         CallTarget          `json:"CallTarget,omitempty"`
+	FunctionName       *Identifier         `json:"FunctionName,omitempty"`
+	Parameters         []ScalarExpression  `json:"Parameters,omitempty"`
+	UniqueRowFilter    string              `json:"UniqueRowFilter,omitempty"`
+	WithinGroupClause  *WithinGroupClause  `json:"WithinGroupClause,omitempty"`
+	OverClause         *OverClause         `json:"OverClause,omitempty"`
+	IgnoreRespectNulls []*Identifier       `json:"IgnoreRespectNulls,omitempty"`
+	WithArrayWrapper   bool                `json:"WithArrayWrapper,omitempty"`
+	TrimOptions        *Identifier         `json:"TrimOptions,omitempty"` // For TRIM(LEADING/TRAILING/BOTH chars FROM string)
+	Collation          *Identifier         `json:"Collation,omitempty"`
+	JsonParameters     []*JsonKeyValue     `json:"JsonParameters,omitempty"`     // For JSON_OBJECT function key:value pairs
+	AbsentOrNullOnNull []*Identifier       `json:"AbsentOrNullOnNull,omitempty"` // For JSON_OBJECT/JSON_ARRAY NULL ON NULL or ABSENT ON NULL
+	ReturnType         []DataTypeReference `json:"ReturnType,omitempty"`         // For JSON_* RETURNING data_type
+	JsonOrderByClause  *OrderByClause      `json:"JsonOrderByClause,omitempty"`  // For JSON_ARRAYAGG(... ORDER BY ...)
 }
 
 func (*FunctionCall) node()             {}

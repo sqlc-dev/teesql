@@ -48,10 +48,10 @@ type Parser struct {
 	// consumed semicolon token, used to verify that a span actually ends
 	// with that semicolon before trimming it.
 	lastSemiEndByte int
-	// parenQueryDepth tracks nesting inside parenthesized queries (derived
-	// tables); ScriptDom records FOR XML clauses there without the FOR XML
-	// keywords.
-	parenQueryDepth int
+	// parenDepth counts currently open parentheses among consumed tokens.
+	// Inside parentheses (subqueries, derived tables) ScriptDom records
+	// FOR XML / FOR JSON clauses without the FOR XML / FOR JSON keywords.
+	parenDepth int
 }
 
 func newParser(input string) *Parser {
@@ -73,6 +73,14 @@ func (p *Parser) nextToken() {
 	if p.curTok.Type != TokenEOF {
 		if end := p.curTok.Pos + len(p.curTok.Literal); end > p.prevEndByte {
 			p.prevEndByte = end
+		}
+	}
+	switch p.curTok.Type {
+	case TokenLParen:
+		p.parenDepth++
+	case TokenRParen:
+		if p.parenDepth > 0 {
+			p.parenDepth--
 		}
 	}
 	p.curTok = p.peekTok

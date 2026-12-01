@@ -482,6 +482,8 @@ func statementToJSON(stmt ast.Statement) jsonNode {
 		return addSpan(dropLoginStatementToJSON(s), frag(stmt))
 	case *ast.CreateIndexStatement:
 		return addSpan(createIndexStatementToJSON(s), frag(stmt))
+	case *ast.CreateJsonIndexStatement:
+		return addSpan(createJsonIndexStatementToJSON(s), frag(stmt))
 	case *ast.CreateSpatialIndexStatement:
 		return addSpan(createSpatialIndexStatementToJSON(s), frag(stmt))
 	case *ast.CreateAsymmetricKeyStatement:
@@ -2185,6 +2187,16 @@ func scalarExpressionToJSON(expr ast.ScalarExpression) jsonNode {
 				idents[i] = identifierToJSON(ident)
 			}
 			node["AbsentOrNullOnNull"] = idents
+		}
+		if len(e.ReturnType) > 0 {
+			types := make([]jsonNode, len(e.ReturnType))
+			for i, dt := range e.ReturnType {
+				types[i] = dataTypeReferenceToJSON(dt)
+			}
+			node["ReturnType"] = types
+		}
+		if e.JsonOrderByClause != nil {
+			node["JsonOrderByClause"] = orderByClauseToJSON(e.JsonOrderByClause)
 		}
 		return addSpan(node, frag(expr))
 	case *ast.PartitionFunctionCall:
@@ -22784,4 +22796,34 @@ func securityPredicateActionToJSON(action *ast.SecurityPredicateAction) jsonNode
 		node["TargetObjectName"] = schemaObjectNameToJSON(action.TargetObjectName)
 	}
 	return addSpan(node, frag(action))
+}
+
+func createJsonIndexStatementToJSON(s *ast.CreateJsonIndexStatement) jsonNode {
+	node := jsonNode{
+		"$type": "CreateJsonIndexStatement",
+	}
+	if s.JsonColumn != nil {
+		node["JsonColumn"] = identifierToJSON(s.JsonColumn)
+	}
+	if len(s.ForJsonPaths) > 0 {
+		paths := make([]jsonNode, len(s.ForJsonPaths))
+		for i, path := range s.ForJsonPaths {
+			paths[i] = stringLiteralToJSON(path)
+		}
+		node["ForJsonPaths"] = paths
+	}
+	if s.Name != nil {
+		node["Name"] = identifierToJSON(s.Name)
+	}
+	if s.OnName != nil {
+		node["OnName"] = schemaObjectNameToJSON(s.OnName)
+	}
+	if len(s.IndexOptions) > 0 {
+		opts := make([]jsonNode, len(s.IndexOptions))
+		for i, opt := range s.IndexOptions {
+			opts[i] = indexOptionToJSON(opt)
+		}
+		node["IndexOptions"] = opts
+	}
+	return addSpan(node, frag(s))
 }
