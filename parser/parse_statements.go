@@ -3066,6 +3066,11 @@ func (p *Parser) parseCreateStatement() (ast.Statement, error) {
 		case "SPATIAL":
 			spanV317, spanErr317 := p.parseCreateSpatialIndexStatement()
 			return spanned(p, spanV317, astStart), spanErr317
+		case "JSON":
+			if p.peekTok.Type == TokenIndex {
+				stmt, err := p.parseCreateJsonIndexStatement()
+				return spanned(p, stmt, astStart), err
+			}
 		case "MATERIALIZED":
 			spanV318, spanErr318 := p.parseCreateMaterializedViewStatement()
 			return spanned(p, spanV318, astStart), spanErr318
@@ -12039,6 +12044,11 @@ func (p *Parser) parseCreateIndexOptions() []ast.IndexOption {
 		p.nextToken() // consume value
 
 		switch optionName {
+		case "OPTIMIZE_FOR_ARRAY_SEARCH":
+			options = append(options, &ast.IndexStateOption{
+				OptionKind:  "OptimizeForArraySearch",
+				OptionState: p.capitalizeFirst(strings.ToLower(valueStr)),
+			})
 		case "PAD_INDEX":
 			options = append(options, &ast.IndexStateOption{
 				OptionKind:  "PadIndex",
@@ -16849,4 +16859,65 @@ func (p *Parser) parseBrokerPriorityParameters() []*ast.BrokerPriorityParameter 
 	}
 
 	return params
+}
+
+// parseCreateJsonIndexStatement parses
+// CREATE JSON INDEX name ON table (column) [FOR ('path', ...)] [WITH (options)].
+// The current token is JSON.
+func (p *Parser) parseCreateJsonIndexStatement() (*ast.CreateJsonIndexStatement, error) {
+	p.nextToken() // consume JSON
+	p.nextToken() // consume INDEX
+
+	stmt := &ast.CreateJsonIndexStatement{Name: p.parseIdentifier()}
+
+	if p.curTok.Type != TokenOn {
+		return nil, fmt.Errorf("expected ON in CREATE JSON INDEX, got %s", p.curTok.Literal)
+	}
+	p.nextToken() // consume ON
+	onName, err := p.parseSchemaObjectName()
+	if err != nil {
+		return nil, err
+	}
+	stmt.OnName = onName
+
+	if p.curTok.Type != TokenLParen {
+		return nil, fmt.Errorf("expected ( in CREATE JSON INDEX, got %s", p.curTok.Literal)
+	}
+	p.nextToken() // consume (
+	stmt.JsonColumn = p.parseIdentifier()
+	if p.curTok.Type != TokenRParen {
+		return nil, fmt.Errorf("expected ) in CREATE JSON INDEX, got %s", p.curTok.Literal)
+	}
+	p.nextToken() // consume )
+
+	// FOR ('path', ...)
+	if strings.ToUpper(p.curTok.Literal) == "FOR" && p.peekTok.Type == TokenLParen {
+		p.nextToken() // consume FOR
+		p.nextToken() // consume (
+		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			path, err := p.parseStringLiteral()
+			if err != nil {
+				return nil, err
+			}
+			stmt.ForJsonPaths = append(stmt.ForJsonPaths, path)
+			if p.curTok.Type != TokenComma {
+				break
+			}
+			p.nextToken() // consume ,
+		}
+		if p.curTok.Type != TokenRParen {
+			return nil, fmt.Errorf("expected ) after JSON index paths, got %s", p.curTok.Literal)
+		}
+		p.nextToken() // consume )
+	}
+
+	if p.curTok.Type == TokenWith {
+		p.nextToken() // consume WITH
+		stmt.IndexOptions = p.parseCreateIndexOptions()
+	}
+
+	if p.curTok.Type == TokenSemicolon {
+		p.nextToken()
+	}
+	return stmt, nil
 }

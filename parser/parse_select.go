@@ -2458,14 +2458,17 @@ func (p *Parser) parseFunctionCallFromIdentifiers(identifiers []*ast.Identifier)
 			spanV33, spanErr33 := p.parseParseCall(true)
 			copyNameSpan(spanV33)
 			return spanned(p, spanV33, astStart), spanErr33
-		case "JSON_OBJECT":
-			spanV34, spanErr34 := p.parseJsonObjectCall()
-			copyNameSpan(spanV34)
-			return spanned(p, spanV34, astStart), spanErr34
-		case "JSON_ARRAY":
-			spanV35, spanErr35 := p.parseJsonArrayCall()
-			copyNameSpan(spanV35)
-			return spanned(p, spanV35, astStart), spanErr35
+		case "JSON_OBJECT", "JSON_ARRAY", "JSON_OBJECTAGG", "JSON_ARRAYAGG":
+			fc, err := p.parseJsonConstructorCall(identifiers[0])
+			if err != nil {
+				return nil, err
+			}
+			if funcName == "JSON_OBJECTAGG" || funcName == "JSON_ARRAYAGG" {
+				// Aggregates may be followed by an OVER clause.
+				v, err := p.parsePostExpressionAccess(fc)
+				return spanned(p, v, astStart), err
+			}
+			return spanned(p, fc, astStart), nil
 		}
 	}
 
@@ -2533,6 +2536,26 @@ func (p *Parser) parseFunctionCallFromIdentifiers(identifiers []*ast.Identifier)
 			}
 			p.nextToken() // consume comma
 		}
+	}
+
+	// JSON_VALUE(expr, path RETURNING data_type)
+	if strings.ToUpper(p.curTok.Literal) == "RETURNING" {
+		p.nextToken() // consume RETURNING
+		dt, err := p.parseDataTypeReference()
+		if err != nil {
+			return nil, err
+		}
+		fc.ReturnType = append(fc.ReturnType, dt)
+	}
+
+	// JSON_QUERY(expr, path WITH ARRAY WRAPPER)
+	if p.curTok.Type == TokenWith && strings.ToUpper(p.peekTok.Literal) == "ARRAY" {
+		p.nextToken() // consume WITH
+		p.nextToken() // consume ARRAY
+		if strings.ToUpper(p.curTok.Literal) == "WRAPPER" {
+			p.nextToken() // consume WRAPPER
+		}
+		fc.WithArrayWrapper = true
 	}
 
 	// Expect )
@@ -3412,8 +3435,6 @@ func (p *Parser) parseOdbcQualifiedJoinTableReference() (ast.TableReference, err
 // or an inline derived table (VALUES clause) like (VALUES (...), (...)) AS alias(cols)
 // or a data modification table reference (DML with OUTPUT) like (INSERT ... OUTPUT ...) AS alias
 func (p *Parser) parseDerivedTableReference() (ast.TableReference, error) {
-	p.parenQueryDepth++
-	defer func() { p.parenQueryDepth-- }()
 	astStart := p.curTok
 
 	p.nextToken() // consume (
@@ -7837,7 +7858,7 @@ func (p *Parser) parseForClause() (ast.ForClause, error) {
 		p.nextToken() // consume XML
 		optStartTok := p.curTok
 		spanV77, spanErr77 := p.parseXmlForClause()
-		if p.parenQueryDepth > 0 && spanErr77 == nil {
+		if p.parenDepth > 0 && spanErr77 == nil {
 			// Inside a parenthesized query ScriptDom's clause span omits
 			// the FOR XML keywords.
 			p.spanFrom(optStartTok, spanV77)
@@ -7848,7 +7869,15 @@ func (p *Parser) parseForClause() (ast.ForClause, error) {
 
 	case "JSON":
 		p.nextToken() // consume JSON
+		optStartTok := p.curTok
 		spanV78, spanErr78 := p.parseJsonForClause()
+		if p.parenDepth > 0 && spanErr78 == nil {
+			// As with FOR XML, inside a parenthesized query ScriptDom's
+			// clause span omits the FOR JSON keywords.
+			p.spanFrom(optStartTok, spanV78)
+			spanV78.Pin()
+			return spanV78, nil
+		}
 		return spanned(p, spanV78, astStart), spanErr78
 
 	default:
@@ -8503,147 +8532,107 @@ func (p *Parser) parseParseCall(isTry bool) (ast.ScalarExpression, error) {
 	}, astStart), nil
 }
 
-// parseJsonObjectCall parses JSON_OBJECT('key':value, 'key2':value2, ... [NULL|ABSENT ON NULL])
-func (p *Parser) parseJsonObjectCall() (*ast.FunctionCall, error) {
-	astStart := p.curTok
+// parseJsonConstructorCall parses the JSON constructor functions
+// JSON_OBJECT / JSON_OBJECTAGG (key:value pairs) and JSON_ARRAY /
+// JSON_ARRAYAGG (values), with optional ORDER BY (JSON_ARRAYAGG),
+// NULL|ABSENT ON NULL and RETURNING data_type. The current token is the
+// opening parenthesis.
+func (p *Parser) parseJsonConstructorCall(name *ast.Identifier) (*ast.FunctionCall, error) {
+	upperName := strings.ToUpper(name.Value)
+	isObject := upperName == "JSON_OBJECT" || upperName == "JSON_OBJECTAGG"
 
 	fc := &ast.FunctionCall{
-		FunctionName:     p.spanIdent("JSON_OBJECT", "NotQuoted"),
+		FunctionName:     name,
 		UniqueRowFilter:  "NotSpecified",
 		WithArrayWrapper: false,
 	}
 
 	p.nextToken() // consume (
 
-	// Parse key-value pairs
+	// parseOnNull consumes NULL ON NULL / ABSENT ON NULL if present.
+	parseOnNull := func() bool {
+		lit := strings.ToUpper(p.curTok.Literal)
+		if (lit == "NULL" || lit == "ABSENT") && p.peekIsOnNull() {
+			fc.AbsentOrNullOnNull = append(fc.AbsentOrNullOnNull, &ast.Identifier{Value: lit, QuoteType: "NotQuoted"})
+			p.nextToken() // consume NULL or ABSENT
+			p.nextToken() // consume ON
+			p.nextToken() // consume NULL
+			return true
+		}
+		return false
+	}
+
 	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
-		// Check for NULL ON NULL or ABSENT ON NULL at start of loop
-		upperLit := strings.ToUpper(p.curTok.Literal)
-		if upperLit == "NULL" || upperLit == "ABSENT" {
-			// Look ahead to see if this is "NULL ON NULL" or "ABSENT ON NULL"
-			if p.peekIsOnNull() {
-				fc.AbsentOrNullOnNull = append(fc.AbsentOrNullOnNull, &ast.Identifier{Value: upperLit, QuoteType: "NotQuoted"})
-				p.nextToken() // consume NULL or ABSENT
-				p.nextToken() // consume ON
-				p.nextToken() // consume NULL
-				continue
-			}
+		if parseOnNull() || strings.ToUpper(p.curTok.Literal) == "RETURNING" {
+			break
 		}
 
-		// Parse key expression
-		keyExpr, err := p.parseScalarExpression()
+		expr, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
 		}
 
-		// Check for : (JSON key-value separator)
-		if p.curTok.Type == TokenColon {
+		if isObject && p.curTok.Type == TokenColon {
+			// ScriptDom lexes "name:" (no space) as a single label token, so
+			// a bare identifier key's span includes the colon.
+			if p.curTok.Pos == p.prevEndByte {
+				if col, ok := expr.(*ast.ColumnReferenceExpression); ok && col.MultiPartIdentifier != nil &&
+					len(col.MultiPartIdentifier.Identifiers) > 0 {
+					ids := col.MultiPartIdentifier.Identifiers
+					if last := ids[len(ids)-1]; last != nil && last.QuoteType == "NotQuoted" {
+						col.FragmentLength++
+						col.MultiPartIdentifier.FragmentLength++
+						last.FragmentLength++
+					}
+				}
+			}
 			p.nextToken() // consume :
-
-			// Parse value expression
 			valueExpr, err := p.parseScalarExpression()
 			if err != nil {
 				return nil, err
 			}
-
-			jkv := &ast.JsonKeyValue{
-				JsonKeyName: keyExpr,
-				JsonValue:   valueExpr,
-			}
+			jkv := &ast.JsonKeyValue{JsonKeyName: expr, JsonValue: valueExpr}
 			// The key-value pair spans from key through value.
-			p.spanFromChild(jkv, keyExpr)
+			p.spanFromChild(jkv, expr)
 			fc.JsonParameters = append(fc.JsonParameters, jkv)
 		} else {
-			// Just a regular parameter without colon (shouldn't happen for JSON_OBJECT)
-			fc.Parameters = append(fc.Parameters, keyExpr)
+			fc.Parameters = append(fc.Parameters, expr)
 		}
 
-		// After parsing a value, check for NULL ON NULL or ABSENT ON NULL
-		postValueLit := strings.ToUpper(p.curTok.Literal)
-		if postValueLit == "NULL" || postValueLit == "ABSENT" {
-			if p.peekIsOnNull() {
-				fc.AbsentOrNullOnNull = append(fc.AbsentOrNullOnNull, &ast.Identifier{Value: postValueLit, QuoteType: "NotQuoted"})
-				p.nextToken() // consume NULL or ABSENT
-				p.nextToken() // consume ON
-				p.nextToken() // consume NULL
-				// Continue to check for ) or comma
+		if upperName == "JSON_ARRAYAGG" && p.curTok.Type == TokenOrder {
+			obc, err := p.parseOrderByClause()
+			if err != nil {
+				return nil, err
 			}
+			fc.JsonOrderByClause = obc
 		}
 
-		if p.curTok.Type == TokenComma {
-			p.nextToken() // consume ,
-		} else {
+		if parseOnNull() {
 			break
 		}
-	}
 
-	if p.curTok.Type != TokenRParen {
-		return nil, fmt.Errorf("expected ) in JSON_OBJECT, got %s", p.curTok.Literal)
-	}
-	p.nextToken() // consume )
-
-	return spanned(p, fc, astStart), nil
-}
-
-// parseJsonArrayCall parses JSON_ARRAY(value1, value2, ... [NULL|ABSENT ON NULL])
-func (p *Parser) parseJsonArrayCall() (*ast.FunctionCall, error) {
-	astStart := p.curTok
-
-	fc := &ast.FunctionCall{
-		FunctionName:     p.spanIdent("JSON_ARRAY", "NotQuoted"),
-		UniqueRowFilter:  "NotSpecified",
-		WithArrayWrapper: false,
-	}
-
-	p.nextToken() // consume (
-
-	// Parse array elements
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
-		// Check for NULL ON NULL or ABSENT ON NULL at start of loop
-		upperLit := strings.ToUpper(p.curTok.Literal)
-		if upperLit == "NULL" || upperLit == "ABSENT" {
-			// Look ahead to see if this is "NULL ON NULL" or "ABSENT ON NULL"
-			if p.peekIsOnNull() {
-				fc.AbsentOrNullOnNull = append(fc.AbsentOrNullOnNull, &ast.Identifier{Value: upperLit, QuoteType: "NotQuoted"})
-				p.nextToken() // consume NULL or ABSENT
-				p.nextToken() // consume ON
-				p.nextToken() // consume NULL
-				continue
-			}
+		if p.curTok.Type != TokenComma {
+			break
 		}
+		p.nextToken() // consume ,
+	}
 
-		// Parse value expression
-		valueExpr, err := p.parseScalarExpression()
+	if strings.ToUpper(p.curTok.Literal) == "RETURNING" {
+		p.nextToken() // consume RETURNING
+		dt, err := p.parseDataTypeReference()
 		if err != nil {
 			return nil, err
 		}
-		fc.Parameters = append(fc.Parameters, valueExpr)
-
-		// After parsing a value, check for NULL ON NULL or ABSENT ON NULL
-		postValueLit := strings.ToUpper(p.curTok.Literal)
-		if postValueLit == "NULL" || postValueLit == "ABSENT" {
-			if p.peekIsOnNull() {
-				fc.AbsentOrNullOnNull = append(fc.AbsentOrNullOnNull, &ast.Identifier{Value: postValueLit, QuoteType: "NotQuoted"})
-				p.nextToken() // consume NULL or ABSENT
-				p.nextToken() // consume ON
-				p.nextToken() // consume NULL
-				// Continue to check for ) or comma
-			}
-		}
-
-		if p.curTok.Type == TokenComma {
-			p.nextToken() // consume ,
-		} else {
-			break
-		}
+		fc.ReturnType = append(fc.ReturnType, dt)
 	}
 
 	if p.curTok.Type != TokenRParen {
-		return nil, fmt.Errorf("expected ) in JSON_ARRAY, got %s", p.curTok.Literal)
+		return nil, fmt.Errorf("expected ) in %s, got %s", upperName, p.curTok.Literal)
 	}
 	p.nextToken() // consume )
 
-	return spanned(p, fc, astStart), nil
+	p.spanFromChild(fc, name)
+	return fc, nil
 }
 
 // peekIsOnNull checks if the next tokens are "ON NULL"
