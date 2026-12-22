@@ -15,7 +15,7 @@ func (p *Parser) parseClusterByTableOption(clusterTok Token) (*ast.ClusterByTabl
 	}
 	p.nextToken()
 	opt := &ast.ClusterByTableOption{OptionKind: "LockEscalation"}
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		col, err := p.parseColumnReference()
 		if err != nil {
 			return nil, err

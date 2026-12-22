@@ -12,7 +12,7 @@ import (
 )
 
 // Parse parses T-SQL from the given reader and returns an AST Script.
-func Parse(ctx context.Context, r io.Reader) (*ast.Script, error) {
+func Parse(ctx context.Context, r io.Reader) (script *ast.Script, err error) {
 	data, err := io.ReadAll(r)
 	if err != nil {
 		return nil, fmt.Errorf("reading input: %w", err)
@@ -24,6 +24,16 @@ func Parse(ctx context.Context, r io.Reader) (*ast.Script, error) {
 		script.SetSpan(0, 0, 1, 1)
 		return script, nil
 	}
+
+	defer func() {
+		if r := recover(); r != nil {
+			stuck, ok := r.(stuckError)
+			if !ok {
+				panic(r)
+			}
+			script, err = nil, stuck
+		}
+	}()
 
 	p := newParser(string(data))
 	return p.parseScript()
@@ -52,6 +62,32 @@ type Parser struct {
 	// Inside parentheses (subqueries, derived tables) ScriptDom records
 	// FOR XML / FOR JSON clauses without the FOR XML / FOR JSON keywords.
 	parenDepth int
+
+	// checks counts the more calls made since the last token was consumed,
+	// and tokens the tokens consumed so far.
+	checks int
+	tokens int
+}
+
+// stuckError is what more panics with. Parse recovers it.
+type stuckError struct{ tok Token }
+
+func (e stuckError) Error() string {
+	return fmt.Sprintf("unexpected token %q", e.tok.Literal)
+}
+
+// more reports whether there are tokens left, for the condition of a loop that
+// runs until a closing token. On malformed input such a loop can reach a token
+// that nothing in its body consumes, so more also stops a parse that isn't
+// consuming tokens. Returning from nested expressions can call it for the same
+// token many times over, but no more than the nesting allows, and that is
+// bounded by the number of tokens consumed.
+func (p *Parser) more() bool {
+	p.checks++
+	if p.checks > 1000+10*p.tokens {
+		panic(stuckError{p.curTok})
+	}
+	return p.curTok.Type != TokenEOF
 }
 
 func newParser(input string) *Parser {
@@ -66,6 +102,8 @@ func newParser(input string) *Parser {
 }
 
 func (p *Parser) nextToken() {
+	p.checks = 0
+	p.tokens++
 	if p.curTok.Type == TokenSemicolon {
 		p.endBeforeSemiByte = p.prevEndByte
 		p.lastSemiEndByte = p.curTok.Pos + len(p.curTok.Literal)
@@ -371,7 +409,7 @@ func (p *Parser) parseScript() (*ast.Script, error) {
 	script := &ast.Script{}
 
 	// Parse all batches (separated by GO)
-	for p.curTok.Type != TokenEOF {
+	for p.more() {
 		batch, sawGo, err := p.parseBatch()
 		if err != nil {
 			return nil, err
@@ -397,7 +435,7 @@ func (p *Parser) parseScript() (*ast.Script, error) {
 func (p *Parser) parseBatch() (batch *ast.Batch, sawGo bool, err error) {
 	batch = &ast.Batch{}
 
-	for p.curTok.Type != TokenEOF {
+	for p.more() {
 		// Stop at GO statements (batch separators)
 		if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "GO" {
 			p.nextToken()

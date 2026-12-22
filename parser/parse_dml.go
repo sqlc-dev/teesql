@@ -454,7 +454,7 @@ func (p *Parser) parseOpenRowsetCosmos() (*ast.OpenRowsetCosmos, error) {
 
 	// Parse options: PROVIDER = 'value', CONNECTION = 'value', etc.
 	// Note: Some option names like CREDENTIAL are keywords, so check for those too
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		// Check if this is a valid option name (identifier or keyword like CREDENTIAL)
 		optionName := strings.ToUpper(p.curTok.Literal)
 		isValidOption := p.curTok.Type == TokenIdent || p.curTok.Type == TokenCredential ||
@@ -518,7 +518,7 @@ func (p *Parser) parseOpenRowsetCosmos() (*ast.OpenRowsetCosmos, error) {
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				colDef := &ast.OpenRowsetColumnDefinition{}
 				colDef.ColumnIdentifier = p.parseIdentifier()
 
@@ -650,7 +650,7 @@ func (p *Parser) parseOpenRowsetTableReference() (*ast.OpenRowsetTableReference,
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				colDef := &ast.OpenRowsetColumnDefinition{}
 				colDef.ColumnIdentifier = p.parseIdentifier()
 
@@ -750,7 +750,7 @@ func (p *Parser) parseBulkOpenRowset() (*ast.BulkOpenRowset, error) {
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				colDef := &ast.OpenRowsetColumnDefinition{}
 				colDef.ColumnIdentifier = p.parseIdentifier()
 
@@ -1000,7 +1000,7 @@ func (p *Parser) parseFunctionParameters() ([]ast.ScalarExpression, error) {
 	p.nextToken()
 
 	var params []ast.ScalarExpression
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		expr, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -1031,7 +1031,7 @@ func (p *Parser) parseTableHints() ([]ast.TableHintType, error) {
 	p.nextToken()
 
 	var hints []ast.TableHintType
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		hint, err := p.parseTableHint()
 		if err != nil {
 			return nil, err
@@ -1089,7 +1089,7 @@ func (p *Parser) parseColumnList() ([]*ast.ColumnReferenceExpression, error) {
 	p.nextToken()
 
 	var cols []*ast.ColumnReferenceExpression
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		// Check for pseudo columns
 		lit := p.curTok.Literal
 		upperLit := strings.ToUpper(lit)
@@ -1233,7 +1233,7 @@ func (p *Parser) parseRowValue() (*ast.RowValue, error) {
 	p.nextToken()
 
 	row := &ast.RowValue{}
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		expr, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -1396,7 +1396,7 @@ func (p *Parser) parseExecuteSpecification() (*ast.ExecuteSpecification, error) 
 	}
 
 	// Parse parameters
-	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon &&
+	for p.more() && p.curTok.Type != TokenSemicolon &&
 		p.curTok.Type != TokenOption && !p.isStatementTerminator() {
 		param, err := p.parseExecuteParameter()
 		if err != nil {
@@ -1428,7 +1428,7 @@ func (p *Parser) parseExecutableStringList() (*ast.ExecutableStringList, error) 
 
 	// Parse the string expressions (may be strings, variables, or concatenations with +)
 	// Strings are added to Strings, other parameters (after comma) go to Parameters
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		isVariable := p.curTok.Type == TokenIdent && strings.HasPrefix(p.curTok.Literal, "@")
 		if p.curTok.Type == TokenString || p.curTok.Type == TokenNationalString || isVariable {
 			expr, err := p.parseScalarExpression()
@@ -1453,7 +1453,7 @@ func (p *Parser) parseExecutableStringList() (*ast.ExecutableStringList, error) 
 	}
 
 	// Parse parameters (after the first comma following strings)
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		param, err := p.parseExecuteParameter()
 		if err != nil {
 			return nil, err
@@ -2292,7 +2292,7 @@ func (p *Parser) parseInsertBulkColumnDefinitions() ([]*ast.InsertBulkColumnDefi
 	p.nextToken()
 
 	var colDefs []*ast.InsertBulkColumnDefinition
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		colDef, err := p.parseInsertBulkColumnDefinition()
 		if err != nil {
 			return nil, err
@@ -2373,7 +2373,7 @@ func (p *Parser) parseBulkInsertOptions() ([]ast.BulkInsertOption, error) {
 	p.nextToken()
 
 	var options []ast.BulkInsertOption
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		opt, err := p.parseBulkInsertOption()
 		if err != nil {
 			return nil, err
@@ -2476,7 +2476,7 @@ func (p *Parser) parseOrderBulkInsertOption() (*ast.OrderBulkInsertOption, error
 	}
 	p.nextToken()
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		colStart := p.curTok
 		col, err := p.parseMultiPartIdentifierAsColumn()
 		if err != nil {
@@ -2720,7 +2720,7 @@ func (p *Parser) parseUpdateStatisticsStatementContinued() (*ast.UpdateStatistic
 	// Can be either in parentheses: (c1, c2, c3) or a single identifier: st1
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			ident := p.parseIdentifier()
 			stmt.SubElements = append(stmt.SubElements, ident)
 			if p.curTok.Type == TokenComma {
@@ -2740,7 +2740,7 @@ func (p *Parser) parseUpdateStatisticsStatementContinued() (*ast.UpdateStatistic
 	if p.curTok.Type == TokenWith {
 		p.nextToken() // consume WITH
 
-		for p.curTok.Type != TokenSemicolon && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenSemicolon && p.more() {
 			optTok := p.curTok
 			lenBefore := len(stmt.StatisticsOptions)
 			optionName := strings.ToUpper(p.curTok.Literal)
@@ -2836,7 +2836,7 @@ func (p *Parser) parseUpdateStatisticsStatementContinued() (*ast.UpdateStatistic
 						p.nextToken() // consume PARTITIONS
 						if p.curTok.Type == TokenLParen {
 							p.nextToken() // consume (
-							for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+							for p.curTok.Type != TokenRParen && p.more() {
 								// Parse partition range: number or number TO number
 								// Just parse the literal value directly
 								fromVal := p.intLitFromToken(p.curTok)
@@ -3012,7 +3012,7 @@ func (p *Parser) parseOutputClause() (*ast.OutputClause, *ast.OutputIntoClause, 
 		var intoColumns []*ast.ColumnReferenceExpression
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				colRef := &ast.ColumnReferenceExpression{
 					ColumnType: "Regular",
 					MultiPartIdentifier: &ast.MultiPartIdentifier{
@@ -3075,7 +3075,7 @@ func (p *Parser) parseCopyStatement() (*ast.CopyStatement, error) {
 		p.nextToken() // consume (
 		columnOpts := &ast.ListTypeCopyOption{}
 		firstColTok := p.curTok
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			colTok := p.curTok
 			colOpt := &ast.CopyColumnOption{}
 			colOpt.ColumnName = p.parseIdentifier()
@@ -3154,7 +3154,7 @@ func (p *Parser) parseCopyStatement() (*ast.CopyStatement, error) {
 			p.nextToken() // consume (
 		}
 
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+		for p.curTok.Type != TokenRParen && p.more() && p.curTok.Type != TokenSemicolon {
 			opt, err := p.parseCopyOption()
 			if err != nil {
 				return nil, err
@@ -3207,7 +3207,7 @@ func (p *Parser) parseCopyOption() (*ast.CopyOption, error) {
 			p.nextToken() // consume (
 		}
 		// Parse Identity = '...'
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			keyName := strings.ToUpper(p.curTok.Literal)
 			p.nextToken()
 			if p.curTok.Type == TokenEquals {
@@ -3314,7 +3314,7 @@ func (p *Parser) parseWithCtesAndXmlNamespaces() (*ast.WithCtesAndXmlNamespaces,
 				// ScriptDom spans XMLNAMESPACES from the first element
 				// through the closing paren.
 				firstElemTok := p.curTok
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					elemTok := p.curTok
 					// Check for DEFAULT element
 					if strings.ToUpper(p.curTok.Literal) == "DEFAULT" {
@@ -3366,7 +3366,7 @@ func (p *Parser) parseWithCtesAndXmlNamespaces() (*ast.WithCtesAndXmlNamespaces,
 			// Parse optional column list
 			if p.curTok.Type == TokenLParen {
 				p.nextToken() // consume (
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					cte.Columns = append(cte.Columns, p.parseIdentifier())
 					if p.curTok.Type == TokenComma {
 						p.nextToken()

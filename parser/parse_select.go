@@ -1836,7 +1836,7 @@ func (p *Parser) parseOdbcFunctionCall() (*ast.OdbcFunctionCall, error) {
 			})
 		} else {
 			// Parse parameters
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				// For ODBC convert function, the second parameter is a conversion specifier
 				// like sql_int, sql_varchar, etc.
 				if strings.ToLower(name.Value) == "convert" && len(call.Parameters) == 1 {
@@ -2219,6 +2219,9 @@ func (p *Parser) parseColumnReferenceOrFunctionCall() (ast.ScalarExpression, err
 
 	// If followed by ( it's a function call
 	if p.curTok.Type == TokenLParen {
+		if len(identifiers) == 0 {
+			return nil, fmt.Errorf("unexpected token %q", p.curTok.Literal)
+		}
 		spanV27, spanErr27 := p.parseFunctionCallFromIdentifiers(identifiers)
 		return spanned(p, spanV27, astStart), spanErr27
 	}
@@ -3254,7 +3257,7 @@ func (p *Parser) parseSingleTableReference() (ast.TableReference, error) {
 		// Check for column list: alias(c1, c2, ...)
 		if alias != nil && p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				columns = append(columns, p.parseIdentifier())
 				if p.curTok.Type == TokenComma {
 					p.nextToken()
@@ -3329,7 +3332,7 @@ func (p *Parser) parseOpenJsonTableReference(params []ast.ScalarExpression, alia
 		p.nextToken() // consume (
 
 		// Parse schema declaration items
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			item, err := p.parseSchemaDeclarationItemOpenjson()
 			if err != nil {
 				return nil, err
@@ -4054,7 +4057,7 @@ func (p *Parser) parseInlineDerivedTable() (*ast.InlineDerivedTable, error) {
 		p.nextToken() // consume (
 
 		row := &ast.RowValue{}
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			expr, err := p.parseScalarExpression()
 			if err != nil {
 				return nil, err
@@ -4102,7 +4105,7 @@ func (p *Parser) parseInlineDerivedTable() (*ast.InlineDerivedTable, error) {
 	// Parse optional column list: alias(col1, col2, ...)
 	if ref.Alias != nil && p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			ref.Columns = append(ref.Columns, p.parseIdentifier())
 			if p.curTok.Type == TokenComma {
 				p.nextToken()
@@ -4139,7 +4142,7 @@ func (p *Parser) parseNamedTableReference() (*ast.NamedTableReference, error) {
 	// Check for old-style hints (without WITH keyword): table (nolock) as alias
 	if p.curTok.Type == TokenLParen && p.peekIsTableHint() {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			hint, err := p.parseTableHint()
 			if err != nil {
 				return nil, err
@@ -4203,7 +4206,7 @@ func (p *Parser) parseNamedTableReference() (*ast.NamedTableReference, error) {
 		oldNumeric := !p.peekIsTableHint() && p.peekIsOldStyleIndexHint()
 		nHintsBefore := len(ref.TableHints)
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			hint, err := p.parseTableHint()
 			if err != nil {
 				return nil, err
@@ -4255,7 +4258,7 @@ func (p *Parser) parseNamedTableReference() (*ast.NamedTableReference, error) {
 			oldNumeric2 := !p.peekIsTableHint() && p.peekIsOldStyleIndexHint()
 			nHintsBefore2 := len(ref.TableHints)
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				hint, err := p.parseTableHint()
 				if err != nil {
 					return nil, err
@@ -4329,7 +4332,7 @@ func (p *Parser) parseNamedTableReferenceWithName(son *ast.SchemaObjectName) (*a
 	// Check for old-style hints (without WITH keyword): table (nolock) as alias
 	if p.curTok.Type == TokenLParen && p.peekIsTableHint() {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			hint, err := p.parseTableHint()
 			if err != nil {
 				return nil, err
@@ -4391,7 +4394,7 @@ func (p *Parser) parseNamedTableReferenceWithName(son *ast.SchemaObjectName) (*a
 		oldNumeric := !p.peekIsTableHint() && p.peekIsOldStyleIndexHint()
 		nHintsBefore := len(ref.TableHints)
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			hint, err := p.parseTableHint()
 			if err != nil {
 				return nil, err
@@ -4446,7 +4449,7 @@ func (p *Parser) parseNamedTableReferenceWithName(son *ast.SchemaObjectName) (*a
 	// Check for old-style hints after TABLESAMPLE (without WITH keyword): alias TABLESAMPLE (...)(nolock)
 	if p.curTok.Type == TokenLParen && p.peekIsTableHint() {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			hint, err := p.parseTableHint()
 			if err != nil {
 				return nil, err
@@ -4477,7 +4480,7 @@ func (p *Parser) parseNamedTableReferenceWithName(son *ast.SchemaObjectName) (*a
 			oldNumeric2 := !p.peekIsTableHint() && p.peekIsOldStyleIndexHint()
 			nHintsBefore2 := len(ref.TableHints)
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				hint, err := p.parseTableHint()
 				if err != nil {
 					return nil, err
@@ -4700,7 +4703,7 @@ func (p *Parser) parseFullTextTableReference(funcType string) (*ast.FullTextTabl
 	} else if p.curTok.Type == TokenLParen {
 		// Column list
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			if p.curTok.Type == TokenStar {
 				starCol := &ast.ColumnReferenceExpression{ColumnType: "Wildcard"}
 				p.tokSpan(starCol, p.curTok)
@@ -4872,7 +4875,7 @@ func (p *Parser) parseSemanticTableReference(funcType string) (*ast.SemanticTabl
 	} else if p.curTok.Type == TokenLParen {
 		// Column list
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			if p.curTok.Type == TokenStar {
 				wc := &ast.ColumnReferenceExpression{ColumnType: "Wildcard"}
 				p.tokSpan(wc, p.curTok)
@@ -5059,7 +5062,7 @@ func (p *Parser) parseTableHint() (ast.TableHintType, error) {
 		}
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				var iov *ast.IdentifierOrValueExpression
 				if p.curTok.Type == TokenNumber {
 					iov = &ast.IdentifierOrValueExpression{
@@ -5132,7 +5135,7 @@ func (p *Parser) parseTableHint() (ast.TableHintType, error) {
 		// Parse optional column list
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				col, _ := p.parseColumnReference()
 				if col != nil {
 					hint.ColumnValues = append(hint.ColumnValues, col)
@@ -5350,7 +5353,7 @@ func (p *Parser) parseOptionClause() ([]ast.OptimizerHintBase, error) {
 	var hints []ast.OptimizerHintBase
 
 	// Parse hints
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		if p.curTok.Type == TokenComma {
 			p.nextToken()
 			continue
@@ -5687,7 +5690,7 @@ func (p *Parser) parseUseHintList() (ast.OptimizerHintBase, error) {
 	p.nextToken() // consume (
 
 	// Parse hint string literals
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		if p.curTok.Type == TokenComma {
 			p.nextToken()
 			continue
@@ -5739,7 +5742,7 @@ func (p *Parser) parseTableHintsOptimizerHint() (ast.OptimizerHintBase, error) {
 	}
 
 	// Parse table hints
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		if p.curTok.Type == TokenComma {
 			p.nextToken()
 			continue
@@ -5788,7 +5791,7 @@ func (p *Parser) parseOptimizeForHint() (ast.OptimizerHintBase, error) {
 	astStart = p.curTok
 
 	// Parse variable-value pairs
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		if p.curTok.Type == TokenComma {
 			p.nextToken()
 			continue
@@ -6042,7 +6045,7 @@ func (p *Parser) parseRollupGroupingSpecification() (*ast.RollupGroupingSpecific
 
 	spec := &ast.RollupGroupingSpecification{}
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		arg, err := p.parseGroupingSpecificationArgument()
 		if err != nil {
 			return nil, err
@@ -6075,7 +6078,7 @@ func (p *Parser) parseCubeGroupingSpecification() (*ast.CubeGroupingSpecificatio
 
 	spec := &ast.CubeGroupingSpecification{}
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		arg, err := p.parseGroupingSpecificationArgument()
 		if err != nil {
 			return nil, err
@@ -6109,7 +6112,7 @@ func (p *Parser) parseGroupingSetsGroupingSpecification() (*ast.GroupingSetsGrou
 
 	spec := &ast.GroupingSetsGroupingSpecification{}
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		arg, err := p.parseGroupingSetsArgument()
 		if err != nil {
 			return nil, err
@@ -6182,7 +6185,7 @@ func (p *Parser) parseGroupingSetsCompositeArgument() (ast.GroupingSpecification
 	// Check what's inside - might be CUBE, ROLLUP, or columns
 	var items []ast.GroupingSpecification
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		var item ast.GroupingSpecification
 		var err error
 
@@ -6266,7 +6269,7 @@ func (p *Parser) parseCompositeGroupingSpecification() (*ast.CompositeGroupingSp
 
 	spec := &ast.CompositeGroupingSpecification{}
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		expr, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -7647,7 +7650,7 @@ func (p *Parser) parseLeftFunctionCall() (ast.ScalarExpression, error) {
 	var params []ast.ScalarExpression
 
 	// Parse parameters
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		param, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -7682,7 +7685,7 @@ func (p *Parser) parseRightFunctionCall() (ast.ScalarExpression, error) {
 	var params []ast.ScalarExpression
 
 	// Parse parameters
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		param, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -7721,7 +7724,7 @@ func (p *Parser) parsePredictTableReference() (*ast.PredictTableReference, error
 	p.nextToken() // consume (
 
 	// Parse arguments: MODEL = expr, DATA = table AS alias, RUNTIME = ident
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		argName := strings.ToUpper(p.curTok.Literal)
 		p.nextToken() // consume argument name
 
@@ -7788,7 +7791,7 @@ func (p *Parser) parsePredictTableReference() (*ast.PredictTableReference, error
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
 
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				item := &ast.SchemaDeclarationItem{
 					ColumnDefinition: &ast.ColumnDefinitionBase{},
 				}
@@ -8159,7 +8162,7 @@ func (p *Parser) parseFullTextPredicate(funcType string) (*ast.FullTextPredicate
 	} else if p.curTok.Type == TokenLParen {
 		// Column list
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			if p.curTok.Type == TokenStar {
 				starCol := &ast.ColumnReferenceExpression{ColumnType: "Wildcard"}
 				p.tokSpan(starCol, p.curTok)
@@ -8582,7 +8585,7 @@ func (p *Parser) parseJsonConstructorCall(name *ast.Identifier) (*ast.FunctionCa
 		return false
 	}
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		if parseOnNull() || strings.ToUpper(p.curTok.Literal) == "RETURNING" {
 			break
 		}
@@ -8740,7 +8743,7 @@ func (p *Parser) parseChangeTableChangesReference() (*ast.ChangeTableChangesTabl
 	// Check for column list: alias(c1, c2, ...)
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			ref.Columns = append(ref.Columns, p.parseIdentifier())
 			if p.curTok.Type == TokenComma {
 				p.nextToken()
@@ -8784,7 +8787,7 @@ func (p *Parser) parseChangeTableVersionReference() (*ast.ChangeTableVersionTabl
 		return nil, fmt.Errorf("expected ( for primary key columns, got %s", p.curTok.Literal)
 	}
 	p.nextToken() // consume (
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		ref.PrimaryKeyColumns = append(ref.PrimaryKeyColumns, p.parseIdentifier())
 		if p.curTok.Type == TokenComma {
 			p.nextToken()
@@ -8807,7 +8810,7 @@ func (p *Parser) parseChangeTableVersionReference() (*ast.ChangeTableVersionTabl
 		return nil, fmt.Errorf("expected ( for primary key values, got %s", p.curTok.Literal)
 	}
 	p.nextToken() // consume (
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		val, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -8848,7 +8851,7 @@ func (p *Parser) parseChangeTableVersionReference() (*ast.ChangeTableVersionTabl
 	// Check for column list: alias(c1, c2, ...)
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			ref.Columns = append(ref.Columns, p.parseIdentifier())
 			if p.curTok.Type == TokenComma {
 				p.nextToken()
@@ -8906,7 +8909,7 @@ func (p *Parser) parseOverClause() (*ast.OverClause, error) {
 			p.nextToken() // consume BY
 		}
 		// Parse partition expressions
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			if strings.ToUpper(p.curTok.Literal) == "ORDER" || strings.ToUpper(p.curTok.Literal) == "ROWS" || strings.ToUpper(p.curTok.Literal) == "RANGE" {
 				break
 			}
@@ -9111,7 +9114,7 @@ func (p *Parser) parseWindowClause() (*ast.WindowClause, error) {
 			if strings.ToUpper(p.curTok.Literal) == "BY" {
 				p.nextToken() // consume BY
 			}
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				if strings.ToUpper(p.curTok.Literal) == "ORDER" {
 					break
 				}
@@ -9200,7 +9203,7 @@ func (p *Parser) parsePivotedTableReference(tableRef ast.TableReference) (*ast.P
 	p.nextToken() // consume (
 
 	// Parse value columns (parameters to aggregate function)
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		col, err := p.parseColumnReference()
 		if err != nil {
 			return nil, err
@@ -9244,7 +9247,7 @@ func (p *Parser) parsePivotedTableReference(tableRef ast.TableReference) (*ast.P
 	p.nextToken() // consume (
 
 	// Parse IN columns (values)
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		id := p.parseIdentifier()
 		pivoted.InColumns = append(pivoted.InColumns, id)
 		if p.curTok.Type == TokenComma {
@@ -9324,7 +9327,7 @@ func (p *Parser) parseUnpivotedTableReference(tableRef ast.TableReference) (*ast
 	p.nextToken() // consume (
 
 	// Parse IN columns
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		col, err := p.parseColumnReference()
 		if err != nil {
 			return nil, err
@@ -9451,7 +9454,7 @@ func (p *Parser) parseBuiltInFunctionTableReference() (*ast.BuiltInFunctionTable
 	p.nextToken() // consume (
 
 	// Parse parameters
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		param, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -9487,7 +9490,7 @@ func (p *Parser) parseBuiltInFunctionTableReference() (*ast.BuiltInFunctionTable
 	// Check for column list: alias(c1, c2, ...)
 	if ref.Alias != nil && p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			ref.Columns = append(ref.Columns, p.parseIdentifier())
 			if p.curTok.Type == TokenComma {
 				p.nextToken()
@@ -9854,7 +9857,7 @@ func (p *Parser) parseVectorSearchTableReference() (*ast.VectorSearchTableRefere
 	p.nextToken() // consume (
 
 	ref := &ast.VectorSearchTableReference{}
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		argName := strings.ToUpper(p.curTok.Literal)
 		p.nextToken() // consume argument name
 		if p.curTok.Type != TokenEquals {

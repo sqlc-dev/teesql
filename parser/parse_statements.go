@@ -164,7 +164,7 @@ func (p *Parser) parseTableDefinitionBody() (*ast.TableDefinition, error) {
 	tableDef := &ast.TableDefinition{}
 
 	// Parse column definitions, table constraints, and indexes
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		// Check for table constraints (CHECK, CONSTRAINT, PRIMARY KEY, UNIQUE, FOREIGN KEY, INDEX)
 		upperLit := strings.ToUpper(p.curTok.Literal)
 
@@ -291,7 +291,7 @@ func (p *Parser) parseTableConstraint() (ast.TableConstraint, error) {
 		// Parse the column list
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				colRef := &ast.ColumnReferenceExpression{
 					ColumnType: "Regular",
 				}
@@ -360,7 +360,7 @@ func (p *Parser) parseTableConstraint() (ast.TableConstraint, error) {
 		// Parse the column list
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				colRef := &ast.ColumnReferenceExpression{
 					ColumnType: "Regular",
 				}
@@ -489,7 +489,7 @@ func (p *Parser) parseInlineIndexDefinition() (*ast.IndexDefinition, error) {
 	// Parse column list
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			// Check for graph pseudo columns
 			cwsTok := p.curTok
 			upperLit := strings.ToUpper(p.curTok.Literal)
@@ -570,7 +570,7 @@ func (p *Parser) parseInlineIndexDefinition() (*ast.IndexDefinition, error) {
 		p.nextToken() // consume INCLUDE
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				// Check for graph pseudo columns like $node_id, $edge_id, $from_id, $to_id
 				upperLit := strings.ToUpper(p.curTok.Literal)
 				if upperLit == "$NODE_ID" {
@@ -642,7 +642,7 @@ func (p *Parser) parseInlineIndexDefinition() (*ast.IndexDefinition, error) {
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				optStart := p.curTok
 				lenBefore := len(indexDef.IndexOptions)
 				optionName := strings.ToUpper(p.curTok.Literal)
@@ -724,7 +724,7 @@ func (p *Parser) parseInlineIndexDefinition() (*ast.IndexDefinition, error) {
 							p.nextToken() // consume PARTITIONS
 							if p.curTok.Type == TokenLParen {
 								p.nextToken() // consume (
-								for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+								for p.curTok.Type != TokenRParen && p.more() {
 									pr := &ast.CompressionPartitionRange{}
 									// Parse From value
 									pr.From = p.intLitFromToken(p.curTok)
@@ -834,7 +834,7 @@ func (p *Parser) skipParenthesizedContent() {
 	}
 	p.nextToken() // consume (
 	depth := 1
-	for depth > 0 && p.curTok.Type != TokenEOF {
+	for depth > 0 && p.more() {
 		if p.curTok.Type == TokenLParen {
 			depth++
 		} else if p.curTok.Type == TokenRParen {
@@ -1162,7 +1162,7 @@ func (p *Parser) parseDataTypeReference() (ast.DataTypeReference, error) {
 				// Handle parameters
 				if p.curTok.Type == TokenLParen {
 					p.nextToken() // consume (
-					for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+					for p.curTok.Type != TokenRParen && p.more() {
 						if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "MAX" {
 							dt.Parameters = append(dt.Parameters, p.spanMaxLit())
 							p.nextToken()
@@ -1193,7 +1193,7 @@ func (p *Parser) parseDataTypeReference() (ast.DataTypeReference, error) {
 		// Check for parameters: mytype(10) or mytype(10, 20) or mytype(max)
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				// Special case: MAX keyword
 				if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "MAX" {
 					userRef.Parameters = append(userRef.Parameters, p.spanMaxLit())
@@ -1226,7 +1226,7 @@ func (p *Parser) parseDataTypeReference() (ast.DataTypeReference, error) {
 	// Check for parameters like VARCHAR(100) or VARCHAR(MAX)
 	if p.curTok.Type == TokenLParen {
 		p.nextToken()
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			// Special case: MAX keyword in data type parameters
 			if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "MAX" {
 				dt.Parameters = append(dt.Parameters, p.spanMaxLit())
@@ -1424,7 +1424,7 @@ func (p *Parser) parseSetVariableStatement() (ast.Statement, error) {
 		stmt.FunctionCallExists = true
 		p.nextToken() // consume (
 		// Parse parameters
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			param, err := p.parseScalarExpression()
 			if err != nil {
 				return nil, err
@@ -1459,7 +1459,7 @@ func (p *Parser) parseSetVariableStatement() (ast.Statement, error) {
 		defStartTok := p.curTok
 
 		// Parse cursor options (SCROLL, DYNAMIC, etc.) until FOR
-		for p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+		for p.more() && p.curTok.Type != TokenSemicolon {
 			if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "FOR" {
 				p.nextToken() // consume FOR
 				break
@@ -2178,7 +2178,7 @@ func (p *Parser) parseBeginAtomicBlockStatement() (*ast.BeginEndAtomicBlockState
 			p.nextToken() // consume (
 		}
 
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			optName := strings.ToUpper(p.curTok.Literal)
 			p.nextToken() // consume option name
 
@@ -2299,7 +2299,7 @@ func (p *Parser) parseBeginAtomicBlockStatement() (*ast.BeginEndAtomicBlockState
 	}
 
 	// Parse statements until END
-	for p.curTok.Type != TokenEnd && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenEnd && p.more() {
 		s, err := p.parseStatement()
 		if err != nil {
 			return nil, err
@@ -2385,7 +2385,7 @@ func (p *Parser) parseTryCatchStatement() (*ast.TryCatchStatement, error) {
 	}
 
 	// Parse statements until END TRY
-	for p.curTok.Type != TokenEOF {
+	for p.more() {
 		// Skip semicolons
 		if p.curTok.Type == TokenSemicolon {
 			p.nextToken()
@@ -2435,7 +2435,7 @@ func (p *Parser) parseTryCatchStatement() (*ast.TryCatchStatement, error) {
 	stmt.CatchStatements = &ast.StatementList{}
 
 	// Parse catch statements until END CATCH
-	for p.curTok.Type != TokenEOF {
+	for p.more() {
 		// Skip semicolons
 		if p.curTok.Type == TokenSemicolon {
 			p.nextToken()
@@ -2492,7 +2492,7 @@ func (p *Parser) parseBeginEndBlockStatementContinued() (*ast.BeginEndBlockState
 	}
 
 	// Parse statements until END (but not END CONVERSATION)
-	for p.curTok.Type != TokenEOF {
+	for p.more() {
 		// Check for END (not END CONVERSATION)
 		if p.curTok.Type == TokenEnd {
 			if p.peekTok.Type == TokenConversation {
@@ -2753,7 +2753,7 @@ func (p *Parser) parseBeginEndBlockStatement() (*ast.BeginEndBlockStatement, err
 	}
 
 	// Parse statements until END (but not END CONVERSATION)
-	for p.curTok.Type != TokenEOF {
+	for p.more() {
 		// Check for END (not END CONVERSATION)
 		if p.curTok.Type == TokenEnd {
 			if p.peekTok.Type == TokenConversation {
@@ -3103,7 +3103,7 @@ func (p *Parser) parseCreateAvailabilityGroupStatement() (*ast.CreateAvailabilit
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				optName := strings.ToUpper(p.curTok.Literal)
 				p.nextToken() // consume option name
 
@@ -3176,7 +3176,7 @@ func (p *Parser) parseCreateAvailabilityGroupStatement() (*ast.CreateAvailabilit
 				p.nextToken() // consume WITH
 				if p.curTok.Type == TokenLParen {
 					p.nextToken() // consume (
-					for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+					for p.curTok.Type != TokenRParen && p.more() {
 						optName := strings.ToUpper(p.curTok.Literal)
 						p.nextToken() // consume option name
 
@@ -3261,7 +3261,7 @@ func (p *Parser) parseCreateAvailabilityGroupStatement() (*ast.CreateAvailabilit
 								p.nextToken() // consume (
 								var pro *ast.PrimaryRoleReplicaOption
 								var proTok Token
-								for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+								for p.curTok.Type != TokenRParen && p.more() {
 									innerOpt := strings.ToUpper(p.curTok.Literal)
 									p.nextToken()
 									if p.curTok.Type == TokenEquals {
@@ -3305,7 +3305,7 @@ func (p *Parser) parseCreateAvailabilityGroupStatement() (*ast.CreateAvailabilit
 								p.nextToken() // consume (
 								var sro *ast.SecondaryRoleReplicaOption
 								var sroTok Token
-								for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+								for p.curTok.Type != TokenRParen && p.more() {
 									innerOpt := strings.ToUpper(p.curTok.Literal)
 									p.nextToken()
 									if p.curTok.Type == TokenEquals {
@@ -3521,7 +3521,7 @@ func (p *Parser) parseCreateColumnMasterKeyStatement() (ast.Statement, error) {
 		p.nextToken() // consume (
 
 		// Parse parameters
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			paramName := strings.ToUpper(p.curTok.Literal)
 			p.nextToken() // consume parameter name
 
@@ -3633,7 +3633,7 @@ func (p *Parser) parseCreateColumnEncryptionKeyStatement() (*ast.CreateColumnEnc
 			// Parse parameters
 			var firstParamTok Token
 			haveParam := false
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				paramTok := p.curTok
 				if !haveParam {
 					firstParamTok = p.curTok
@@ -3815,7 +3815,7 @@ func (p *Parser) parseCreateServerAuditStatement() (ast.Statement, error) {
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				opt, err := p.parseAuditOption()
 				if err != nil {
 					return nil, err
@@ -4358,7 +4358,7 @@ func (p *Parser) parseAuditTarget() (*ast.AuditTarget, error) {
 	// Parse target options in parentheses
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			opt, err := p.parseAuditTargetOption()
 			if err != nil {
 				return nil, err
@@ -4678,7 +4678,7 @@ func (p *Parser) parseCreateContractStatement() (*ast.CreateContractStatement, e
 	p.nextToken() // consume (
 
 	// Parse messages
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		msgStart := p.curTok
 		msg := &ast.ContractMessage{}
 
@@ -4786,7 +4786,7 @@ func (p *Parser) parseCreatePartitionSchemeStatement() (*ast.CreatePartitionSche
 	p.nextToken()
 
 	// Parse file groups
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		idOrVal := &ast.IdentifierOrValueExpression{}
 
 		if p.curTok.Type == TokenString {
@@ -5174,7 +5174,7 @@ func (p *Parser) parseStatementList() (*ast.StatementList, error) {
 
 	sl := &ast.StatementList{}
 
-	for p.curTok.Type != TokenEOF && !p.isBatchSeparator() {
+	for p.more() && !p.isBatchSeparator() {
 		// Skip semicolons
 		if p.curTok.Type == TokenSemicolon {
 			p.nextToken()
@@ -5233,7 +5233,7 @@ func (p *Parser) parseCreateViewStatement() (*ast.CreateViewStatement, error) {
 	// Check for column list
 	if p.curTok.Type == TokenLParen {
 		p.nextToken()
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			if p.curTok.Type == TokenIdent {
 				stmt.Columns = append(stmt.Columns, p.spanIdent(p.curTok.Literal, "NotQuoted"))
 				p.nextToken()
@@ -5251,7 +5251,7 @@ func (p *Parser) parseCreateViewStatement() (*ast.CreateViewStatement, error) {
 	if p.curTok.Type == TokenWith {
 		p.nextToken()
 		// Parse view options (can be identifiers or keywords like ENCRYPTION)
-		for p.curTok.Type != TokenAs && p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+		for p.curTok.Type != TokenAs && p.more() && p.curTok.Type != TokenSemicolon {
 			optName := strings.ToUpper(p.curTok.Literal)
 			var optionKind string
 			switch optName {
@@ -5336,7 +5336,7 @@ func (p *Parser) parseCreateMaterializedViewStatement() (*ast.CreateViewStatemen
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken()
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				optTok := p.curTok
 				optionName := strings.ToUpper(p.curTok.Literal)
 				p.nextToken()
@@ -5353,7 +5353,7 @@ func (p *Parser) parseCreateMaterializedViewStatement() (*ast.CreateViewStatemen
 							p.nextToken()
 							hashPolicy := &ast.ViewHashDistributionPolicy{}
 							// Parse column list
-							for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+							for p.curTok.Type != TokenRParen && p.more() {
 								col := p.parseIdentifier()
 								if hashPolicy.DistributionColumn == nil {
 									hashPolicy.DistributionColumn = col
@@ -5487,7 +5487,7 @@ func (p *Parser) parseCreateSchemaStatement() (*ast.CreateSchemaStatement, error
 
 	// Parse schema elements (CREATE TABLE, CREATE VIEW, GRANT)
 	stmt.StatementList = &ast.StatementList{}
-	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+	for p.more() && p.curTok.Type != TokenSemicolon {
 		// Check for GO (batch separator)
 		if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "GO" {
 			break
@@ -5918,7 +5918,7 @@ func (p *Parser) parseResultSetDefinitions() []ast.ResultSetDefinitionType {
 				ResultSetType: "Inline",
 			}
 
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				rcdTok := p.curTok
 				colDef := &ast.ResultColumnDefinition{
 					ColumnDefinition: &ast.ColumnDefinitionBase{},
@@ -6542,7 +6542,7 @@ func (p *Parser) parseTruncateTableStatement() (*ast.TruncateTableStatement, err
 		p.nextToken()
 
 		// Parse partition ranges
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			pr := &ast.CompressionPartitionRange{}
 
 			// Parse From value
@@ -7529,7 +7529,7 @@ func (p *Parser) parseImplicitExecuteStatement(procName string, procTok Token) (
 	}
 
 	// Parse parameters
-	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon && !p.isStatementTerminator() {
+	for p.more() && p.curTok.Type != TokenSemicolon && !p.isStatementTerminator() {
 		param, err := p.parseExecuteParameter()
 		if err != nil {
 			break
@@ -7857,7 +7857,7 @@ func (p *Parser) parseBackupStatement() (ast.Statement, error) {
 				// ScriptDom spans the file info from the first item through
 				// the closing paren.
 				firstItemTok := p.curTok
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					expr, err := p.parsePrimaryExpression()
 					if err != nil {
 						return nil, err
@@ -7897,7 +7897,7 @@ func (p *Parser) parseBackupStatement() (ast.Statement, error) {
 				// ScriptDom spans the file info from the first item through
 				// the closing paren.
 				firstItemTok := p.curTok
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					expr, err := p.parsePrimaryExpression()
 					if err != nil {
 						return nil, err
@@ -8270,7 +8270,7 @@ func (p *Parser) parseBackupEncryptionOption() (*ast.BackupEncryptionOption, err
 	}
 
 	// Parse options inside parentheses
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		optName := strings.ToUpper(p.curTok.Literal)
 		p.nextToken()
 
@@ -8400,7 +8400,7 @@ func (p *Parser) parseBackupCertificateStatement() (*ast.BackupCertificateStatem
 			p.nextToken()
 
 			// Parse options
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				optName := strings.ToUpper(p.curTok.Literal)
 				p.nextToken()
 
@@ -8865,7 +8865,7 @@ func (p *Parser) parseCreateExternalDataSourceStatement() (*ast.CreateExternalDa
 		}
 		p.nextToken() // consume (
 
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			optName := strings.ToUpper(p.curTok.Literal)
 			p.nextToken() // consume option name
 			if p.curTok.Type == TokenEquals {
@@ -8965,7 +8965,7 @@ func (p *Parser) parseCreateExternalFileFormatStatement() (*ast.CreateExternalFi
 		}
 		p.nextToken() // consume (
 
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			effOptTok := p.curTok
 			optName := strings.ToUpper(p.curTok.Literal)
 			p.nextToken() // consume option name
@@ -8984,7 +8984,7 @@ func (p *Parser) parseCreateExternalFileFormatStatement() (*ast.CreateExternalFi
 				}
 				if p.curTok.Type == TokenLParen {
 					p.nextToken() // consume (
-					for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+					for p.curTok.Type != TokenRParen && p.more() {
 						subOpt := p.parseExternalFileFormatSuboption()
 						if subOpt != nil {
 							opt.Suboptions = append(opt.Suboptions, subOpt)
@@ -9152,7 +9152,7 @@ func (p *Parser) parseCreateExternalTableStatement() (*ast.CreateExternalTableSt
 	// Parse column definitions in parentheses
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			colDef, err := p.parseExternalTableColumnDefinition()
 			if err != nil {
 				return nil, err
@@ -9172,7 +9172,7 @@ func (p *Parser) parseCreateExternalTableStatement() (*ast.CreateExternalTableSt
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				optTok := p.curTok
 				optName := strings.ToUpper(p.curTok.Literal)
 				p.nextToken() // consume option name
@@ -9297,7 +9297,7 @@ func (p *Parser) parseCreateExternalTableStatement() (*ast.CreateExternalTableSt
 					stmt.ExternalTableOptions = append(stmt.ExternalTableOptions, opt)
 				default:
 					// Skip unknown options
-					for p.curTok.Type != TokenComma && p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+					for p.curTok.Type != TokenComma && p.curTok.Type != TokenRParen && p.more() {
 						p.nextToken()
 					}
 				}
@@ -9398,7 +9398,7 @@ func (p *Parser) parseCreateExternalLanguageStatement() (*ast.CreateExternalLang
 			if p.curTok.Type == TokenLParen {
 				p.nextToken() // consume (
 				fileOption := &ast.ExternalLanguageFileOption{}
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					switch strings.ToUpper(p.curTok.Literal) {
 					case "CONTENT":
 						p.nextToken() // consume CONTENT
@@ -9483,7 +9483,7 @@ func (p *Parser) parseCreateExternalLibraryStatement() (*ast.CreateExternalLibra
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
 			fileOption := &ast.ExternalLibraryFileOption{}
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				switch strings.ToUpper(p.curTok.Literal) {
 				case "CONTENT":
 					p.nextToken() // consume CONTENT
@@ -9522,7 +9522,7 @@ func (p *Parser) parseCreateExternalLibraryStatement() (*ast.CreateExternalLibra
 		p.nextToken() // consume WITH
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				if p.curTok.Type == TokenLanguage || strings.ToUpper(p.curTok.Literal) == "LANGUAGE" {
 					p.nextToken() // consume LANGUAGE
 					if p.curTok.Type == TokenEquals {
@@ -9581,7 +9581,7 @@ func (p *Parser) parseCreateExternalResourcePoolStatement() (*ast.CreateExternal
 		p.nextToken()
 
 		// Parse parameters
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			paramTok := p.curTok
 			paramName := strings.ToUpper(p.curTok.Literal)
 			p.nextToken()
@@ -9646,7 +9646,7 @@ func (p *Parser) parseCreateExternalResourcePoolStatement() (*ast.CreateExternal
 					if p.curTok.Type == TokenLParen {
 						p.nextToken()
 					}
-					for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+					for p.curTok.Type != TokenRParen && p.more() {
 						fromVal, err := p.parseScalarExpression()
 						if err != nil {
 							return nil, err
@@ -9734,7 +9734,7 @@ func (p *Parser) parseCreateEventSessionStatement() (*ast.CreateEventSessionStat
 	}
 
 	// Parse ADD EVENT/TARGET and WITH clauses
-	for p.curTok.Type != TokenSemicolon && p.curTok.Type != TokenEOF && !p.isStatementTerminator() {
+	for p.curTok.Type != TokenSemicolon && p.more() && !p.isStatementTerminator() {
 		upperLit := strings.ToUpper(p.curTok.Literal)
 
 		if upperLit == "ADD" {
@@ -9753,7 +9753,7 @@ func (p *Parser) parseCreateEventSessionStatement() (*ast.CreateEventSessionStat
 			p.nextToken()
 			if p.curTok.Type == TokenLParen {
 				p.nextToken()
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					opt := p.parseSessionOption()
 					if opt != nil {
 						stmt.SessionOptions = append(stmt.SessionOptions, opt)
@@ -9789,11 +9789,11 @@ func (p *Parser) parseEventDeclaration() *ast.EventDeclaration {
 	// Parse optional ( SET ... ACTION(...) WHERE ... )
 	if p.curTok.Type == TokenLParen {
 		p.nextToken()
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			upperLit := strings.ToUpper(p.curTok.Literal)
 			if upperLit == "SET" {
 				p.nextToken()
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					upperCheck := strings.ToUpper(p.curTok.Literal)
 					if upperCheck == "ACTION" || upperCheck == "WHERE" {
 						break
@@ -9816,7 +9816,7 @@ func (p *Parser) parseEventDeclaration() *ast.EventDeclaration {
 				p.nextToken()
 				if p.curTok.Type == TokenLParen {
 					p.nextToken()
-					for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+					for p.curTok.Type != TokenRParen && p.more() {
 						actionName := p.parseEventSessionObjectName()
 						event.EventDeclarationActionParameters = append(event.EventDeclarationActionParameters, actionName)
 						if p.curTok.Type == TokenComma {
@@ -9855,10 +9855,10 @@ func (p *Parser) parseTargetDeclaration() *ast.TargetDeclaration {
 	// Parse optional ( SET ... )
 	if p.curTok.Type == TokenLParen {
 		p.nextToken()
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			if strings.ToUpper(p.curTok.Literal) == "SET" {
 				p.nextToken()
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					param := &ast.EventDeclarationSetParameter{
 						EventField: p.parseIdentifier(),
 					}
@@ -10214,7 +10214,7 @@ func (p *Parser) parseCreateEventSessionStatementFromEvent() (*ast.CreateEventSe
 	}
 
 	// Parse ADD EVENT/TARGET and WITH clauses
-	for p.curTok.Type != TokenSemicolon && p.curTok.Type != TokenEOF && !p.isStatementTerminator() {
+	for p.curTok.Type != TokenSemicolon && p.more() && !p.isStatementTerminator() {
 		upperLit := strings.ToUpper(p.curTok.Literal)
 
 		if upperLit == "ADD" {
@@ -10233,7 +10233,7 @@ func (p *Parser) parseCreateEventSessionStatementFromEvent() (*ast.CreateEventSe
 			p.nextToken()
 			if p.curTok.Type == TokenLParen {
 				p.nextToken()
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					opt := p.parseSessionOption()
 					if opt != nil {
 						stmt.SessionOptions = append(stmt.SessionOptions, opt)
@@ -10534,7 +10534,7 @@ func (p *Parser) parseCreatePartitionFunctionFromPartition() (*ast.CreatePartiti
 	p.nextToken() // consume (
 
 	// Parse boundary values
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		expr, err := p.parseScalarExpression()
 		if err != nil {
 			p.skipToEndOfStatement()
@@ -10608,7 +10608,7 @@ func (p *Parser) parseCreatePartitionSchemeStatementFromPartition() (*ast.Create
 	p.nextToken()
 
 	// Parse file groups
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		idOrVal := &ast.IdentifierOrValueExpression{}
 
 		if p.curTok.Type == TokenString {
@@ -11015,7 +11015,7 @@ func (p *Parser) parseCreateDatabaseOptions() ([]ast.CreateDatabaseOption, error
 			}
 			if p.curTok.Type == TokenLParen {
 				p.nextToken() // consume (
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					subOpt := strings.ToUpper(p.curTok.Literal)
 					p.nextToken() // consume option name
 					if p.curTok.Type == TokenEquals {
@@ -11083,7 +11083,7 @@ func (p *Parser) parseCreateDatabaseOptions() ([]ast.CreateDatabaseOption, error
 func (p *Parser) parseAzureDatabaseOptions() ([]ast.CreateDatabaseOption, error) {
 	var options []ast.CreateDatabaseOption
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		if p.curTok.Type == TokenComma {
 			p.nextToken()
 			continue
@@ -11339,7 +11339,7 @@ func (p *Parser) parseFileDeclarationList(firstIsPrimary bool) ([]*ast.FileDecla
 func (p *Parser) parseFileDeclarationOptions() ([]ast.FileDeclarationOption, error) {
 	var opts []ast.FileDeclarationOption
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		if p.curTok.Type == TokenComma {
 			p.nextToken()
 			continue
@@ -11669,7 +11669,7 @@ func (p *Parser) parseCreateLoginStatement() (*ast.CreateLoginStatement, error) 
 			source.Password = p.parsePasswordValue()
 
 			// Parse optional flags and other options
-			for p.curTok.Type != TokenSemicolon && p.curTok.Type != TokenEOF && strings.ToUpper(p.curTok.Literal) != "GO" {
+			for p.curTok.Type != TokenSemicolon && p.more() && strings.ToUpper(p.curTok.Literal) != "GO" {
 				upper := strings.ToUpper(p.curTok.Literal)
 				if upper == "HASHED" {
 					source.Hashed = true
@@ -11890,7 +11890,7 @@ func (p *Parser) parseCreateIndexStatement() (*ast.CreateIndexStatement, error) 
 		// Parse column list (columns with sort order)
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				col := p.parseColumnWithSortOrder()
 				stmt.Columns = append(stmt.Columns, col)
 
@@ -11911,7 +11911,7 @@ func (p *Parser) parseCreateIndexStatement() (*ast.CreateIndexStatement, error) 
 		p.nextToken() // consume INCLUDE
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				// Check for graph pseudo-columns
 				upperLit := strings.ToUpper(p.curTok.Literal)
 				var colRef *ast.ColumnReferenceExpression
@@ -12014,7 +12014,7 @@ func (p *Parser) parseCreateIndexOptions() []ast.IndexOption {
 	}
 	p.nextToken() // consume (
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		optStart := p.curTok
 		lenBefore := len(options)
 		optionName := strings.ToUpper(p.curTok.Literal)
@@ -12120,7 +12120,7 @@ func (p *Parser) parseCreateIndexOptions() []ast.IndexOption {
 					lowPriorityOpt := &ast.OnlineIndexLowPriorityLockWaitOption{}
 					if p.curTok.Type == TokenLParen {
 						p.nextToken() // consume (
-						for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+						for p.curTok.Type != TokenRParen && p.more() {
 							lpSubTok := p.curTok
 							optName := strings.ToUpper(p.curTok.Literal)
 							if optName == "MAX_DURATION" {
@@ -12236,7 +12236,7 @@ func (p *Parser) parseCreateIndexOptions() []ast.IndexOption {
 					p.nextToken() // consume PARTITIONS
 					if p.curTok.Type == TokenLParen {
 						p.nextToken() // consume (
-						for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+						for p.curTok.Type != TokenRParen && p.more() {
 							partRange := &ast.CompressionPartitionRange{}
 							// Parse From value
 							partRange.From = p.intLitFromToken(p.curTok)
@@ -12278,7 +12278,7 @@ func (p *Parser) parseCreateIndexOptions() []ast.IndexOption {
 					p.nextToken() // consume PARTITIONS
 					if p.curTok.Type == TokenLParen {
 						p.nextToken() // consume (
-						for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+						for p.curTok.Type != TokenRParen && p.more() {
 							partRange := &ast.CompressionPartitionRange{}
 							// Parse From value
 							partRange.From = p.intLitFromToken(p.curTok)
@@ -12510,7 +12510,7 @@ func (p *Parser) parseCreateSpatialIndexStatement() (*ast.CreateSpatialIndexStat
 			p.nextToken() // consume (
 		}
 
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+		for p.curTok.Type != TokenRParen && p.more() && p.curTok.Type != TokenSemicolon {
 			optTok := p.curTok
 			optName := strings.ToUpper(p.curTok.Literal)
 			p.nextToken() // consume option name
@@ -12635,7 +12635,7 @@ func (p *Parser) parseBoundingBoxOption() *ast.BoundingBoxSpatialIndexOption {
 
 	var bbStartTok Token
 	haveBBStart := false
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		param := &ast.BoundingBoxParameter{Parameter: "None"}
 
 		// Check if it's named parameter (XMIN, YMIN, etc.)
@@ -12703,7 +12703,7 @@ func (p *Parser) parseGridsOption() *ast.GridsSpatialIndexOption {
 	}
 
 	levelIndex := 1
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		param := &ast.GridParameter{Parameter: "None"}
 
 		// Check if it's named parameter (LEVEL_1, LEVEL_2, etc.)
@@ -13269,7 +13269,7 @@ func (p *Parser) parseCreateCertificateStatement() (*ast.CreateCertificateStatem
 			}
 			if p.curTok.Type == TokenLParen {
 				p.nextToken() // consume (
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					optName := strings.ToUpper(p.curTok.Literal)
 					p.nextToken() // consume option name
 
@@ -13485,7 +13485,7 @@ func (p *Parser) parseCreateServiceStatement() (*ast.CreateServiceStatement, err
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
 		var contracts []*ast.ServiceContract
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			contract := &ast.ServiceContract{
 				Name:   p.parseIdentifier(),
 				Action: "None",
@@ -13671,7 +13671,7 @@ func (p *Parser) parseQueueOptions() ([]ast.QueueOption, error) {
 func (p *Parser) parseActivationOptions() ([]ast.QueueOption, error) {
 	var options []ast.QueueOption
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		actOptTok := p.curTok
 		optName := strings.ToUpper(p.curTok.Literal)
 		switch optName {
@@ -13804,7 +13804,7 @@ func (p *Parser) parseCreateRouteStatement() (*ast.CreateRouteStatement, error) 
 func (p *Parser) parseRouteOptions() []*ast.RouteOption {
 	var options []*ast.RouteOption
 
-	for p.curTok.Type != TokenSemicolon && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenSemicolon && p.more() {
 		routeOptTok := p.curTok
 		optionName := strings.ToUpper(p.curTok.Literal)
 		p.nextToken() // consume option name
@@ -13888,7 +13888,7 @@ func (p *Parser) parseCreateEndpointStatement() (*ast.CreateEndpointStatement, e
 	}
 
 	// Parse endpoint options (STATE, AFFINITY, AS, FOR)
-	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+	for p.more() && p.curTok.Type != TokenSemicolon {
 		upper := strings.ToUpper(p.curTok.Literal)
 
 		switch upper {
@@ -13950,7 +13950,7 @@ func (p *Parser) parseCreateEndpointStatement() (*ast.CreateEndpointStatement, e
 			// Parse protocol options
 			if p.curTok.Type == TokenLParen {
 				p.nextToken() // consume (
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					optName := strings.ToUpper(p.curTok.Literal)
 					p.nextToken()
 					if p.curTok.Type == TokenEquals {
@@ -13999,7 +13999,7 @@ func (p *Parser) parseCreateEndpointStatement() (*ast.CreateEndpointStatement, e
 						if p.curTok.Type == TokenLParen {
 							p.nextToken() // consume (
 							typeSet := make(map[string]bool)
-							for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+							for p.curTok.Type != TokenRParen && p.more() {
 								typeUpper := strings.ToUpper(p.curTok.Literal)
 								switch typeUpper {
 								case "BASIC":
@@ -14039,7 +14039,7 @@ func (p *Parser) parseCreateEndpointStatement() (*ast.CreateEndpointStatement, e
 						if p.curTok.Type == TokenLParen {
 							p.nextToken() // consume (
 							var types []string
-							for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+							for p.curTok.Type != TokenRParen && p.more() {
 								typeUpper := strings.ToUpper(p.curTok.Literal)
 								switch typeUpper {
 								case "CLEAR":
@@ -14163,7 +14163,7 @@ func (p *Parser) parseCreateEndpointStatement() (*ast.CreateEndpointStatement, e
 			// Parse payload options
 			if p.curTok.Type == TokenLParen {
 				p.nextToken() // consume (
-				for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+				for p.curTok.Type != TokenRParen && p.more() {
 					optUpper := strings.ToUpper(p.curTok.Literal)
 					if optUpper == "WEBMETHOD" {
 						method := p.parseSoapWebMethod("")
@@ -14326,7 +14326,7 @@ func (p *Parser) parseCreateEndpointStatement() (*ast.CreateEndpointStatement, e
 						if p.curTok.Type == TokenEquals {
 							p.nextToken()
 							// Consume multi-token values until comma/rparen
-							for p.curTok.Type != TokenComma && p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+							for p.curTok.Type != TokenComma && p.curTok.Type != TokenRParen && p.more() {
 								p.nextToken()
 							}
 						}
@@ -14584,7 +14584,7 @@ func (p *Parser) parseCreateFulltextStatement() (ast.Statement, error) {
 		// Parse optional (column_list)
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				col := &ast.FullTextIndexColumn{}
 				colStartTok := p.curTok
 				col.Name = p.parseIdentifier()
@@ -14918,7 +14918,7 @@ func (p *Parser) parseCreateFulltextCatalogStatement() (*ast.CreateFullTextCatal
 	}
 
 	// Parse optional clauses
-	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon && !p.isBatchSeparator() && !p.isStatementTerminator() {
+	for p.more() && p.curTok.Type != TokenSemicolon && !p.isBatchSeparator() && !p.isStatementTerminator() {
 		switch strings.ToUpper(p.curTok.Literal) {
 		case "ON":
 			p.nextToken() // consume ON
@@ -15031,7 +15031,7 @@ func (p *Parser) parseCreateRemoteServiceBindingStatement() (*ast.CreateRemoteSe
 func (p *Parser) parseRemoteServiceBindingOptions() []ast.RemoteServiceBindingOption {
 	var options []ast.RemoteServiceBindingOption
 
-	for p.curTok.Type != TokenSemicolon && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenSemicolon && p.more() {
 		// Check for GO batch separator
 		if p.curTok.Type == TokenIdent && strings.ToUpper(p.curTok.Literal) == "GO" {
 			break
@@ -15106,7 +15106,7 @@ func (p *Parser) parseCreateStatisticsStatement() (*ast.CreateStatisticsStatemen
 	// Parse columns in parentheses
 	if p.curTok.Type == TokenLParen {
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			// Parse column name
 			colRef, err := p.parseColumnReferenceOrFunctionCall()
 			if err != nil {
@@ -15139,7 +15139,7 @@ func (p *Parser) parseCreateStatisticsStatement() (*ast.CreateStatisticsStatemen
 	if p.curTok.Type == TokenWith {
 		p.nextToken() // consume WITH
 
-		for p.curTok.Type != TokenSemicolon && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenSemicolon && p.more() {
 			optTok := p.curTok
 			lenBefore := len(stmt.StatisticsOptions)
 			optionName := strings.ToUpper(p.curTok.Literal)
@@ -15394,7 +15394,7 @@ func (p *Parser) parseCreateTypeStatement() (ast.Statement, error) {
 					if p.curTok.Type == TokenLParen {
 						p.nextToken() // consume (
 						// Parse options
-						for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+						for p.curTok.Type != TokenRParen && p.more() {
 							optUpper := strings.ToUpper(p.curTok.Literal)
 							if optUpper == "MEMORY_OPTIMIZED" {
 								p.nextToken() // consume MEMORY_OPTIMIZED
@@ -15648,7 +15648,7 @@ func (p *Parser) parseCreateSelectiveXmlIndexStatement() (*ast.CreateSelectiveXm
 		p.nextToken() // consume FOR
 		if p.curTok.Type == TokenLParen {
 			p.nextToken() // consume (
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				path := p.parseSelectiveXmlIndexPath()
 				if path != nil {
 					stmt.PromotedPaths = append(stmt.PromotedPaths, path)
@@ -16027,7 +16027,7 @@ func (p *Parser) parseDeclareCursorStatementContinued(cursorName *ast.Identifier
 	hasOpt := false
 
 	// Parse cursor options (INSENSITIVE, SCROLL, LOCAL, GLOBAL, FORWARD_ONLY, etc.)
-	for p.curTok.Type != TokenCursor && p.curTok.Type != TokenEOF && strings.ToUpper(p.curTok.Literal) != "FOR" {
+	for p.curTok.Type != TokenCursor && p.more() && strings.ToUpper(p.curTok.Literal) != "FOR" {
 		kwd := strings.ToUpper(p.curTok.Literal)
 		switch kwd {
 		case "INSENSITIVE", "SCROLL", "LOCAL", "GLOBAL", "FORWARD_ONLY", "STATIC",
@@ -16057,7 +16057,7 @@ func (p *Parser) parseDeclareCursorStatementContinued(cursorName *ast.Identifier
 	}
 
 	// Parse more options after CURSOR (for the new syntax)
-	for strings.ToUpper(p.curTok.Literal) != "FOR" && p.curTok.Type != TokenEOF {
+	for strings.ToUpper(p.curTok.Literal) != "FOR" && p.more() {
 		kwd := strings.ToUpper(p.curTok.Literal)
 		switch kwd {
 		case "LOCAL", "GLOBAL", "FORWARD_ONLY", "SCROLL", "STATIC", "KEYSET",
@@ -16317,7 +16317,7 @@ func (p *Parser) parseCreateWorkloadGroupStatement() (*ast.CreateWorkloadGroupSt
 		}
 
 		// Parse parameters
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			param, err := p.parseWorkloadGroupParameter()
 			if err != nil {
 				return nil, err
@@ -16473,7 +16473,7 @@ func (p *Parser) parseCreateWorkloadClassifierStatement() (*ast.CreateWorkloadCl
 		}
 
 		// Parse options
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			opt, err := p.parseWorkloadClassifierOption()
 			if err != nil {
 				return nil, err
@@ -16653,7 +16653,7 @@ func (p *Parser) parseDbccStatement() (*ast.DbccStatement, error) {
 			p.nextToken() // consume )
 		} else {
 			// Parse literals/parameters
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				lit := &ast.DbccNamedLiteral{}
 				litStartTok := p.curTok
 
@@ -16844,7 +16844,7 @@ func (p *Parser) parseCreateBrokerPriorityStatement() (*ast.CreateBrokerPriority
 func (p *Parser) parseBrokerPriorityParameters() []*ast.BrokerPriorityParameter {
 	var params []*ast.BrokerPriorityParameter
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+	for p.curTok.Type != TokenRParen && p.more() && p.curTok.Type != TokenSemicolon {
 		param := &ast.BrokerPriorityParameter{}
 
 		// Get parameter type
@@ -16928,7 +16928,7 @@ func (p *Parser) parseCreateJsonIndexStatement() (*ast.CreateJsonIndexStatement,
 	if strings.ToUpper(p.curTok.Literal) == "FOR" && p.peekTok.Type == TokenLParen {
 		p.nextToken() // consume FOR
 		p.nextToken() // consume (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			path, err := p.parseStringLiteral()
 			if err != nil {
 				return nil, err

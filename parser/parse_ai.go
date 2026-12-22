@@ -20,7 +20,7 @@ func (p *Parser) parseAIFunctionCall(name *ast.Identifier) (ast.ScalarExpression
 	var model *ast.SchemaObjectName
 	var params ast.ScalarExpression
 
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		expr, err := p.parseScalarExpression()
 		if err != nil {
 			return nil, err
@@ -156,7 +156,7 @@ func (p *Parser) parseAIGenerateChunksTableReference() (*ast.AIGenerateFixedChun
 	p.nextToken() // consume (
 
 	ref := &ast.AIGenerateFixedChunksTableReference{}
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		argName := strings.ToUpper(p.curTok.Literal)
 		p.nextToken() // consume argument name
 		if p.curTok.Type != TokenEquals {
@@ -221,7 +221,7 @@ func (p *Parser) parseExternalModelStatement(isCreate bool) (ast.Statement, erro
 		return nil, fmt.Errorf("expected ( in EXTERNAL MODEL, got %s", p.curTok.Literal)
 	}
 	p.nextToken()
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		optTok := p.curTok
 		opt := strings.ToUpper(optTok.Literal)
 		p.nextToken()
