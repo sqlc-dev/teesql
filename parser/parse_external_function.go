@@ -19,7 +19,7 @@ func (p *Parser) isExternalFunction() bool {
 	}()
 	depth := 0
 	p.nextToken() // FUNCTION
-	for p.curTok.Type != TokenEOF && p.curTok.Type != TokenSemicolon {
+	for p.more() && p.curTok.Type != TokenSemicolon {
 		switch p.curTok.Type {
 		case TokenLParen:
 			depth++
@@ -57,7 +57,7 @@ func (p *Parser) parseExternalFunctionStatement(kind string) (ast.Statement, err
 	common.Name = name
 	if p.curTok.Type == TokenLParen {
 		p.nextToken()
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			paramStart := p.curTok
 			param := &ast.ProcedureParameter{Modifier: "None"}
 			param.VariableName = p.spanIdent(p.curTok.Literal, "NotQuoted")

@@ -37,7 +37,7 @@ func (p *Parser) parseCreateSemanticIndexStatement() (*ast.CreateSemanticIndexSt
 		return nil, fmt.Errorf("expected ( in CREATE SEMANTIC INDEX, got %s", p.curTok.Literal)
 	}
 	p.nextToken()
-	for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+	for p.curTok.Type != TokenRParen && p.more() {
 		col, err := p.parseSemanticIndexColumn()
 		if err != nil {
 			return nil, err
@@ -53,7 +53,7 @@ func (p *Parser) parseCreateSemanticIndexStatement() (*ast.CreateSemanticIndexSt
 	if p.curTok.Type == TokenWith && p.peekTok.Type == TokenLParen {
 		p.nextToken() // WITH
 		p.nextToken() // (
-		for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+		for p.curTok.Type != TokenRParen && p.more() {
 			if err := p.parseSemanticIndexOption(stmt); err != nil {
 				return nil, err
 			}
@@ -121,7 +121,7 @@ func (p *Parser) parseSemanticIndexColumn() (*ast.SemanticIndexColumn, error) {
 				return nil, fmt.Errorf("expected ( after CHUNK_USING, got %s", p.curTok.Literal)
 			}
 			p.nextToken()
-			for p.curTok.Type != TokenRParen && p.curTok.Type != TokenEOF {
+			for p.curTok.Type != TokenRParen && p.more() {
 				kind := strings.ToUpper(p.curTok.Literal)
 				p.nextToken()
 				if p.curTok.Type == TokenEquals {
